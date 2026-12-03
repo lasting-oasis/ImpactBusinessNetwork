@@ -99,14 +99,18 @@ One page, six sections, in this order:
 
 ## Look
 
-The Solutions site is a phone directory: yellow paper, black ink, white boxed ads, ballpoint-blue
-pen marks and halftone dots, set in Bricolage Grotesque. The Network keeps all of it, so the two
-sites read as one brand.
+Siblings, not twins. Solutions is the phone book you look things up in: yellow paper, black ink,
+condensed headings and boxed ads. The Network is the ledger the neighbors keep together: pale green
+columnar paper with ruled lines, a red double margin rule, deep bookkeeper's green for ink, square
+sheets with a heavy top rule, sections divided by a double rule, and totals double-underlined.
 
-The Network's own signature is the pen. A referral is a ballpoint arrow from one listing to
+What the two share, so they read as one family: the Bricolage Grotesque typeface (normal width
+here, condensed on Solutions), the ballpoint-blue pen, and Solutions yellow, used on the Network
+only as a highlighter.
+
+The Network's signature is the pen on the ledger. A referral is a ballpoint arrow from one entry to
 another, and the count is tally marks in the margin. The pen draws those marks once when the page
-loads; nothing else on the page moves unless the visitor acts. Money is always shown as an
-itemized slip with dotted leaders.
+loads; nothing else on the page moves unless the visitor acts.
 
 ## How it is built
 

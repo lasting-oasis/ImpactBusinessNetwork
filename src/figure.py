@@ -107,7 +107,7 @@ def page_svg(listings, story):
         for name, number in rows:
             y += ROW_STEP
             centre[name] = y - 6
-            body.append(f'<line class="pg-lead" x1="{LEFT}" y1="{y - 5}" x2="{RIGHT}" y2="{y - 5}"/>')
+            body.append(f'<line class="pg-lead" x1="{LEFT - 12}" y1="{y + 9}" x2="{W - 14}" y2="{y + 9}"/>')
             body.append(f'<text class="pg-name" x="{LEFT}" y="{y}">{_text(name)}</text>')
             body.append(f'<text class="pg-num" x="{RIGHT}" y="{y}" text-anchor="end">{_text(number)}</text>')
     height = y + 34
@@ -129,10 +129,12 @@ def page_svg(listings, story):
         'aria-labelledby="pg-title pg-desc">',
         f'<title id="pg-title">{_text(title)}</title>',
         f'<desc id="pg-desc">{_text(desc)}</desc>',
-        f'<clipPath id="pg-clip"><rect x="1.5" y="1.5" width="{W - 3}" height="{height - 3}" rx="12"/></clipPath>',
-        f'<rect class="pg-sheet" x="1.5" y="1.5" width="{W - 3}" height="{height - 3}" rx="12"/>',
+        f'<clipPath id="pg-clip"><rect x="1.5" y="1.5" width="{W - 3}" height="{height - 3}" rx="3"/></clipPath>',
+        f'<rect class="pg-sheet" x="1.5" y="1.5" width="{W - 3}" height="{height - 3}" rx="3"/>',
         f'<rect class="pg-strip" x="0" y="0" width="{W}" height="{STRIP}" clip-path="url(#pg-clip)"/>',
         f'<text class="pg-head" x="{LEFT}" y="37">Your neighbors</text>',
+        f'<line class="pg-margin" x1="{LEFT - 14}" y1="{STRIP}" x2="{LEFT - 14}" y2="{height - 3}"/>',
+        f'<line class="pg-margin" x1="{LEFT - 10}" y1="{STRIP}" x2="{LEFT - 10}" y2="{height - 3}"/>',
         *body,
         *marks,
         "</svg>",
