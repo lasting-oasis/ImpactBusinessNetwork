@@ -509,7 +509,8 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         </div>
         <div class="hp" aria-hidden="true"><label for="jn-web">Leave this empty</label><input id="jn-web" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="jn-err" role="alert" hidden></p>
-        <button class="btn" id="jn-go" type="submit">Join free</button>
+        <p class="hint" id="jn-consent">By sending this, you’re asking us to call, text or email you about the network.</p>
+        <button class="btn" id="jn-go" type="submit" aria-describedby="jn-consent">Join free</button>
       </form>
       <div class="panel done" id="jn-done" hidden>
         <span class="saved" id="jn-done-tag"></span>

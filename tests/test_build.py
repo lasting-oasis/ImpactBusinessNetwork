@@ -334,6 +334,11 @@ class Join(unittest.TestCase):
         self.assertEqual(len(notes), 1)
         self.assertIn("JavaScript", notes[0].text())
 
+    def test_form_says_what_sending_it_agrees_to(self):
+        self.assertIn("asking us to call, text or email you", self.doc.by_id("jn-consent").text())
+        described = self.doc.by_id("jn-go").attrs.get("aria-describedby", "")
+        self.assertIn("jn-consent", described.split())
+
     def test_confirmation_starts_hidden(self):
         self.assertIn("hidden", self.doc.by_id("jn-done").attrs)
 
@@ -342,6 +347,7 @@ class Switches(unittest.TestCase):
     def test_a_draft_page_says_so_and_marks_its_figures(self):
         doc = parse(B.render(draft=True))
         self.assertIsNotNone(doc.by_id("draft-note"))
+        self.assertIn("has not opened yet", doc.by_id("draft-note").text())
         self.assertGreaterEqual(len(doc.classed("draft")), 2 * len(D.TIERS) + 1)
         for key, *_ in D.TIERS:
             self.assertTrue(doc.by_id(f"plan-{key}").classed("draft"), key)

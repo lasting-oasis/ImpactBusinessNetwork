@@ -55,8 +55,8 @@ def draft_note(draft):
     if not draft:
         return ""
     return (
-        '<div class="draft-note" id="draft-note"><p class="wrap"><b>Draft page.</b> Prices, percentages and terms '
-        "are placeholders, and member statements are still being built.</p></div>"
+        '<div class="draft-note" id="draft-note"><p class="wrap"><b>Draft page.</b> The network has not opened yet, '
+        "and the prices, percentages and terms shown here are placeholders.</p></div>"
     )
 
 
