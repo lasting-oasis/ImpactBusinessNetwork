@@ -459,6 +459,10 @@ class ToDisk(unittest.TestCase):
             self.assertIn(lib.resolve().as_uri(), page)
             self.assertNotIn("cdnjs", page)
 
+    def test_github_pages_serves_the_page_as_it_is(self):
+        # Without this file GitHub runs Jekyll over the repo, which trips on the docs and publishes nothing.
+        self.assertTrue((ROOT / ".nojekyll").exists())
+
     def test_the_committed_page_is_up_to_date(self):
         self.assertEqual((ROOT / "index.html").read_text(encoding="utf-8"), B.render(),
                          "index.html is stale: run python3 -I src/build.py .")
