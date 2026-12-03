@@ -76,7 +76,9 @@ Anti-goals, which would make the page a failure even if it works:
 | Newcomer fund | Pays for a Launch Kit and first months of a plan, in work and not cash; totals published monthly | Keeps us clear of lending |
 | Donations | Not asked for. "Sponsor a newcomer" is a purchase on someone else's behalf | Gifts to a for-profit are not deductible and need care |
 | Monthly ad management | Left out of Run | It is not in the Solutions catalog yet |
-| Example content | The hero page and the statement use invented businesses, marked as examples | No real member has agreed to be shown |
+| Example content | The hero's neighborhood and the statement use invented businesses, and say so on the page | No real member has agreed to be shown |
+| Colors | The blue edition: Solutions' pen blue as the paper, its yellow as the signal | The partners left the colorway to us; see "Look" |
+| 3D library | three.js r128 from the same address Solutions loads it from, with no integrity hash | One library for both sites. A hash can be added once someone has checked it against the host |
 
 While `DRAFT = True` in `src/data.py`, the page shows a notice and marks every price and
 percentage as a draft. Set it to `False` once the numbers are confirmed.
@@ -85,8 +87,9 @@ percentage as a draft. Set it to `False` once the numbers are confirmed.
 
 One page, six sections, in this order:
 
-1. **Hero.** Headline "Send a neighbor work. See what comes back." A phone-book page of example
-   listings, annotated in ballpoint: one listing circled, an arrow to another, tally marks.
+1. **Hero.** Headline "Send a neighbor work. See what comes back." Beside it, a made-up
+   neighborhood standing in a field of dots, with a job being passed from business to business
+   (see "Look").
 2. **How a job gets counted.** Three steps (a customer reaches you through the network, you do
    the job, it lands on your statement), three rules (your existing customers stay yours, you
    own your number and list, every line says how we know), and an example statement.
@@ -99,18 +102,61 @@ One page, six sections, in this order:
 
 ## Look
 
-Siblings, not twins. Solutions is the phone book you look things up in: yellow paper, black ink,
-condensed headings and boxed ads. The Network is the ledger the neighbors keep together: pale green
-columnar paper with ruled lines, a red double margin rule, deep bookkeeper's green for ink, square
-sheets with a heavy top rule, sections divided by a double rule, and totals double-underlined.
+Siblings, not twins. The two sites are printed with the same four inks, and two of them trade
+places. On Solutions, yellow is the paper and ballpoint blue is the pen. On the Network, that
+blue is the paper and yellow is the signal: it marks work arriving. Black ink, white boxed ads
+with hard black shadows, heavy condensed Bricolage Grotesque headlines and the halftone dots are
+family traits, and stay as they are.
 
-What the two share, so they read as one family: the Bricolage Grotesque typeface (normal width
-here, condensed on Solutions), the ballpoint-blue pen, and Solutions yellow, used on the Network
-only as a highlighter.
+The bands of the page run blue (hero), white, black (plans), blue (the money), yellow (the
+newcomer fund, which is Solutions' own paper), white (join) and black (footer).
 
-The Network's signature is the pen on the ledger. A referral is a ballpoint arrow from one entry to
-another, and the count is tally marks in the margin. The pen draws those marks once when the page
-loads; nothing else on the page moves unless the visitor acts.
+The Network's own move is that the dots connect.
+
+### The hero scene
+
+The Solutions hero is a field of halftone dots seen in perspective. A glossy ball drops on it and
+the dots ripple. The Network's hero is that same field, drawn with the same three.js build and
+the same camera, dot grid, wave and ball, in the Network's colors: black dots on blue that light
+up yellow where a wave crests.
+
+Standing in the field is a made-up neighborhood of seven businesses, one per trade, joined by
+dotted links. The ball is a job. It is passed from business to business along the links. Each
+time it lands, the receiver's count goes up and the line above the scene says what happened, for
+example "Rosa's Cleaning sent Dre's Heat & Air a job."
+
+The visitor can play:
+
+- Pressing a business sends a job to a neighbor. The job goes round the shortest loop and one
+  comes back: "Rosa's Cleaning sent a job out and got one back." Each label is a real button,
+  and tapping the business in the picture does the same.
+- Tapping the bare dots drops a new customer, who goes to the nearest business.
+- A mouse moving over the scene leaves small ripples and shifts the view a little.
+
+What the scene must always do:
+
+- Say the businesses are invented. The caption reads "A made-up neighborhood."
+- Keep its dots clear of the headline and the words under it. On screens at least 77rem wide the
+  scene fills the hero behind the words; on narrower screens it follows them.
+- Keep every label readable and clear of the others at every width. On a phone a label shows
+  only the trade ("Heat & Air"); the owner's part of the name stays for screen readers.
+- Under reduced motion, show one still frame of the first job delivered, and answer a press at once.
+- Fall back to a flat drawing of the same neighborhood if three.js cannot load or the browser
+  has no WebGL. The labels are not buttons then, and the rest of the page works as before.
+- Stop drawing when it is off screen or the tab is hidden.
+- Tell screen readers the result of a press through a polite status line. Jobs nobody asked for
+  are written in the caption and not announced.
+
+### Looks tried before this one
+
+All three were built, and the partners chose.
+
+1. The Solutions look unchanged, with an annotated phone-book page as the hero. Turned down: it
+   was the sister site again.
+2. A ledger: pale green columnar paper, ruled lines and ballpoint marks. Turned down: it no longer
+   read as a sibling, and it lost the moving dots.
+3. The blue edition with the connected dot field, described above. The partners asked for the
+   sibling's concepts and aesthetics carried over, with nodes in three.js.
 
 ## How it is built
 
@@ -118,6 +164,12 @@ The same way as Solutions: a Python script with no dependencies builds one `inde
 `src/data.py` and `src/shell.html`. The published page links the font from Google Fonts; a
 preview build can embed a local font file instead. Content lives in `src/data.py` so prices and
 wording can be changed without touching layout.
+
+The hero scene is `src/network.js`, built into the page. The neighborhood it draws (who is in
+it, where each business stands, who sends work to whom, and the wording of each line) is in
+`src/data.py`. `src/scene.py` checks that the neighborhood can work before the page is built:
+nobody sits on top of a neighbor, and a job anyone sends out has a way round to come back.
+three.js is the only script the page loads from outside.
 
 The join form posts JSON to `RELAY_URL + "/join"`. While `RELAY_URL` is empty the form runs as a
 demo and says so, the same way the Solutions booking calendar does.

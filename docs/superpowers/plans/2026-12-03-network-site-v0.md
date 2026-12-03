@@ -10,6 +10,12 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-03-impact-business-network-design.md`
 
+> **Since this plan was carried out:** the look and the hero changed twice after review. The hero figure
+> this plan describes (`src/figure.py`, an annotated phone-book page) is gone. The hero is now a three.js
+> scene (`src/network.js`, with `src/scene.py` preparing its data), and the page is the blue edition. The
+> design document's "Look" section describes what is built; the tasks below are kept as the record of
+> version 0's first pass.
+
 ## Global Constraints
 
 - Build and unit tests use the Python standard library only. Run with `python3 -I`.

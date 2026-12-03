@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build the Impact Business Network page from data.py and shell.html.
 
-Usage: python3 -I build.py <out_dir> [--local-font <woff2>]
+Usage: python3 -I build.py <out_dir> [--local-font <woff2>] [--local-three <three.min.js>]
 
---local-font is for preview builds only: it embeds the font file so the page renders offline.
-The published build links the font from Google Fonts.
+Both options are for preview builds only. --local-font embeds the font file, and --local-three
+points the page at a copy of the 3D library on this machine, so the page renders offline.
+The published build links the font from Google Fonts and loads three.js r128 from the same
+address the Solutions site uses.
 """
 import base64
 import html
@@ -15,9 +17,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import data as D  # noqa: E402
 from calc import money, separately, split_dollars, tier_services  # noqa: E402
-from figure import page_svg  # noqa: E402
+from scene import links_svg, scene_json, tags_html  # noqa: E402
 
 STEP_ICONS = ["reach", "done", "slip"]
+# The hero scene is drawn with three.js r128, loaded exactly as the Solutions site loads it.
+THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
 
 
 def typo(s):
@@ -58,6 +62,19 @@ def draft_note(draft):
         '<div class="draft-note" id="draft-note"><p class="wrap"><b>Draft page.</b> The network has not opened yet, '
         "and the prices, percentages and terms shown here are placeholders.</p></div>"
     )
+
+
+def first_job():
+    """The job the hero scene opens with, as the line written under it."""
+    names = {m[0]: f"{m[1]} {m[2]}" for m in D.MEMBERS}
+    return esc(D.SAY["sent"].replace("{from}", names[D.STORY["from"]]).replace("{to}", names[D.STORY["to"]]))
+
+
+def network_script():
+    """The hero scene's code. It goes into a script tag as it is, so it must not be able to end one."""
+    code = (HERE / "network.js").read_text(encoding="utf-8").strip()
+    assert "{{" not in code and "</script" not in code.lower()
+    return code
 
 
 def steps():
@@ -220,21 +237,22 @@ def options(lines):
     return "\n".join(f"              <option>{esc(line)}</option>" for line in lines)
 
 
-def render(local_font=None, relay=None, draft=None):
+def render(local_font=None, relay=None, draft=None, local_three=None):
     """The whole page as a string. relay and draft default to the values in data.py."""
     relay = D.RELAY_URL if relay is None else relay
     draft = D.DRAFT if draft is None else draft
     tag = '<span class="draft">Draft</span>' if draft else ""
     demo = "" if relay else '      <p class="demo" id="join-demo"><b>This form is a demo.</b> Nothing is sent yet.</p>'
-    caption = (f"An example page. {esc(D.STORY['from'])} sends {esc(D.STORY['to'])} a customer, "
-               "and the count goes up.")
+    three = pathlib.Path(local_three).resolve().as_uri() if local_three else THREE_URL
 
     page = (HERE / "shell.html").read_text(encoding="utf-8")
     for key, value in {
         "{{FONTS}}": fonts(local_font),
         "{{DRAFT_NOTE}}": draft_note(draft),
-        "{{PAGE}}": page_svg(D.LISTINGS, D.STORY),
-        "{{CAPTION}}": caption,
+        "{{NET_LINKS}}": links_svg(D.MEMBERS, D.LINKS),
+        "{{TAGS}}": tags_html(D.MEMBERS),
+        "{{NET_DATA}}": scene_json(D.MEMBERS, D.LINKS, D.STORY, D.SAY),
+        "{{NET_LOG}}": first_job(),
         "{{STEPS}}": steps(),
         "{{STATEMENT}}": statement(),
         "{{RULES}}": facts(D.RULES),
@@ -257,6 +275,8 @@ def render(local_font=None, relay=None, draft=None):
         "{{SITE_URL}}": attr(D.SITE_URL),
         "{{AS_OF}}": D.AS_OF,
         "{{SOLUTIONS_AS_OF}}": D.SOLUTIONS_AS_OF,
+        "{{THREE}}": attr(three),
+        "{{NETWORK}}": network_script(),   # last, so nothing above can be mistaken for a placeholder inside it
     }.items():
         assert key in page, key
         page = page.replace(key, value)
@@ -264,8 +284,8 @@ def render(local_font=None, relay=None, draft=None):
     return page
 
 
-def build(out_dir, local_font=None):
-    page = render(local_font)
+def build(out_dir, local_font=None, local_three=None):
+    page = render(local_font, local_three=local_three)
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
@@ -279,11 +299,14 @@ def build(out_dir, local_font=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    font = None
-    if "--local-font" in args:
-        i = args.index("--local-font")
-        font = args[i + 1]
-        del args[i:i + 2]
-    if len(args) != 1:
+    local = {"--local-font": None, "--local-three": None}
+    for flag in local:
+        if flag in args:
+            i = args.index(flag)
+            if i + 1 >= len(args):
+                sys.exit(__doc__)
+            local[flag] = args[i + 1]
+            del args[i:i + 2]
+    if len(args) != 1 or args[0].startswith("--"):
         sys.exit(__doc__)
-    build(args[0], font)
+    build(args[0], local["--local-font"], local["--local-three"])

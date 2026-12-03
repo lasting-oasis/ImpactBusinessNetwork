@@ -2,6 +2,7 @@
 import base64
 import contextlib
 import io
+import json
 import pathlib
 import re
 import subprocess
@@ -78,10 +79,18 @@ class Document(unittest.TestCase):
         for sid in ("count", "plans", "math", "fund", "join"):
             self.assertTrue(self.doc.by_id(sid).tagged("h2"), sid)
 
-    def test_no_insecure_address_and_no_outside_script(self):
-        page = self.page.replace("http://www.w3.org/", "")
-        self.assertNotIn("http://", page)
-        self.assertIsNone(re.search(r"<script[^>]*\ssrc=", page))
+    def test_no_insecure_address(self):
+        self.assertNotIn("http://", self.page.replace("http://www.w3.org/", ""))
+
+    def test_the_only_outside_script_is_the_3d_library_the_sister_site_loads(self):
+        srcs = [s.attrs["src"] for s in self.doc.tagged("script") if "src" in s.attrs]
+        self.assertEqual(srcs, ["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"])
+        self.assertEqual(B.THREE_URL, srcs[0])
+
+    def test_the_3d_library_loads_after_the_page_already_works_and_before_the_scene(self):
+        form, library, scene = (self.page.index(mark) for mark in ("$('join-form')", 'three.min.js"', "__ibnNet"))
+        self.assertLess(form, library)
+        self.assertLess(library, scene)
 
     def test_links_to_the_sister_site(self):
         hrefs = [n.attrs.get("href", "") for n in self.doc.tagged("a")]
@@ -94,7 +103,7 @@ class Document(unittest.TestCase):
         self.assertEqual(re.findall(r"\b(loans?|lend|lending|cash advance)\b", text.lower()), [])
 
     def test_apostrophes_are_typographic_and_ampersands_escaped(self):
-        self.assertIn("Dre’s Heating &amp; Air", self.page)
+        self.assertIn("Dre’s Heat &amp; Air", self.page)
         self.assertNotIn("'", self.doc.by_id("main").text())
 
 
@@ -102,27 +111,53 @@ class Hero(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = parse(B.render())
+        cls.names = {m[0]: typo(f"{m[1]} {m[2]}") for m in D.MEMBERS}
 
     def test_headline_is_two_sentences(self):
         self.assertEqual(self.doc.tagged("h1")[0].text(), "Send a neighbor work. See what comes back.")
 
-    def test_figure_is_on_the_page_with_its_pen_marks(self):
-        top = self.doc.by_id("top")
-        self.assertEqual(len(top.classed("page")), 1)
-        self.assertEqual(len(top.classed("mark")), 3 + D.STORY["count"])
-
-    def test_invented_listings_are_labeled_as_an_example(self):
-        self.assertIn("example", self.doc.by_id("pg-cap").text().lower())
-
-    def test_caption_tells_the_story_in_the_figure(self):
-        cap = self.doc.by_id("pg-cap").text()
-        self.assertIn(typo(D.STORY["from"]), cap)
-        self.assertIn(typo(D.STORY["to"]), cap)
-
     def test_hero_offers_joining_and_the_plans(self):
-        top = self.doc.by_id("top")
-        self.assertTrue([a for a in top.tagged("a") if a.attrs.get("data-choose") == "free"])
-        self.assertTrue([a for a in top.tagged("a") if a.attrs.get("href") == "#plans"])
+        copy = self.doc.by_id("hero-copy")
+        self.assertTrue([a for a in copy.tagged("a") if a.attrs.get("data-choose") == "free"])
+        self.assertTrue([a for a in copy.tagged("a") if a.attrs.get("href") == "#plans"])
+
+    def test_the_scene_has_a_label_for_every_business(self):
+        tags = self.doc.by_id("net-stage").classed("tag")
+        self.assertEqual([t.attrs["data-node"] for t in tags], [m[0] for m in D.MEMBERS])
+        self.assertEqual([t.classed("tag-name")[0].text() for t in tags], list(self.names.values()))
+
+    def test_labels_stay_switched_off_until_the_scene_is_running(self):
+        for tag in self.doc.by_id("net-stage").classed("tag"):
+            self.assertEqual(tag.tag, "button")
+            self.assertIn("disabled", tag.attrs)
+
+    def test_the_scene_gets_a_box_to_draw_in_and_its_data(self):
+        self.assertIsNotNone(self.doc.by_id("net-view"))
+        holder = self.doc.by_id("net-data")
+        self.assertEqual(holder.attrs["type"], "application/json")
+        scene = json.loads("".join(c for c in holder.children if isinstance(c, str)))
+        self.assertEqual([m["id"] for m in scene["members"]], [m[0] for m in D.MEMBERS])
+        self.assertEqual(scene["story"], [D.STORY["from"], D.STORY["to"]])
+        self.assertEqual(scene["say"], D.SAY)
+
+    def test_a_flat_drawing_stands_in_where_the_3d_scene_cannot_run(self):
+        drawings = self.doc.by_id("net-stage").classed("net-links")
+        self.assertEqual(len(drawings), 1)
+        self.assertEqual(len(drawings[0].tagged("line")), len(D.LINKS))
+
+    def test_invented_businesses_are_labeled_as_made_up(self):
+        self.assertIn("made-up", self.doc.by_id("net-cap").text())
+
+    def test_the_first_job_is_written_down_under_the_scene(self):
+        line = D.SAY["sent"].format(**{"from": self.names[D.STORY["from"]], "to": self.names[D.STORY["to"]]})
+        self.assertEqual(self.doc.by_id("net-log").text(), line)
+
+    def test_the_caption_says_how_to_play_and_the_labels_point_to_it(self):
+        self.assertIn("Tap a business", self.doc.by_id("net-how").text())
+
+    def test_results_of_a_press_are_announced_politely(self):
+        self.assertEqual(self.doc.by_id("net-status").attrs.get("role"), "status")
+        self.assertEqual(self.doc.by_id("net-status").text(), "")
 
 
 class Counting(unittest.TestCase):
@@ -371,7 +406,22 @@ class Switches(unittest.TestCase):
     def test_the_published_page_links_the_font(self):
         page = B.render()
         self.assertIn("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque", page)
-        self.assertNotIn("@font-face", page)
+        self.assertNotIn("data:font/", page)
+
+    def test_headlines_have_a_stand_in_from_the_visitors_own_fonts_until_the_typeface_arrives(self):
+        faces = re.findall(r"@font-face\{[^}]*\}", B.render())
+        self.assertEqual(len(faces), 1)
+        self.assertIn("local(", faces[0])
+        self.assertNotIn("url(", faces[0])
+        self.assertIn("size-adjust:", faces[0])
+
+    def test_a_preview_page_can_load_the_3d_library_from_a_local_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = pathlib.Path(tmp) / "three.min.js"
+            lib.write_text("/* not the real library */", encoding="utf-8")
+            doc = parse(B.render(local_three=str(lib)))
+            srcs = [s.attrs["src"] for s in doc.tagged("script") if "src" in s.attrs]
+            self.assertEqual(srcs, [lib.resolve().as_uri()])
 
     def test_a_preview_page_embeds_the_font_instead(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -397,6 +447,17 @@ class ToDisk(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn("index.html", run.stdout)
             self.assertTrue((pathlib.Path(tmp) / "index.html").exists())
+
+    def test_the_command_line_takes_local_copies_for_a_preview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = pathlib.Path(tmp) / "three.min.js"
+            lib.write_text("/* not the real library */", encoding="utf-8")
+            run = subprocess.run([sys.executable, "-I", str(ROOT / "src" / "build.py"), tmp, "--local-three", str(lib)],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            page = (pathlib.Path(tmp) / "index.html").read_text(encoding="utf-8")
+            self.assertIn(lib.resolve().as_uri(), page)
+            self.assertNotIn("cdnjs", page)
 
     def test_the_committed_page_is_up_to_date(self):
         self.assertEqual((ROOT / "index.html").read_text(encoding="utf-8"), B.render(),

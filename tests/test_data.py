@@ -74,23 +74,32 @@ class Links(unittest.TestCase):
 
 
 class Examples(unittest.TestCase):
-    def test_listing_numbers_are_fictional(self):
-        numbers = [n for _, rows in D.LISTINGS for _, n in rows]
-        self.assertGreaterEqual(len(numbers), 4)
-        for n in numbers:
-            self.assertRegex(n, r"^555-01\d\d$")
-        self.assertEqual(len(numbers), len(set(numbers)))
+    def test_the_neighborhood_has_one_made_up_business_per_trade(self):
+        trades = [m[3] for m in D.MEMBERS]
+        self.assertGreaterEqual(len(D.MEMBERS), 5)
+        self.assertEqual(len(trades), len(set(trades)))
+        for trade in trades:
+            self.assertIn(trade, D.TRADES)
+            self.assertNotEqual(trade, "Something else")
 
-    def test_listing_names_are_unique(self):
-        names = [name for _, rows in D.LISTINGS for name, _ in rows]
+    def test_business_names_are_unique_and_short_enough_for_a_label(self):
+        names = [f"{m[1]} {m[2]}" for m in D.MEMBERS]
         self.assertEqual(len(names), len(set(names)))
+        for name in names:
+            self.assertLessEqual(len(name), 20, name)
 
-    def test_the_story_is_about_two_different_listings(self):
-        names = [name for _, rows in D.LISTINGS for name, _ in rows]
-        self.assertIn(D.STORY["from"], names)
-        self.assertIn(D.STORY["to"], names)
-        self.assertNotEqual(D.STORY["from"], D.STORY["to"])
-        self.assertTrue(1 <= D.STORY["count"] <= 9)
+    def test_the_first_job_travels_between_two_linked_businesses(self):
+        pairs = {frozenset(pair) for pair in D.LINKS}
+        self.assertIn(frozenset((D.STORY["from"], D.STORY["to"])), pairs)
+
+    def test_the_scene_wording_names_who_sent_and_who_got(self):
+        self.assertEqual(sorted(D.SAY), ["back", "found", "sent"])
+        self.assertIn("{from}", D.SAY["sent"])
+        self.assertIn("{to}", D.SAY["sent"])
+        self.assertIn("{to}", D.SAY["found"])
+        self.assertIn("{from}", D.SAY["back"])
+        for line in D.SAY.values():
+            self.assertTrue(line.endswith("."), line)
 
     def test_the_example_statement_uses_a_real_plan_and_known_proof(self):
         self.assertIn(D.STATEMENT["plan"], [t[0] for t in D.TIERS])

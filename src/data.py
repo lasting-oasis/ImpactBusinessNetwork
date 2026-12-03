@@ -136,14 +136,33 @@ HEARD = [
     "Somewhere else",
 ]
 
-# The example phone-book page in the hero. Invented businesses; numbers use the 555-01xx range
-# reserved for fiction. (category, [(name, number), ...])
-LISTINGS = [
-    ("Cleaning", [("Rosa's Cleaning", "555-0142"), ("Two Sisters Maids", "555-0108")]),
-    ("Heating and air", [("Dre's Heating & Air", "555-0177")]),
-    ("Lawn care", [("Green Row Lawn Care", "555-0119")]),
-    ("Plumbing", [("Pop's Plumbing", "555-0163")]),
+# The made-up neighborhood in the hero: one invented business per trade.
+# (key, first words, rest of the name, trade, across 0–1, depth 0–1, side its label sits on)
+# Across and depth place a business on the hero's stage: 0, 0 is the near left corner.
+# The side is a compass point: "n" puts the label above the business, "sw" below and to the left.
+MEMBERS = [
+    ("rosa", "Rosa's", "Cleaning", "Cleaning", 0.12, 0.26, "s"),
+    ("dre", "Dre's", "Heat & Air", "Heating and air", 0.54, 0.54, "nw"),
+    ("otis", "Otis", "Auto Repair", "Auto repair", 0.50, 0.10, "s"),
+    ("lin", "Lin's", "Electric", "Electrical", 0.10, 0.84, "n"),
+    ("ada", "Ada's", "Painting", "Painting", 0.56, 0.92, "n"),
+    ("pops", "Pop's", "Plumbing", "Plumbing", 0.90, 0.62, "s"),
+    ("greenrow", "Green Row", "Lawns", "Lawn and landscaping", 0.88, 0.20, "s"),
 ]
 
-# The pen marks on that page: who refers a customer to whom, and the tally beside them.
-STORY = {"from": "Rosa's Cleaning", "to": "Dre's Heating & Air", "count": 5}
+# Who sends work to whom. Each pair is joined by a dotted line, and jobs travel along it either way.
+LINKS = [
+    ("rosa", "dre"), ("rosa", "lin"), ("rosa", "otis"),
+    ("dre", "otis"), ("dre", "ada"), ("dre", "pops"), ("dre", "greenrow"),
+    ("lin", "ada"), ("ada", "pops"), ("otis", "greenrow"),
+]
+
+# The first job the scene passes along.
+STORY = {"from": "rosa", "to": "dre"}
+
+# What the scene writes down as jobs move. {from} and {to} are business names.
+SAY = {
+    "sent": "{from} sent {to} a job.",
+    "found": "A new customer found {to}.",
+    "back": "{from} sent a job out and got one back.",
+}
