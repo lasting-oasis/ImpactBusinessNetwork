@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="light">
 <title>Impact Business Network</title>
 <meta name="description" content="A free network of local businesses that send each other work. Every job is written down, and monthly plans show where each dollar goes.">
+<link rel="canonical" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Impact Business Network">
+<meta property="og:description" content="A free network of local businesses that send each other work. Every job is written down, and monthly plans show where each dollar goes.">
+<meta property="og:url" content="https://lasting-oasis.github.io/ImpactBusinessNetwork/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23FFDB1F' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23FFDB1F'/%3E%3C/svg%3E">
 <script>document.documentElement.className+=' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +48,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 section[id]{scroll-margin-top:var(--stick)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
 .d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
@@ -72,7 +80,7 @@ section[id]{scroll-margin-top:var(--stick)}
 .head .btn{min-height:2.25rem;padding:.35rem .8rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
 @media(max-width:24.4rem){.head-in{gap:.5rem}.head .btn{padding-inline:.6rem;font-size:.875rem}}
 @media(max-width:21.9rem){.head .btn{display:none}}
-.menu-btn{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:2px solid var(--paper);border-radius:.5rem;background:transparent;color:var(--paper);cursor:pointer}
+.menu-btn{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid var(--paper);border-radius:.5rem;background:transparent;color:var(--paper);cursor:pointer}
 .menu-btn .ico{width:1.25rem;height:1.25rem}
 .menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-shut{display:none}
 .menu{position:absolute;inset:100% 0 auto;display:grid;padding:.25rem var(--gutter) 1rem;border-top:2px solid rgba(255,219,31,.3);background:var(--ink);box-shadow:0 1rem 1.5rem rgba(0,0,0,.3)}
@@ -94,7 +102,7 @@ html:not(.js) .menu-btn{display:none}
 .band.pen{background:var(--pen);color:var(--sheet)}
 .band.ink :focus-visible,.band.pen :focus-visible{outline-color:var(--paper)}
 .band-head{display:grid;gap:.6rem;max-width:44rem;margin-bottom:1.75rem}
-.band-head h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.92;letter-spacing:-.018em}
+.band-head h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.92;letter-spacing:-.018em;text-wrap:balance}
 .band-head p{font-size:1.0625rem;font-weight:500;text-wrap:pretty}
 .band.pen .band-head a{font-weight:700}
 @media(min-width:48rem){.band{padding-block:4rem}}
@@ -214,7 +222,7 @@ html:not(.js) .menu-btn{display:none}
 @media(min-width:60rem){.math{grid-template-columns:minmax(0,27rem) minmax(0,1fr);column-gap:4.5rem;align-items:start}}
 .tabs{display:none;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
 .js .tabs{display:flex}
-.tab{min-height:2.5rem;padding:.4rem 1.1rem .45rem;border:3px solid var(--ink);border-radius:99rem;background:transparent;font-weight:700;cursor:pointer}
+.tab{min-height:2.75rem;padding:.45rem 1.15rem .5rem;border:3px solid var(--ink);border-radius:99rem;background:transparent;font-weight:700;cursor:pointer}
 .tab:hover{background:var(--sheet)}
 .tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .bill+.bill{margin-top:2rem}
@@ -729,6 +737,140 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     <p class="fine">Plan prices in US dollars as of December 3, 2026. Monthly services are as listed on Impact Business Solutions on November 27, 2026.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){return document.getElementById(id);}
+  function all(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+
+  /* ---------- Menu (phones) ---------- */
+  var menuBtn=$('menu-btn'),menu=$('menu');
+  function setMenu(open){menuBtn.setAttribute('aria-expanded',String(open));menu.hidden=!open;}
+  menuBtn.addEventListener('click',function(){setMenu(menuBtn.getAttribute('aria-expanded')!=='true');});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')){setMenu(false);}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menuBtn.getAttribute('aria-expanded')==='true'){setMenu(false);menuBtn.focus();}
+  });
+
+  /* ---------- Where each dollar goes: one plan's slip at a time ---------- */
+  var tabs=all('[data-split]');
+  function showSplit(key){
+    tabs.forEach(function(tab){
+      var k=tab.getAttribute('data-split'),on=k===key;
+      tab.setAttribute('aria-pressed',String(on));
+      $('split-'+k).hidden=!on;
+    });
+  }
+  tabs.forEach(function(tab){tab.addEventListener('click',function(){showSplit(tab.getAttribute('data-split'));});});
+  if(tabs.length){showSplit(tabs[0].getAttribute('data-split'));}
+
+  /* ---------- Join: one form for joining free, asking for a plan or sponsoring ---------- */
+  var form=$('join-form'),relay=(form.getAttribute('data-relay')||'').replace(/\/$/,'');
+  var go=$('jn-go'),err=$('jn-err'),done=$('jn-done');
+  var wants=all('input[name="want"]',form);
+  var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var busy=false,sent=false;
+
+  function want(){return wants.filter(function(w){return w.checked;})[0]||wants[0];}
+  function nameButton(){go.textContent=want().getAttribute('data-go');}
+  function val(id){return $(id).value.trim();}
+  function digits(s){return s.replace(/\D/g,'').length;}
+  function mark(input,messageId,bad){input.setAttribute('aria-invalid',String(bad));$(messageId).hidden=!bad;return !bad;}
+
+  wants.forEach(function(w){w.addEventListener('change',nameButton);});
+
+  /* Any "Join free", "Choose ..." or "Sponsor a newcomer" link picks that choice in the form. */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('[data-choose]'):null;
+    if(!el){return;}
+    var pick=wants.filter(function(w){return w.value===el.getAttribute('data-choose');})[0];
+    if(!pick){return;}
+    if(!done.hidden){backToForm();}
+    pick.checked=true;
+    nameButton();
+  });
+
+  function checkForm(){
+    var name=$('jn-name'),phone=$('jn-phone'),mail=$('jn-email');
+    var hasPhone=!!val('jn-phone'),hasMail=!!val('jn-email');
+    var okName=mark(name,'jn-name-err',!val('jn-name'));
+    var okPhone=mark(phone,'jn-phone-err',hasPhone&&digits(phone.value)<10);
+    var okMail=mark(mail,'jn-email-err',hasMail&&!EMAIL.test(val('jn-email')));
+    var okReach=hasPhone||hasMail;
+    $('jn-reach-err').hidden=okReach;
+    if(!okReach){phone.setAttribute('aria-invalid','true');}
+    var first=!okName?name:!okReach?phone:!okPhone?phone:!okMail?mail:null;
+    if(first){first.focus();}
+    return !first;
+  }
+  /* A message goes away as soon as its field is put right. */
+  $('jn-name').addEventListener('input',function(){
+    if(!$('jn-name-err').hidden&&val('jn-name')){mark(this,'jn-name-err',false);}
+  });
+  ['jn-phone','jn-email'].forEach(function(id){$(id).addEventListener('input',function(){
+    var phone=$('jn-phone'),mail=$('jn-email'),hasPhone=!!val('jn-phone'),hasMail=!!val('jn-email');
+    if(!$('jn-reach-err').hidden&&(hasPhone||hasMail)){$('jn-reach-err').hidden=true;phone.setAttribute('aria-invalid','false');}
+    if(!$('jn-phone-err').hidden&&(!hasPhone||digits(phone.value)>=10)){mark(phone,'jn-phone-err',false);}
+    if(!$('jn-email-err').hidden&&(!hasMail||EMAIL.test(val('jn-email')))){mark(mail,'jn-email-err',false);}
+  });});
+
+  /* Everything typed is put on the page with textContent, so it can only ever be text. */
+  function showDone(body,choice,reply){
+    var next=reply?'We’ll get in touch to set things up.':'This form is a demo, so nothing was sent.';
+    if(reply&&typeof reply.id==='string'&&reply.id){next+=' Your request number is '+reply.id+'.';}
+    $('jn-done-tag').textContent=reply?'Request sent':'Demo request';
+    $('jn-done-h').textContent=choice.getAttribute('data-done');
+    $('jn-done-next').textContent=next;
+    $('jn-f-name').textContent=body.name;
+    $('jn-f-biz').textContent=body.business;
+    $('jn-f-biz-row').hidden=!body.business;
+    $('jn-f-reach').textContent=[body.phone,body.email].filter(Boolean).join(' or ');
+    sent=!!reply;
+    form.hidden=true;
+    done.hidden=false;
+    try{$('jn-done-h').focus();}catch(x){}
+  }
+  function backToForm(){
+    if(sent){form.reset();sent=false;nameButton();}
+    done.hidden=true;
+    form.hidden=false;
+  }
+  $('jn-back').addEventListener('click',function(){backToForm();try{$('jn-name').focus();}catch(x){}});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy||!checkForm()){return;}
+    var choice=want();
+    var body={
+      name:val('jn-name'),business:val('jn-biz'),trade:$('jn-trade').value,town:val('jn-town'),
+      phone:val('jn-phone'),email:val('jn-email'),want:choice.value,heard:$('jn-heard').value,
+      note:val('jn-note'),website:$('jn-web').value,
+      items:(choice.getAttribute('data-items')||'').split(',').filter(Boolean)
+    };
+    err.hidden=true;
+    if(!relay){showDone(body,choice,null);return;}
+    busy=true;go.disabled=true;go.textContent='Sending…';
+    var stop=window.AbortController?new AbortController():null;
+    var timer=stop?setTimeout(function(){stop.abort();},15000):0;
+    fetch(relay+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:stop?stop.signal:undefined})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b||{}};},function(){return {ok:false,b:{}};});})
+      .then(function(res){
+        if(!res.ok||!res.b.ok){
+          var refusal=new Error(typeof res.b.error==='string'?res.b.error:'');
+          refusal.fromRelay=true;
+          throw refusal;
+        }
+        showDone(body,choice,res.b);
+      })
+      .catch(function(x){
+        err.textContent=(x&&x.fromRelay&&x.message)||'We couldn’t send your request. Check your connection and try again.';
+        err.hidden=false;
+      })
+      .then(function(){clearTimeout(timer);busy=false;go.disabled=false;nameButton();});
+  });
+})();
+</script>
 
 </body>
 </html>

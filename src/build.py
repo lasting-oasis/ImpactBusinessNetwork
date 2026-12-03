@@ -254,6 +254,7 @@ def render(local_font=None, relay=None, draft=None):
         "{{TRADES}}": options(D.TRADES),
         "{{HEARD}}": options(D.HEARD),
         "{{SOLUTIONS_URL}}": attr(D.SOLUTIONS_URL),
+        "{{SITE_URL}}": attr(D.SITE_URL),
         "{{AS_OF}}": D.AS_OF,
         "{{SOLUTIONS_AS_OF}}": D.SOLUTIONS_AS_OF,
     }.items():

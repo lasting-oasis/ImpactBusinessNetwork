@@ -47,6 +47,20 @@ class Document(unittest.TestCase):
         self.assertEqual(len(metas), 1)
         self.assertTrue(50 <= len(metas[0].attrs["content"]) <= 160)
 
+    def test_names_its_public_address_for_search_and_link_previews(self):
+        links = {l.attrs.get("rel"): l.attrs.get("href") for l in self.doc.tagged("link")}
+        self.assertEqual(links.get("canonical"), D.SITE_URL)
+        shared = {m.attrs["property"]: m.attrs["content"] for m in self.doc.tagged("meta") if "property" in m.attrs}
+        described = [m.attrs["content"] for m in self.doc.tagged("meta") if m.attrs.get("name") == "description"][0]
+        self.assertEqual(shared.get("og:url"), D.SITE_URL)
+        self.assertEqual(shared.get("og:title"), "Impact Business Network")
+        self.assertEqual(shared.get("og:description"), described)
+
+    def test_has_a_tab_icon_that_needs_no_extra_file(self):
+        icons = [l.attrs["href"] for l in self.doc.tagged("link") if l.attrs.get("rel") == "icon"]
+        self.assertEqual(len(icons), 1)
+        self.assertTrue(icons[0].startswith("data:image/svg+xml,"))
+
     def test_every_in_page_link_has_a_target(self):
         ids = {n.attrs["id"] for n in self.doc.walk() if "id" in n.attrs}
         wanted = {n.attrs["href"][1:] for n in self.doc.tagged("a") if n.attrs.get("href", "").startswith("#")}
