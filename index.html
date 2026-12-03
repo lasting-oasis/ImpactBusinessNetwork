@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Impact Business Network</title>
+<meta name="description" content="A free network of local businesses that send each other work. Every job is written down, and monthly plans show where each dollar goes.">
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{
+  /* The same phone book as Impact Business Solutions: yellow paper, black ink, white boxed ads,
+     ballpoint-blue pen marks, halftone dots. This is the page where the pen has been busy:
+     a referral is an arrow from one listing to another, a count is tally marks, a cut is a strike.
+     Layout: full-bleed bands in paper, sheet, ink and pen; left aligned; one sticky header. */
+  --paper:#FFDB1F;
+  --paper-shade:#F1C900;
+  --ink:#000000;
+  --ink-soft:#3F3700;
+  --sheet:#FFFFFF;
+  --pen:#1838B4;
+  --bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --gutter:1.25rem;
+  --stick:4.5rem;
+  color-scheme:light;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1rem;line-height:1.45;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+section[id]{scroll-margin-top:var(--stick)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--paper);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--paper);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.y{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* Header */
+.head{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--paper)}
+.head-in{display:flex;align-items:center;gap:.75rem;min-height:3.5rem}
+.brand{display:flex;align-items:center;gap:.55rem;margin-right:auto;text-decoration:none}
+.logo{width:2rem;height:2rem;flex:none}
+.brand-name{display:grid}
+.brand-name b{font-size:1.5rem;line-height:.85}
+.brand-name span{font-size:.6875rem;font-weight:600;line-height:1.25;white-space:nowrap}
+.nav{display:none}
+.nav a{padding:.45rem .75rem;border-radius:.5rem;font-size:.9375rem;font-weight:600;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.2)}
+.head .btn{min-height:2.25rem;padding:.35rem .8rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(max-width:24.4rem){.head-in{gap:.5rem}.head .btn{padding-inline:.6rem;font-size:.875rem}}
+@media(max-width:21.9rem){.head .btn{display:none}}
+.menu-btn{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:2px solid var(--paper);border-radius:.5rem;background:transparent;color:var(--paper);cursor:pointer}
+.menu-btn .ico{width:1.25rem;height:1.25rem}
+.menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-shut{display:none}
+.menu{position:absolute;inset:100% 0 auto;display:grid;padding:.25rem var(--gutter) 1rem;border-top:2px solid rgba(255,219,31,.3);background:var(--ink);box-shadow:0 1rem 1.5rem rgba(0,0,0,.3)}
+.menu a{padding:.8rem 0;border-bottom:2px dotted rgba(255,219,31,.45);font-size:1.75rem;line-height:1;text-decoration:none}
+.head :focus-visible{outline-color:var(--paper)}
+@media(min-width:58rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
+html:not(.js) .menu-btn{display:none}
+
+/* While the numbers are placeholders: a notice under the header and a pen tag beside each figure. */
+.draft-note{background:var(--sheet);border-bottom:3px dashed var(--pen);font-size:.9375rem}
+.draft-note .wrap{padding-block:.6rem}
+.draft{display:inline-block;margin-left:.45rem;padding:.12rem .5rem .16rem;border:2px dashed var(--pen);border-radius:99rem;color:var(--pen);font-family:var(--text);font-stretch:100%;font-size:.75rem;font-weight:700;line-height:1.2;letter-spacing:0;vertical-align:middle;white-space:nowrap}
+.facts.dark .draft,.band.pen .band-head .draft{border-color:currentColor;color:inherit}
+
+/* Bands */
+.band{padding-block:3rem}
+.band.sheet{background:var(--sheet)}
+.band.ink{background:var(--ink);color:var(--paper)}
+.band.pen{background:var(--pen);color:var(--sheet)}
+.band.ink :focus-visible,.band.pen :focus-visible{outline-color:var(--paper)}
+.band-head{display:grid;gap:.6rem;max-width:44rem;margin-bottom:1.75rem}
+.band-head h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.92;letter-spacing:-.018em}
+.band-head p{font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.band.pen .band-head a{font-weight:700}
+@media(min-width:48rem){.band{padding-block:4rem}}
+
+/* Hero: the headline as four stacked lines, and beside it a page from the book with the pen's marks on it.
+   On a phone the page follows the headline. */
+.hero{overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-block:2rem .5rem}
+.hero h1{font-size:clamp(3.25rem,15.5vw,6rem);line-height:.86;letter-spacing:-.022em}
+.hero h1 span{display:block}
+.lede{max-width:34rem;font-size:1.125rem;line-height:1.38;font-weight:450}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.pagefig{justify-self:center;width:min(100%,29rem);padding:.75rem .75rem 0 .25rem}
+.page{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-2deg);filter:drop-shadow(.5rem .5rem 0 var(--ink))}
+.pagefig figcaption{margin-top:1.4rem;font-size:.875rem;font-weight:600;text-wrap:pretty}
+@media(min-width:64rem){
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,29rem);column-gap:3rem;align-items:center;padding-block:2.5rem 1rem}
+  .hero h1{grid-column:1;font-size:clamp(5.25rem,8.1vw,6.75rem)}
+  .hero-sub{grid-column:1}
+  .pagefig{grid-column:2;grid-row:1/span 2}
+}
+.field{height:clamp(5.5rem,11vw,9rem);background:radial-gradient(circle,var(--ink) 0 26%,transparent 28%) 0 0/1.75rem 1.75rem;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 85%);mask-image:linear-gradient(to bottom,transparent 0,#000 85%)}
+
+/* The page in the hero. Print in ink; everything with class "mark" is the pen. */
+.pg-sheet{fill:var(--sheet);stroke:var(--ink);stroke-width:3}
+.pg-strip{fill:var(--ink)}
+.pg-head{fill:var(--paper);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:30px;letter-spacing:-.01em}
+.pg-cat{fill:var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:23px}
+.pg-rule{stroke:var(--ink);stroke-width:2.5}
+.pg-lead{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 7}
+.pg-name,.pg-num{fill:var(--ink);font-family:var(--text);font-size:19px;paint-order:stroke;stroke:var(--sheet);stroke-width:9px;stroke-linejoin:round}
+.pg-name{font-weight:500}
+.pg-num{font-weight:700;font-variant-numeric:tabular-nums}
+.mark{fill:none;stroke:var(--pen);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+/* The one automatic animation on the page: the pen draws its marks in order, once. */
+@media(prefers-reduced-motion:no-preference){
+  .mark{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;animation:draw .55s cubic-bezier(.45,0,.2,1) forwards;animation-delay:calc(.7s + var(--i)*.5s)}
+  .mark.tally{animation-duration:.14s;animation-timing-function:ease-out;animation-delay:calc(2.3s + (var(--i) - 3)*.16s)}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* How a job gets counted: three steps beside a till slip, then the rules. */
+.count{display:grid;gap:2.5rem}
+.count-l{display:contents}
+.count .flow{order:1}
+.count .slip{order:2}
+.count .facts{order:3;margin-top:.5rem}
+@media(min-width:56rem){
+  .count{grid-template-columns:minmax(0,1fr) minmax(0,24rem);column-gap:4rem;align-items:start}
+  .count-l{display:grid;gap:2.75rem}
+  .count .facts{grid-template-columns:minmax(0,1fr);gap:1.1rem;margin-top:0}
+}
+.flow{position:relative;display:grid;gap:1.75rem;counter-reset:step}
+.flow::before{content:"";position:absolute;top:1.75rem;bottom:1.75rem;left:calc(1.75rem - 1.5px);border-left:3px dotted var(--ink)}
+.flow li{counter-increment:step;position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.9rem;row-gap:.25rem;align-items:start}
+.flow-ico{grid-row:1/span 2;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--ink);color:var(--paper)}
+.flow-ico .ico{width:1.75rem;height:1.75rem}
+.flow h3{padding-top:.3rem;font-size:1.25rem;font-weight:700;line-height:1.2}
+.flow h3::before{content:counter(step) ". ";color:var(--pen)}
+.flow p{grid-column:2;max-width:30rem;line-height:1.4;color:var(--ink-soft)}
+
+.slip{position:relative;padding:1.25rem 1.15rem 1.6rem;background:var(--sheet);
+  filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(.4rem .4rem 0 var(--ink))}
+.slip::after{content:"";position:absolute;left:0;right:0;top:100%;height:.6rem;
+  background:conic-gradient(from -45deg at 50% 100%,var(--sheet) 90deg,transparent 0) 0 0/1.2rem 100% repeat-x}
+.slip-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.25rem .75rem;padding-bottom:.8rem;border-bottom:3px dashed var(--ink)}
+.slip-head h3{font-size:2.5rem;line-height:.88;letter-spacing:-.015em}
+.slip-sub{grid-column:1/-1;font-size:.875rem;font-weight:700;color:var(--pen)}
+.saved{align-self:center;padding:.2rem .6rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.rows li{display:grid;align-items:center;gap:.25rem .6rem;padding:.65rem 0;border-bottom:2px dotted var(--ink)}
+.rows .nm{font-weight:700;line-height:1.2}
+.rows .nm small{display:block;margin-top:.15rem;font-size:.8125rem;font-weight:500;color:var(--ink-soft)}
+.rows .pr{min-width:3.4rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.375rem;line-height:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-rows li{grid-template-columns:minmax(0,1fr) auto auto}
+.how{padding:.2rem .7rem .26rem;border:2px solid var(--pen);border-radius:50%;color:var(--pen);font-size:.75rem;font-weight:700;line-height:1.2;white-space:nowrap}
+.slip-tot{display:grid;gap:.55rem;margin-top:1rem}
+.slip-tot div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem}
+.slip-tot dt{font-weight:600}
+.slip-tot dd{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2.375rem;line-height:1;font-variant-numeric:tabular-nums}
+.slip-tot .lesser{padding-top:.5rem;border-top:2px dotted var(--ink)}
+.slip-tot .lesser dd{font-size:1.375rem}
+.small{font-size:.8125rem;color:var(--ink-soft)}
+.slip .small{margin-top:.85rem}
+
+/* Short facts in a row: the counting rules on white, the plan terms on black. */
+.facts{display:grid;gap:1rem;margin-top:2.75rem}
+@media(min-width:44rem){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}}
+.facts li{display:grid;align-content:start;gap:.4rem;padding-top:.75rem;border-top:2px dotted var(--ink)}
+.facts b{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:.95;letter-spacing:-.01em}
+.facts span{font-size:.9375rem;font-weight:500;text-wrap:pretty}
+.facts.dark li{border-top-color:rgba(255,219,31,.65)}
+.facts.dark b .draft{vertical-align:.2em}
+
+/* Plans: boxed ads on black. Membership is the outlined one. */
+.tiers{display:grid;gap:.875rem}
+@media(min-width:40rem){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:70rem){.tiers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tier{display:flex;flex-direction:column;gap:.75rem;padding:1.1rem 1rem 1.15rem;border:3px solid var(--sheet);background:var(--sheet);color:var(--ink)}
+.tier.free{border-color:var(--paper);background:transparent;color:var(--paper)}
+.tier h3{font-size:2.75rem;line-height:.86;letter-spacing:-.018em}
+.tier-for{font-weight:600;line-height:1.25}
+.tier-pr{font-size:2.75rem;line-height:.9;font-variant-numeric:tabular-nums}
+.tier-pr small{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:600;letter-spacing:0}
+.tier-sep{margin-top:-.35rem;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.dots{display:flex;flex-wrap:wrap;gap:.25rem}
+.dots i{width:1.1rem;height:.5rem;border-radius:99rem;background:var(--pen)}
+.tier-plus{padding-top:.75rem;border-top:3px dotted currentColor;font-size:.875rem;font-weight:700}
+.tier-gets{display:grid;gap:.65rem;align-content:start}
+.tier-gets li{font-size:.9375rem;line-height:1.38}
+.tier-gets a{color:var(--pen);font-weight:700}
+.tier-gets span{display:block}
+.tier.free .tier-gets li{padding-left:1.1rem;background:radial-gradient(circle at .3rem .68em,var(--paper) 0 .22rem,transparent .25rem) no-repeat;font-weight:500}
+.tier .btn{align-self:flex-start;margin-top:auto}
+
+/* Where each dollar goes: one slip per plan, with the split as a bar and an itemized list. */
+.math{display:grid;gap:2.75rem}
+@media(min-width:60rem){.math{grid-template-columns:minmax(0,27rem) minmax(0,1fr);column-gap:4.5rem;align-items:start}}
+.tabs{display:none;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
+.js .tabs{display:flex}
+.tab{min-height:2.5rem;padding:.4rem 1.1rem .45rem;border:3px solid var(--ink);border-radius:99rem;background:transparent;font-weight:700;cursor:pointer}
+.tab:hover{background:var(--sheet)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bill+.bill{margin-top:2rem}
+.bar{display:flex;height:1.6rem;margin-top:1rem;border:3px solid var(--ink);border-radius:99rem;background:var(--ink);overflow:hidden}
+.bar i+i{border-left:3px solid var(--ink)}
+.s1{background:var(--ink)}
+.s2{background:var(--sheet) radial-gradient(circle,var(--ink) 0 30%,transparent 34%) 0 0/.42rem .42rem}
+.s3{background:var(--pen)}
+.s4{background:var(--paper)}
+.s5{background:var(--paper-shade)}
+.bill-rows li{grid-template-columns:auto minmax(0,1fr) auto auto;align-items:start}
+.key{width:1rem;height:1rem;margin-top:.15rem;border:2px solid var(--ink);border-radius:50%}
+.key.s2{background-size:.28rem .28rem}
+.bill-rows .pc{padding-top:.1rem;font-size:.875rem;font-weight:700;color:var(--pen);font-variant-numeric:tabular-nums}
+.how-low{display:grid;gap:2.25rem}
+@media(min-width:40rem){.how-low{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}}
+.how-low h3{margin-bottom:.6rem;font-size:2rem;line-height:.95}
+.how-low li{padding:.6rem 0;border-bottom:2px dotted var(--ink)}
+.cut li{font-size:1.125rem;font-weight:600}
+.cut s{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:.17em}
+.instead b{display:block;font-size:1.0625rem}
+.instead span{font-size:.9375rem;color:var(--ink-soft)}
+
+/* Newcomer fund: the totals are published even while they are zero. */
+.fund{display:grid;gap:2.25rem}
+@media(min-width:56rem){.fund{grid-template-columns:minmax(0,1fr) minmax(0,23rem);column-gap:4.5rem;align-items:start}}
+.fund .band-head{margin-bottom:0}
+.fund-tot{display:flex;flex-wrap:wrap;gap:1.25rem 3.5rem;margin-top:1.75rem}
+.fund-tot dt{font-size:.9375rem;font-weight:600}
+.fund-tot dd{font-size:clamp(3.75rem,13vw,5.5rem);line-height:.9;font-variant-numeric:tabular-nums}
+.fund-asof{margin-top:1rem;font-size:.875rem;font-weight:500}
+.sponsor{display:grid;gap:.75rem;justify-items:start;padding:1.25rem;border:3px solid var(--sheet);border-radius:.75rem}
+.sponsor h3{font-size:2rem;line-height:.95}
+.sponsor p{font-weight:500;text-wrap:pretty}
+
+/* Join */
+.join{display:grid;gap:1.5rem}
+@media(min-width:60rem){.join{grid-template-columns:minmax(0,21rem) minmax(0,1fr);column-gap:4.5rem;align-items:start}}
+.join .band-head{margin-bottom:1rem}
+@media(min-width:60rem){.join>div:first-child{position:sticky;top:calc(var(--stick) + .5rem)}}
+.demo{max-width:46rem;padding:.75rem .9rem;border:2px dashed var(--pen);border-radius:.5rem;background:var(--sheet);font-size:.9375rem}
+.demo+.demo{margin-top:.75rem}
+.panel{padding:1.1rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--sheet)}
+.inp{width:100%;min-width:0;min-height:3rem;padding:.55rem .8rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);color:var(--ink);font-size:1.0625rem;font-weight:500;-webkit-appearance:none;appearance:none}
+.inp::placeholder{color:var(--ink-soft);opacity:.75}
+.inp:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.inp[aria-invalid="true"]{border-color:var(--bad)}
+textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
+select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 18l14 14 14-14'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:1.1rem}
+.jn-form{display:grid;gap:1.25rem}
+.jn-form label{font-size:.875rem;font-weight:700}
+.jn-f label span{font-weight:500;color:var(--ink-soft)}
+.wants{display:grid;gap:.5rem;min-width:0;padding:0;border:0}
+.wants legend,.jn-h{padding:0;margin-bottom:.6rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;letter-spacing:-.01em}
+.want{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:.5rem;cursor:pointer}
+.jn-form .want{font-size:1rem}
+.want input{-webkit-appearance:none;appearance:none;width:1.3rem;height:1.3rem;flex:none;margin:0;border:3px solid var(--ink);border-radius:50%;background:var(--sheet);cursor:pointer}
+.want input:checked{border-color:var(--pen);background:radial-gradient(circle,var(--pen) 0 42%,var(--sheet) 48%)}
+.want:has(input:checked){border-color:var(--pen);box-shadow:.3rem .3rem 0 var(--pen)}
+.want small{margin-left:auto;font-size:.875rem;font-weight:600;color:var(--ink-soft);text-align:right}
+.jn-fields{display:grid;gap:.9rem 1rem}
+@media(min-width:40rem){.jn-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.jn-wide{grid-column:1/-1}}
+.jn-f{display:grid;gap:.35rem;align-content:start}
+.hint{font-size:.8125rem;font-weight:500;color:var(--ink-soft)}
+.err{font-size:.8125rem;font-weight:700;color:var(--bad)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.jn-form .btn{justify-self:start}
+.done{display:grid;gap:.9rem;justify-items:start;max-width:44rem;border-color:var(--pen);box-shadow:.45rem .45rem 0 var(--pen)}
+.done h3{font-size:clamp(2rem,7vw,3rem);line-height:.95}
+.done h3:focus{outline:0}
+.done .when{font-size:1.25rem;font-weight:700;line-height:1.25}
+.done dl{display:grid;gap:.5rem;width:100%;padding-block:.9rem;border-block:2px dotted var(--ink)}
+.done dt{font-size:.75rem;font-weight:700;color:var(--ink-soft)}
+.done dd{font-weight:500;overflow-wrap:anywhere}
+
+/* Footer */
+.foot{background:var(--ink);color:var(--paper)}
+.foot .wrap{display:grid;gap:1.75rem;padding-block:2.75rem 2rem}
+@media(min-width:48rem){.foot .wrap{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));column-gap:2.5rem}.fine{grid-column:1/-1}}
+.foot h2{font-size:1.375rem;line-height:1}
+.foot ul{display:grid;gap:.45rem;margin-top:.7rem;font-weight:500}
+.foot p{max-width:24rem;margin-top:.7rem;font-size:.9375rem}
+.foot dl{display:grid;gap:.8rem;margin-top:.7rem}
+.foot dt{font-size:.8125rem;font-weight:600}
+.foot dd{margin-top:.3rem}
+.foot :focus-visible{outline-color:var(--paper)}
+.todo{display:inline-block;padding:.3rem .65rem;border:2px dashed var(--paper);font-size:.9375rem;font-weight:600}
+.fine{max-width:none!important;margin-top:0!important;padding-top:1rem;border-top:2px dotted var(--paper);font-size:.8125rem!important}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-reach" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H23l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M14 18h20M14 25h12"/></symbol>
+  <symbol id="i-done" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 24.5l6.5 6.5L34 18"/></symbol>
+  <symbol id="i-slip" viewBox="0 0 48 48"><path d="M12 5h17l9 9v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path d="M28 5v10h10M16 24h16M16 31h16M16 37h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 48 48"><path d="M7 13h34M7 24h34M7 35h34"/></symbol>
+  <symbol id="i-close" viewBox="0 0 48 48"><path d="M10 10l28 28M38 10L10 38"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Impact Business Network, top of the page">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="currentColor"/></svg>
+      <span class="brand-name"><b class="d">Impact</b><span>Business Network</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#count">How it counts</a>
+      <a href="#plans">Plans</a>
+      <a href="#math">The money</a>
+      <a href="#fund">Newcomer fund</a>
+      <a href="https://lasting-oasis.github.io/impact-business-solutions/">Solutions</a>
+    </nav>
+    <a class="btn y" href="#join" data-choose="free">Join free</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
+      <span class="vh">Menu</span>
+    </button>
+  </div>
+  <nav class="menu d" id="menu" aria-label="Menu" hidden>
+    <a href="#count">How it counts</a>
+    <a href="#plans">Plans</a>
+    <a href="#math">The money</a>
+    <a href="#fund">Newcomer fund</a>
+    <a href="#join" data-choose="free">Join free</a>
+    <a href="https://lasting-oasis.github.io/impact-business-solutions/">Solutions</a>
+  </nav>
+</header>
+<div class="draft-note" id="draft-note"><p class="wrap"><b>Draft page.</b> Prices, percentages and terms are placeholders, and member statements are still being built.</p></div>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <h1 class="d"><span>Send a</span> <span>neighbor work.</span> <span>See what</span> <span>comes back.</span></h1>
+    <div class="hero-sub">
+      <p class="lede">Impact Business Network is a free group of local businesses that send each other customers. Every referral and every job is written down, so each month you can see what the network brought you.</p>
+      <p class="cta"><a class="btn" href="#join" data-choose="free">Join free</a><a class="btn alt" href="#plans">See the plans</a></p>
+    </div>
+    <figure class="pagefig">
+<svg class="page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" role="img" aria-labelledby="pg-title pg-desc">
+<title id="pg-title">An example page from the member directory</title>
+<desc id="pg-desc">Rosa’s Cleaning is circled in pen. An arrow runs from it to Dre’s Heating &amp; Air, which has 5 tally marks beside it.</desc>
+<clipPath id="pg-clip"><rect x="1.5" y="1.5" width="497" height="517" rx="12"/></clipPath>
+<rect class="pg-sheet" x="1.5" y="1.5" width="497" height="517" rx="12"/>
+<rect class="pg-strip" x="0" y="0" width="500" height="54" clip-path="url(#pg-clip)"/>
+<text class="pg-head" x="30" y="37">Your neighbors</text>
+<text class="pg-cat" x="30" y="100">Cleaning</text>
+<line class="pg-rule" x1="30" y1="109" x2="392" y2="109"/>
+<line class="pg-lead" x1="30" y1="150" x2="392" y2="150"/>
+<text class="pg-name" x="30" y="155">Rosa’s Cleaning</text>
+<text class="pg-num" x="392" y="155" text-anchor="end">555-0142</text>
+<line class="pg-lead" x1="30" y1="196" x2="392" y2="196"/>
+<text class="pg-name" x="30" y="201">Two Sisters Maids</text>
+<text class="pg-num" x="392" y="201" text-anchor="end">555-0108</text>
+<text class="pg-cat" x="30" y="241">Heating and air</text>
+<line class="pg-rule" x1="30" y1="250" x2="392" y2="250"/>
+<line class="pg-lead" x1="30" y1="291" x2="392" y2="291"/>
+<text class="pg-name" x="30" y="296">Dre’s Heating &amp; Air</text>
+<text class="pg-num" x="392" y="296" text-anchor="end">555-0177</text>
+<text class="pg-cat" x="30" y="336">Lawn care</text>
+<line class="pg-rule" x1="30" y1="345" x2="392" y2="345"/>
+<line class="pg-lead" x1="30" y1="386" x2="392" y2="386"/>
+<text class="pg-name" x="30" y="391">Green Row Lawn Care</text>
+<text class="pg-num" x="392" y="391" text-anchor="end">555-0119</text>
+<text class="pg-cat" x="30" y="431">Plumbing</text>
+<line class="pg-rule" x1="30" y1="440" x2="392" y2="440"/>
+<line class="pg-lead" x1="30" y1="481" x2="392" y2="481"/>
+<text class="pg-name" x="30" y="486">Pop’s Plumbing</text>
+<text class="pg-num" x="392" y="486" text-anchor="end">555-0163</text>
+<path class="mark oval" style="--i:0" pathLength="1" d="M42 136.3L46.2 135.6Q50.3 134.8 55 134.1Q59.8 133.4 65.2 132.8Q70.6 132.2 76.6 131.6Q82.6 131.1 89.4 130.6Q96.1 130.1 103.5 129.7Q111 129.3 119.3 128.9Q127.5 128.6 136.8 128.3Q146.1 128 156.9 127.7Q167.7 127.4 181.7 127.2Q195.7 127 217 126.7Q238.3 126.5 250.6 126.4Q262.9 126.3 273.1 126.3Q283.3 126.4 292.3 126.5Q301.2 126.6 309.3 126.7Q317.3 126.9 324.6 127.2Q331.9 127.4 338.5 127.7Q345.1 128.1 351 128.5Q357 128.9 362.3 129.4Q367.6 129.9 372.3 130.4Q377 131 381.1 131.7Q385.2 132.3 388.6 133.1Q392.1 133.8 394.9 134.7Q397.7 135.6 399.9 136.6Q402.1 137.5 403.7 138.7Q405.2 139.8 406.2 141.2Q407.1 142.6 407.4 145.1Q407.7 147.5 407.4 149.3Q407.1 151.1 406.1 152.5Q405.1 153.8 403.5 155Q401.9 156.1 399.6 157.2Q397.3 158.2 394.4 159.2Q391.5 160.1 388 161Q384.4 161.9 380.2 162.7Q376.1 163.5 371.2 164.2Q366.4 164.9 360.9 165.5Q355.4 166.2 349.3 166.7Q343.2 167.3 336.3 167.8Q329.5 168.3 321.9 168.7Q314.3 169.1 305.9 169.5Q297.5 169.9 288.1 170.2Q278.6 170.5 267.7 170.8Q256.8 171 242.8 171.3Q228.8 171.5 206.8 171.8Q184.8 172 172 172.1Q159.2 172.2 148.7 172.2Q138.2 172.2 129 172.1Q119.7 172 111.5 171.8Q103.2 171.6 95.7 171.4Q88.2 171.1 81.4 170.8Q74.6 170.5 68.4 170Q62.3 169.6 56.8 169.1Q51.4 168.6 46.5 168.1Q41.7 167.5 37.5 166.8Q33.3 166.1 29.7 165.4Q26.1 164.6 23.2 163.7Q20.3 162.9 18 161.9Q15.7 160.9 14.1 159.7Q12.4 158.5 11.4 157.1Q10.4 155.7 10.1 153.3Q9.7 150.9 10 148.9Q10.3 147 11.3 145.6Q12.3 144.2 13.9 143Q15.5 141.8 17.8 140.8Q20.1 139.7 23 138.7Q25.9 137.7 29.5 136.8Q33.1 135.9 37.3 135.1Q41.6 134.3 46.5 133.6Q51.4 132.8 57 132.2Q62.5 131.5 68.8 130.9Q75 130.4 81.9 129.8Q88.9 129.3 96.6 128.9L104.3 128.4"/>
+<path class="mark arrow" style="--i:1" pathLength="1" d="M408 161C471 155 467.9 232 403 266M416 266.2L403 266L410.2 255.2"/>
+<path class="mark oval" style="--i:2" pathLength="1" d="M28.7 281L31.5 280.1Q34.4 279.2 37.9 278.4Q41.3 277.6 45.4 276.8Q49.5 276.1 54.2 275.4Q59 274.7 64.3 274.1Q69.7 273.5 75.7 272.9Q81.7 272.4 88.4 271.9Q95.1 271.4 102.5 271Q109.9 270.5 118.1 270.2Q126.4 269.8 135.6 269.5Q144.8 269.1 155.5 268.8Q166.2 268.6 179.9 268.3Q193.5 268 215.1 267.7Q236.6 267.4 249.1 267.3Q261.7 267.2 271.9 267.2Q282.2 267.2 291.3 267.3Q300.3 267.3 308.4 267.5Q316.5 267.6 323.9 267.9Q331.2 268.1 337.9 268.4Q344.5 268.7 350.5 269.1Q356.5 269.5 361.9 270Q367.2 270.5 372 271.1Q376.7 271.7 380.8 272.4Q384.9 273.1 388.4 273.8Q391.9 274.6 394.8 275.5Q397.7 276.4 399.9 277.4Q402.2 278.4 403.8 279.6Q405.4 280.7 406.3 282.1Q407.3 283.5 407.7 285.9Q408 288.3 407.7 290.2Q407.4 292 406.5 293.4Q405.5 294.7 404 295.9Q402.4 297 400.1 298.1Q397.9 299.1 395 300Q392.2 301 388.6 301.8Q385.1 302.6 381 303.4Q376.8 304.2 372 304.9Q367.2 305.6 361.8 306.2Q356.4 306.8 350.2 307.4Q344.1 308 337.3 308.5Q330.5 309 323 309.4Q315.5 309.9 307.1 310.3Q298.7 310.6 289.3 311Q279.9 311.3 269.1 311.6Q258.3 311.9 244.6 312.2Q231 312.4 208.8 312.7Q186.6 313.1 173.6 313.2Q160.6 313.3 149.9 313.3Q139.3 313.4 130 313.3Q120.7 313.2 112.3 313.1Q104 312.9 96.4 312.7Q88.9 312.5 82 312.1Q75.2 311.8 69 311.4Q62.8 311 57.3 310.5Q51.8 310 46.9 309.4Q42 308.8 37.8 308.1Q33.5 307.4 29.9 306.6Q26.3 305.8 23.3 304.9Q20.3 304 18 303Q15.7 302 14 300.8Q12.3 299.6 11.3 298.2Q10.2 296.8 9.8 294.5Q9.4 292.1 9.7 290.1Q10 288.1 10.9 286.7Q11.8 285.3 13.4 284.1Q15 282.9 17.2 281.9Q19.5 280.8 22.4 279.9Q25.3 278.9 28.8 278Q32.4 277.2 36.6 276.4Q40.8 275.6 45.7 274.9Q50.5 274.2 56.1 273.5Q61.6 272.9 67.8 272.3L74 271.7"/>
+<path class="mark tally" style="--i:3" pathLength="1" d="M433.8 276L429.5 305.3"/>
+<path class="mark tally" style="--i:4" pathLength="1" d="M441.2 276L438.5 303.7"/>
+<path class="mark tally" style="--i:5" pathLength="1" d="M449.5 276L447.5 303"/>
+<path class="mark tally" style="--i:6" pathLength="1" d="M461.1 276L456.5 305.6"/>
+<path class="mark tally slash" style="--i:7" pathLength="1" d="M424 300L466 280"/>
+</svg>
+      <figcaption id="pg-cap">An example page. Rosa’s Cleaning sends Dre’s Heating &amp; Air a customer, and the count goes up.</figcaption>
+    </figure>
+  </div>
+  <div class="field" aria-hidden="true"></div>
+</section>
+
+<section class="band sheet" id="count">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">How a job gets counted</h2>
+      <p>We only count work the network really sent you, and we show you how we know.</p>
+    </div>
+    <div class="count">
+      <div class="count-l">
+        <ol class="flow">
+        <li><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-reach"/></svg></span><h3>A customer reaches you through the network</h3><p>By your directory page, a neighbor’s referral, a tracked link or number, or a promo code.</p></li>
+        <li><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-done"/></svg></span><h3>You do the job and get paid</h3><p>Tell us when it’s done, or let your payment link mark it paid.</p></li>
+        <li><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-slip"/></svg></span><h3>It lands on your statement</h3><p>Once a month you see what you paid and what the network brought in.</p></li>
+        </ol>
+        <ul class="facts">
+      <li><b>Your customers stay yours</b><span>Anyone already on your list when you join is never counted as ours.</span></li>
+      <li><b>You own your number and your list</b><span>Leave the network and both go with you.</span></li>
+      <li><b>Every line says how we know</b><span>A call log, a payment record or your word. We label which.</span></li>
+        </ul>
+      </div>
+      <div class="slip" id="statement">
+        <div class="slip-head">
+          <h3 class="d">Your month</h3>
+          <span class="saved">Example</span>
+          <p class="slip-sub">On the Found plan</p>
+        </div>
+        <ul class="rows st-rows">
+          <li data-paid="240"><span class="nm">Move-out clean<small>A neighbor’s referral</small></span><span class="how">payment</span><b class="pr">$240</b></li>
+          <li data-paid="120"><span class="nm">First weekly clean<small>Your directory page</small></span><span class="how">call log</span><b class="pr">$120</b></li>
+          <li data-paid="180"><span class="nm">Deep clean<small>Promo code</small></span><span class="how">your word</span><b class="pr">$180</b></li>
+        </ul>
+        <dl class="slip-tot">
+          <div><dt>You paid</dt><dd>$190</dd></div>
+          <div><dt>The network brought in</dt><dd>$540</dd></div>
+          <div class="lesser"><dt>New customers</dt><dd id="st-new">3</dd></div>
+        </dl>
+        <p class="small">An invented month, to show what a statement looks like. It is not a promise of results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink" id="plans">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Pick how much we do for you</h2>
+      <p>Membership is free and stays free. Each plan adds work we do for you every month, and includes everything in the plan before it.</p>
+    </div>
+    <ul class="tiers">
+      <li class="tier free" id="plan-free">
+        <h3 class="d">Member</h3>
+        <p class="tier-for">For every local business, with a plan or without.</p>
+        <p class="tier-pr d">Free</p>
+        <p class="tier-plus">What you get:</p>
+        <ul class="tier-gets">
+          <li>A page in the member directory</li>
+          <li>Referrals to and from members near you</li>
+          <li>A statement each month of what the network sent you</li>
+          <li>Guides for your trade, and group workshops</li>
+        </ul>
+        <a class="btn y" href="#join" data-choose="free">Join free</a>
+      </li>
+      <li class="tier" id="plan-found">
+        <h3 class="d">Found</h3>
+        <p class="tier-for">Stay easy to find.</p>
+        <p class="tier-pr d">$190 <small>a month</small><span class="draft">Draft</span></p>
+        <p class="tier-sep">Bought one by one: from $225 a month</p>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="tier-plus">Every month:</p>
+        <ul class="tier-gets">
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m1">Website care</a><span>Updates, backups, security, an uptime check and 1 hour of edits.</span></li>
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m3">Google visibility</a><span>4 profile posts, review responses, a photo refresh and a ranking check.</span></li>
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m8">Performance report</a><span>One page covering your site, Google, social and leads, plus a 15-minute call.</span></li>
+        </ul>
+        <a class="btn" href="#join" data-choose="found">Choose Found</a>
+      </li>
+      <li class="tier" id="plan-growing">
+        <h3 class="d">Growing</h3>
+        <p class="tier-for">Keep customers hearing from you.</p>
+        <p class="tier-pr d">$490 <small>a month</small><span class="draft">Draft</span></p>
+        <p class="tier-sep">Bought one by one: from $575 a month</p>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <p class="tier-plus">Everything in Found, plus:</p>
+        <ul class="tier-gets">
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m4">Social media lite</a><span>12 posts, scheduling and basic engagement.</span></li>
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m7">Email marketing</a><span>2 campaigns, list cleanup and a report.</span></li>
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m12">Automation care</a><span>Your automations monitored and fixed, plus 1 new automation.</span></li>
+        </ul>
+        <a class="btn" href="#join" data-choose="growing">Choose Growing</a>
+      </li>
+      <li class="tier" id="plan-run">
+        <h3 class="d">Run</h3>
+        <p class="tier-for">Know your numbers.</p>
+        <p class="tier-pr d">$680 <small>a month</small><span class="draft">Draft</span></p>
+        <p class="tier-sep">Bought one by one: from $800 a month</p>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <p class="tier-plus">Everything in Growing, plus:</p>
+        <ul class="tier-gets">
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m10">Bookkeeping</a><span>Books categorized and reconciled, with a P&amp;L and balance sheet.</span></li>
+          <li><a href="https://lasting-oasis.github.io/impact-business-solutions/#m11">Financial review call</a><span>A 30-minute call and a one-page summary with 3 actions.</span></li>
+        </ul>
+        <a class="btn" href="#join" data-choose="run">Choose Run</a>
+      </li>
+    </ul>
+    <ul class="facts dark" id="terms">
+      <li><b>Month to month</b><span>Billed on the 1st. Cancel with 30 days’ notice.</span></li>
+      <li><b>On the date, or it’s free<span class="draft">Draft</span></b><span>If we miss a delivery date, that month is free.</span></li>
+      <li><b>Stay free as long as you like<span class="draft">Draft</span></b><span>You never need a plan to be a member.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="math">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Where each dollar goes</h2>
+      <p>Every plan is split the same way. Here it is in dollars, plan by plan.</p>
+    </div>
+    <div class="math">
+      <div>
+        <div class="tabs" role="group" aria-label="Plan to show">
+          <button class="tab" type="button" data-split="found" aria-pressed="true" aria-controls="split-found">Found</button>
+          <button class="tab" type="button" data-split="growing" aria-pressed="false" aria-controls="split-growing">Growing</button>
+          <button class="tab" type="button" data-split="run" aria-pressed="false" aria-controls="split-run">Run</button>
+        </div>
+        <div class="slip bill" id="split-found" data-price="190">
+          <div class="slip-head">
+            <h3 class="d">Found</h3>
+            <p class="slip-sub">$190 a month<span class="draft">Draft</span></p>
+          </div>
+          <div class="bar" aria-hidden="true"><i class="s1" style="flex:70"></i><i class="s2" style="flex:15"></i><i class="s3" style="flex:10"></i><i class="s4" style="flex:5"></i></div>
+          <ul class="rows bill-rows">
+          <li data-part="work" data-amount="133"><i class="key s1" aria-hidden="true"></i><span class="nm">The work itself<small>The tools, the AI that does the first pass and the person who checks it.</small></span><span class="pc">70%</span><b class="pr">$133</b></li>
+          <li data-part="impact" data-amount="29"><i class="key s2" aria-hidden="true"></i><span class="nm">Running Impact<small>Admin, taxes and a reserve for refunds.</small></span><span class="pc">15%</span><b class="pr">$29</b></li>
+          <li data-part="referrals" data-amount="19"><i class="key s3" aria-hidden="true"></i><span class="nm">Referral pool<small>Credit for members who send each other paid jobs.</small></span><span class="pc">10%</span><b class="pr">$19</b></li>
+          <li data-part="newcomers" data-amount="9"><i class="key s4" aria-hidden="true"></i><span class="nm">Newcomer fund<small>A start for businesses that can’t pay yet.</small></span><span class="pc">5%</span><b class="pr">$9</b></li>
+          </ul>
+        </div>
+        <div class="slip bill" id="split-growing" data-price="490">
+          <div class="slip-head">
+            <h3 class="d">Growing</h3>
+            <p class="slip-sub">$490 a month<span class="draft">Draft</span></p>
+          </div>
+          <div class="bar" aria-hidden="true"><i class="s1" style="flex:70"></i><i class="s2" style="flex:15"></i><i class="s3" style="flex:10"></i><i class="s4" style="flex:5"></i></div>
+          <ul class="rows bill-rows">
+          <li data-part="work" data-amount="343"><i class="key s1" aria-hidden="true"></i><span class="nm">The work itself<small>The tools, the AI that does the first pass and the person who checks it.</small></span><span class="pc">70%</span><b class="pr">$343</b></li>
+          <li data-part="impact" data-amount="74"><i class="key s2" aria-hidden="true"></i><span class="nm">Running Impact<small>Admin, taxes and a reserve for refunds.</small></span><span class="pc">15%</span><b class="pr">$74</b></li>
+          <li data-part="referrals" data-amount="49"><i class="key s3" aria-hidden="true"></i><span class="nm">Referral pool<small>Credit for members who send each other paid jobs.</small></span><span class="pc">10%</span><b class="pr">$49</b></li>
+          <li data-part="newcomers" data-amount="24"><i class="key s4" aria-hidden="true"></i><span class="nm">Newcomer fund<small>A start for businesses that can’t pay yet.</small></span><span class="pc">5%</span><b class="pr">$24</b></li>
+          </ul>
+        </div>
+        <div class="slip bill" id="split-run" data-price="680">
+          <div class="slip-head">
+            <h3 class="d">Run</h3>
+            <p class="slip-sub">$680 a month<span class="draft">Draft</span></p>
+          </div>
+          <div class="bar" aria-hidden="true"><i class="s1" style="flex:70"></i><i class="s2" style="flex:15"></i><i class="s3" style="flex:10"></i><i class="s4" style="flex:5"></i></div>
+          <ul class="rows bill-rows">
+          <li data-part="work" data-amount="476"><i class="key s1" aria-hidden="true"></i><span class="nm">The work itself<small>The tools, the AI that does the first pass and the person who checks it.</small></span><span class="pc">70%</span><b class="pr">$476</b></li>
+          <li data-part="impact" data-amount="102"><i class="key s2" aria-hidden="true"></i><span class="nm">Running Impact<small>Admin, taxes and a reserve for refunds.</small></span><span class="pc">15%</span><b class="pr">$102</b></li>
+          <li data-part="referrals" data-amount="68"><i class="key s3" aria-hidden="true"></i><span class="nm">Referral pool<small>Credit for members who send each other paid jobs.</small></span><span class="pc">10%</span><b class="pr">$68</b></li>
+          <li data-part="newcomers" data-amount="34"><i class="key s4" aria-hidden="true"></i><span class="nm">Newcomer fund<small>A start for businesses that can’t pay yet.</small></span><span class="pc">5%</span><b class="pr">$34</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="how-low">
+        <div>
+          <h3 class="d">What we cut</h3>
+          <ul class="cut">
+            <li><s>Retainers and long contracts</s></li>
+            <li><s>A cut of your ad spend</s></li>
+            <li><s>Account-manager meetings</s></li>
+            <li><s>Reports nobody reads</s></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="d">What does the work instead</h3>
+          <ul class="instead">
+            <li><b>AI does the first pass</b><span>Drafts, checks and routine updates are done by software in minutes.</span></li>
+            <li><b>A person checks it</b><span>Nothing goes out until one of us has read it.</span></li>
+            <li><b>Each trade’s playbook is reused</b><span>What we learn setting up one cleaner or heating company carries to the next, so nobody pays for it twice.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pen" id="fund">
+  <div class="wrap fund">
+    <div>
+      <div class="band-head">
+        <h2 class="d">The newcomer fund</h2>
+        <p>5 cents of every plan dollar goes into a fund for businesses that can’t pay yet. It covers a <a href="https://lasting-oasis.github.io/impact-business-solutions/#b5">Launch Kit</a> and the first months of a plan, paid in work and never in cash. We publish the totals here every month.<span class="draft">Draft</span></p>
+      </div>
+      <dl class="fund-tot">
+        <div><dt>In the fund so far</dt><dd class="d" id="fund-in">$0</dd></div>
+        <div><dt>Starts paid for</dt><dd class="d" id="fund-starts">0</dd></div>
+      </dl>
+      <p class="fund-asof">As of December 3, 2026. The network hasn’t opened yet, so both are zero.</p>
+    </div>
+    <div class="sponsor">
+      <h3 class="d">Sponsor a newcomer</h3>
+      <p>Pay for one business’s start yourself. You pick the trade or the neighborhood, and we show you what your money paid for.</p>
+      <a class="btn y" href="#join" data-choose="sponsor">Sponsor a newcomer</a>
+    </div>
+  </div>
+</section>
+
+<section class="band sheet" id="join">
+  <div class="wrap join">
+    <div>
+      <div class="band-head">
+        <h2 class="d">Join the network</h2>
+        <p>Tell us about your business. We’ll get in touch to set up your directory page.</p>
+      </div>
+      <p class="demo" id="join-demo"><b>This form is a demo.</b> Nothing is sent yet.</p>
+      <noscript><p class="demo">This form needs JavaScript to send. Turn it on in your browser and load the page again.</p></noscript>
+    </div>
+    <div>
+      <form class="panel jn-form" id="join-form" data-relay="" novalidate>
+        <fieldset class="wants">
+          <legend>What would you like?</legend>
+          <label class="want" for="want-free"><input type="radio" name="want" id="want-free" value="free" data-items="" data-go="Join free" data-done="You asked to join" checked><span>Join free</span><small>No cost</small></label>
+          <label class="want" for="want-found"><input type="radio" name="want" id="want-found" value="found" data-items="M1,M3,M8" data-go="Ask for the Found plan" data-done="You asked for the Found plan"><span>Found plan</span><small>$190 a month</small></label>
+          <label class="want" for="want-growing"><input type="radio" name="want" id="want-growing" value="growing" data-items="M1,M3,M8,M4,M7,M12" data-go="Ask for the Growing plan" data-done="You asked for the Growing plan"><span>Growing plan</span><small>$490 a month</small></label>
+          <label class="want" for="want-run"><input type="radio" name="want" id="want-run" value="run" data-items="M1,M3,M8,M4,M7,M12,M10,M11" data-go="Ask for the Run plan" data-done="You asked for the Run plan"><span>Run plan</span><small>$680 a month</small></label>
+          <label class="want" for="want-sponsor"><input type="radio" name="want" id="want-sponsor" value="sponsor" data-items="" data-go="Sponsor a newcomer" data-done="You asked to sponsor a newcomer"><span>Sponsor a newcomer</span></label>
+        </fieldset>
+        <div>
+          <p class="jn-h">About you</p>
+          <div class="jn-fields">
+            <div class="jn-f"><label for="jn-name">Your name</label>
+            <input class="inp" id="jn-name" type="text" autocomplete="name" maxlength="80" aria-describedby="jn-name-err">
+            <p class="err" id="jn-name-err" hidden>Enter your name.</p></div>
+            <div class="jn-f"><label for="jn-biz">Business name <span>(optional)</span></label>
+            <input class="inp" id="jn-biz" type="text" autocomplete="organization" maxlength="120"></div>
+            <div class="jn-f"><label for="jn-trade">Trade <span>(optional)</span></label>
+            <select class="inp" id="jn-trade">
+              <option value="">Pick one</option>
+              <option>Cleaning</option>
+              <option>Heating and air</option>
+              <option>Lawn and landscaping</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Painting</option>
+              <option>Auto repair</option>
+              <option>Something else</option>
+            </select></div>
+            <div class="jn-f"><label for="jn-town">Town or zip code <span>(optional)</span></label>
+            <input class="inp" id="jn-town" type="text" autocomplete="address-level2" maxlength="80"></div>
+            <div class="jn-f"><label for="jn-phone">Phone</label>
+            <input class="inp" id="jn-phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="jn-reach-hint jn-reach-err jn-phone-err">
+            <p class="err" id="jn-phone-err" hidden>Enter the full phone number, with its area code.</p></div>
+            <div class="jn-f"><label for="jn-email">Email</label>
+            <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err">
+            <p class="err" id="jn-email-err" hidden>Enter an email address, such as name@example.com.</p></div>
+            <div class="jn-wide">
+              <p class="hint" id="jn-reach-hint">Give us a phone number, an email, or both.</p>
+              <p class="err" id="jn-reach-err" hidden>Enter a phone number or an email so we can reach you.</p>
+            </div>
+            <div class="jn-f jn-wide"><label for="jn-heard">How did you hear about us? <span>(optional)</span></label>
+            <select class="inp" id="jn-heard">
+              <option value="">Pick one</option>
+              <option>A member told me</option>
+              <option>Google</option>
+              <option>Facebook or Instagram</option>
+              <option>A flyer or sign</option>
+              <option>Somewhere else</option>
+            </select></div>
+            <div class="jn-f jn-wide"><label for="jn-note">Anything we should know? <span>(optional)</span></label>
+            <textarea class="inp" id="jn-note" rows="3" maxlength="1500"></textarea></div>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="jn-web">Leave this empty</label><input id="jn-web" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="err" id="jn-err" role="alert" hidden></p>
+        <button class="btn" id="jn-go" type="submit">Join free</button>
+      </form>
+      <div class="panel done" id="jn-done" hidden>
+        <span class="saved" id="jn-done-tag"></span>
+        <h3 class="d" id="jn-done-h" tabindex="-1"></h3>
+        <p class="when" id="jn-done-next"></p>
+        <dl>
+          <div><dt>Name</dt><dd id="jn-f-name"></dd></div>
+          <div id="jn-f-biz-row"><dt>Business</dt><dd id="jn-f-biz"></dd></div>
+          <div><dt>We’ll reach you at</dt><dd id="jn-f-reach"></dd></div>
+        </dl>
+        <button class="btn alt" id="jn-back" type="button">Back to the form</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2 class="d">Impact Business Network</h2>
+      <p>A free network of local businesses that send each other work, with monthly plans priced in the open.</p>
+    </div>
+    <div>
+      <h2 class="d">On this page</h2>
+      <ul>
+        <li><a href="#count">How a job gets counted</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#math">Where each dollar goes</a></li>
+        <li><a href="#fund">The newcomer fund</a></li>
+        <li><a href="#join">Join the network</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="d">Sister site</h2>
+      <ul>
+        <li><a href="https://lasting-oasis.github.io/impact-business-solutions/">Impact Business Solutions</a></li>
+      </ul>
+      <p>Every service we offer, each with what you get and a starter price.</p>
+    </div>
+    <div>
+      <h2 class="d">Contact</h2>
+      <dl>
+        <div><dt>Phone</dt><dd><span class="todo">[Phone number: to be added]</span></dd></div>
+        <div><dt>Email</dt><dd><span class="todo">[Email address: to be added]</span></dd></div>
+      </dl>
+    </div>
+    <p class="fine">Plan prices in US dollars as of December 3, 2026. Monthly services are as listed on Impact Business Solutions on November 27, 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

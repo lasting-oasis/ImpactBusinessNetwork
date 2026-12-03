@@ -118,6 +118,12 @@ class Copy(unittest.TestCase):
         self.assertGreaterEqual(len(D.CUT), 3)
         self.assertEqual(len(D.INSTEAD), 3)
 
+    def test_plan_terms_are_three_titled_sentences(self):
+        self.assertEqual(len(D.TERMS), 3)
+        for title, detail, confirmed in D.TERMS:
+            self.assertTrue(title and detail.endswith("."), title)
+            self.assertIsInstance(confirmed, bool, title)
+
     def test_dates_read_like_dates(self):
         for value in (D.AS_OF, D.SOLUTIONS_AS_OF):
             self.assertRegex(value, r"^[A-Z][a-z]+ \d{1,2}, 20\d\d$")

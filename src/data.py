@@ -50,6 +50,14 @@ TIERS = [
     ("run", "Run", 680, [10, 11], "Know your numbers."),
 ]
 
+# The terms printed under the plans. (title, detail, already confirmed by the partners?)
+# A term that is not confirmed carries a draft mark while DRAFT is True.
+TERMS = [
+    ("Month to month", "Billed on the 1st. Cancel with 30 days' notice.", True),
+    ("On the date, or it's free", "If we miss a delivery date, that month is free.", False),
+    ("Stay free as long as you like", "You never need a plan to be a member.", False),
+]
+
 # Where each plan dollar goes. Percentages must total 100.
 # (key, label, percent, what it pays for)
 SPLIT = [
