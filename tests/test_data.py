@@ -176,9 +176,9 @@ class Money(unittest.TestCase):
 
 
 class Joining(unittest.TestCase):
-    def test_enrollment_stays_off_until_the_partners_approve_where_requests_go(self):
-        # Remove this test in the change that turns enrollment on. Nothing else should set RELAY_URL.
-        self.assertEqual(D.RELAY_URL, "")
+    def test_enrollment_posts_to_the_networks_own_relay(self):
+        # Turned on by the owner on 4 December 2026. The address is the Network's relay, never the Solutions one.
+        self.assertEqual(D.RELAY_URL, "https://ibn-relay.blueoceanlegacies.workers.dev")
 
     def test_two_separate_consents_for_the_directory_and_for_referrals(self):
         self.assertEqual([key for key, label in D.CONSENTS], ["directory", "referrals"])

@@ -324,6 +324,9 @@ def build(out_dir, local_font=None, local_three=None):
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
+    import pages
+    for name in ("track", "account"):          # the tracker and the account page that go with the relay
+        (out / f"{name}.html").write_text(pages.render(fonts(local_font), name), encoding="utf-8")
     form = f"enrollment open, posting to {D.RELAY_URL}" if D.RELAY_URL else "no enrollment: the joining form is a preview"
     print(f"{out / 'index.html'}: {len(page):,} bytes; {form}; {page.count('data-mark=')} planned-or-available marks")
 
