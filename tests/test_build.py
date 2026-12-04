@@ -16,16 +16,28 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import build as B  # noqa: E402
 import data as D  # noqa: E402
-from calc import money, separately, split_dollars, tier_services  # noqa: E402
 from dom import parse  # noqa: E402
+
+SECTIONS = ["top", "network", "learn", "levels", "count", "free", "fund", "partners", "join"]
+OPEN = "https://relay.example"
 
 
 def typo(s):
     return s.replace("'", "’")
 
 
-def tokens(node):
-    return (node.attrs.get("class") or "").split()
+def money(n):
+    return "$" + format(n, ",")
+
+
+def marks(node, key=None):
+    found = node.find_all(lambda n: "data-mark" in n.attrs)
+    return [m for m in found if key is None or m.attrs["data-mark"] == key]
+
+
+def seen(doc):
+    """Everything a visitor can read, top to bottom."""
+    return " ".join(doc.tagged(part)[0].text() for part in ("header", "main", "footer")) + " " + doc.by_id("notice").text()
 
 
 class Document(unittest.TestCase):
@@ -71,13 +83,17 @@ class Document(unittest.TestCase):
         ids = [n.attrs["id"] for n in self.doc.walk() if "id" in n.attrs]
         self.assertEqual(sorted(ids), sorted(set(ids)))
 
-    def test_the_sections_exist_in_reading_order(self):
-        order = [n.attrs["id"] for n in self.doc.tagged("section")]
-        self.assertEqual(order, ["top", "count", "plans", "math", "fund", "join"])
+    def test_the_sections_follow_the_order_the_partners_set(self):
+        # mission, the free network, education, the levels, counting, staying free, newcomers, professionals, joining
+        self.assertEqual([n.attrs["id"] for n in self.doc.tagged("section")], SECTIONS)
 
     def test_every_section_but_the_hero_opens_with_a_second_level_heading(self):
-        for sid in ("count", "plans", "math", "fund", "join"):
-            self.assertTrue(self.doc.by_id(sid).tagged("h2"), sid)
+        for sid in SECTIONS[1:]:
+            self.assertEqual(len(self.doc.by_id(sid).tagged("h2")), 1, sid)
+
+    def test_the_menu_reaches_every_section(self):
+        linked = {a.attrs.get("href") for a in self.doc.by_id("menu").tagged("a")}
+        self.assertLessEqual({"#" + sid for sid in SECTIONS[1:]}, linked)
 
     def test_no_insecure_address(self):
         self.assertNotIn("http://", self.page.replace("http://www.w3.org/", ""))
@@ -92,19 +108,92 @@ class Document(unittest.TestCase):
         self.assertLess(form, library)
         self.assertLess(library, scene)
 
-    def test_links_to_the_sister_site(self):
-        hrefs = [n.attrs.get("href", "") for n in self.doc.tagged("a")]
-        self.assertIn(D.SOLUTIONS_URL, hrefs)
-
     def test_copy_keeps_the_house_rules(self):
-        text = self.doc.by_id("main").text() + " " + self.doc.tagged("footer")[0].text() + " " + self.doc.tagged("header")[0].text()
+        text = seen(self.doc)
         self.assertNotIn("→", text)
         self.assertEqual(re.findall(r"\b[A-Z]{3,}\b", text), [])
-        self.assertEqual(re.findall(r"\b(loans?|lend|lending|cash advance)\b", text.lower()), [])
+
+    def test_the_network_never_offers_a_loan_or_cash(self):
+        # Lenders are named once, as one kind of outside professional. Nothing else may sound like lending.
+        text = seen(self.doc).lower()
+        for kind in D.PARTNER_KINDS:
+            text = text.replace(kind.lower(), "")
+        self.assertEqual(re.findall(r"\b(loans?|lend\w*|cash advance|financing)\b", text), [])
+
+    def test_no_promise_goes_too_far(self):
+        text = seen(self.doc).lower()
+        for word in ("guarantee", "unlimited"):
+            self.assertNotIn(word, text)
+
+    def test_the_only_dollar_amounts_are_the_example_statement_and_the_fund_total(self):
+        jobs = D.STATEMENT["jobs"]
+        allowed = [money(j[2]) for j in jobs] + [money(D.STATEMENT["paid"]), money(sum(j[2] for j in jobs)), money(D.FUND["in"])]
+        self.assertEqual(sorted(re.findall(r"\$[\d,]+", seen(self.doc))), sorted(allowed))
+        elsewhere = " ".join(self.doc.by_id(sid).text() for sid in SECTIONS if sid not in ("count", "fund"))
+        self.assertNotIn("$", elsewhere)
+
+    def test_no_percentage_appears_anywhere(self):
+        text = seen(self.doc).lower()
+        self.assertNotIn("%", text)
+        self.assertNotIn("percent", text)
 
     def test_apostrophes_are_typographic_and_ampersands_escaped(self):
         self.assertIn("Dre’s Heat &amp; Air", self.page)
         self.assertNotIn("'", self.doc.by_id("main").text())
+
+
+class Status(unittest.TestCase):
+    """A visitor can always tell what exists today from what is planned."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = parse(B.render())
+
+    def test_a_notice_says_the_network_has_not_opened_and_names_what_is_available_today(self):
+        notice = self.doc.by_id("notice")
+        self.assertIn("has not opened", notice.text())
+        self.assertIn("Available today", notice.text())
+        self.assertEqual([a.attrs.get("href") for a in notice.tagged("a")], [D.SOLUTIONS_URL])
+
+    def test_the_notice_names_every_mark_a_visitor_will_meet(self):
+        text = self.doc.by_id("notice").text()
+        for key in ("soon", "dev", "off"):
+            self.assertIn(D.MARKS[key], text)
+
+    def test_marks_say_what_the_content_file_says(self):
+        for mark in marks(self.doc):
+            key = mark.attrs["data-mark"]
+            self.assertEqual(mark.text(), "Preview" if key == "preview" else D.MARKS[key])
+
+    def test_every_planned_item_carries_its_mark(self):
+        for sid, rows in (("network", D.NETWORK), ("learn", D.SHELVES), ("free", D.STAYS_FREE)):
+            items = self.doc.by_id(sid).tagged("li")
+            for row in rows:
+                title, mark = typo(row[0]), row[-1]
+                item = [li for li in items if li.text().startswith(title)]
+                self.assertEqual(len(item), 1, title)
+                self.assertEqual([m.attrs["data-mark"] for m in marks(item[0])], [mark] if mark else [], title)
+
+    def test_every_level_carries_its_mark(self):
+        for key, name, promise, detail, price, mark in D.LEVELS:
+            self.assertEqual([m.attrs["data-mark"] for m in marks(self.doc.by_id(f"level-{key}"))], [mark], name)
+
+    def test_counting_partner_listings_and_the_fund_are_marked_as_planned(self):
+        self.assertTrue(marks(self.doc.by_id("count"), "soon"))
+        self.assertTrue(marks(self.doc.by_id("partner-list"), "soon"))
+        self.assertTrue(marks(self.doc.by_id("fund-head"), "off"))
+        self.assertTrue(marks(self.doc.by_id("sponsor"), "off"))
+
+    def test_the_only_thing_marked_available_is_the_sister_site(self):
+        available = marks(self.doc, "now")
+        self.assertEqual(len(available), 1)
+        box = self.doc.by_id("solutions-box")
+        self.assertIn(available[0], box.find_all(lambda n: True))
+        self.assertIn(D.SOLUTIONS_URL, [a.attrs.get("href") for a in box.tagged("a")])
+
+    def test_a_solid_mark_is_kept_for_what_exists(self):
+        for mark in marks(self.doc):
+            self.assertEqual("now" in mark.attrs["class"].split(), mark.attrs["data-mark"] == "now")
 
 
 class Hero(unittest.TestCase):
@@ -113,13 +202,16 @@ class Hero(unittest.TestCase):
         cls.doc = parse(B.render())
         cls.names = {m[0]: typo(f"{m[1]} {m[2]}") for m in D.MEMBERS}
 
-    def test_headline_is_two_sentences(self):
-        self.assertEqual(self.doc.tagged("h1")[0].text(), "Send a neighbor work. See what comes back.")
+    def test_headline_says_what_this_is(self):
+        self.assertEqual(self.doc.tagged("h1")[0].text(), "A free network to start, run and grow a business.")
+        self.assertEqual(len(self.doc.tagged("h1")[0].tagged("span")), 4)
 
-    def test_hero_offers_joining_and_the_plans(self):
-        copy = self.doc.by_id("hero-copy")
-        self.assertTrue([a for a in copy.tagged("a") if a.attrs.get("data-choose") == "free"])
-        self.assertTrue([a for a in copy.tagged("a") if a.attrs.get("href") == "#plans"])
+    def test_the_mission_is_stated_under_the_headline(self):
+        self.assertIn("make it easier for anyone to start, operate and grow a business", self.doc.by_id("hero-copy").text())
+
+    def test_hero_leads_to_joining_and_to_the_network(self):
+        hrefs = [a.attrs.get("href") for a in self.doc.by_id("hero-copy").tagged("a")]
+        self.assertEqual(hrefs, ["#join", "#network"])
 
     def test_the_scene_has_a_label_for_every_business(self):
         tags = self.doc.by_id("net-stage").classed("tag")
@@ -160,6 +252,84 @@ class Hero(unittest.TestCase):
         self.assertEqual(self.doc.by_id("net-status").text(), "")
 
 
+class TheNetwork(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.net = parse(B.render()).by_id("network")
+
+    def test_it_keeps_the_line_the_network_was_founded_on(self):
+        self.assertEqual(self.net.tagged("h2")[0].text(), "Send a neighbor work. See what comes back.")
+
+    def test_what_members_get_comes_from_the_content(self):
+        text = self.net.text()
+        for title, detail, mark in D.NETWORK:
+            self.assertIn(typo(title), text)
+            self.assertIn(typo(detail), text)
+
+    def test_it_says_membership_is_free_and_referrals_are_real(self):
+        text = self.net.text()
+        self.assertIn("free", text)
+        self.assertIn("swap links", text)
+        self.assertIn("trade reviews", text)
+
+    def test_it_does_not_name_a_place_that_has_not_been_chosen(self):
+        self.assertIn("has not been chosen", self.net.text())
+
+
+class Learn(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.learn = parse(B.render()).by_id("learn")
+
+    def test_the_resource_center_shows_its_shelves_before_anything_is_on_them(self):
+        shelves = self.learn.classed("shelf")
+        self.assertEqual([s.tagged("h3")[0].text() for s in shelves], [typo(row[0]) for row in D.SHELVES])
+        for shelf, (title, detail, mark) in zip(shelves, D.SHELVES):
+            self.assertIn(typo(detail), shelf.text())
+
+    def test_it_says_nothing_is_published_yet(self):
+        self.assertIn("Nothing is published yet", self.learn.text())
+
+    def test_it_is_free_and_not_tied_to_one_place(self):
+        text = self.learn.text()
+        self.assertIn("free", text.lower())
+        self.assertIn("anywhere", text)
+
+    def test_it_says_other_companies_tools_may_cost_money(self):
+        self.assertIn("has its own cost", self.learn.text())
+
+
+class Levels(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = parse(B.render())
+        cls.levels = cls.doc.by_id("levels")
+
+    def test_three_cards_in_order(self):
+        self.assertEqual([c.attrs["id"] for c in self.levels.classed("tier")], [f"level-{l[0]}" for l in D.LEVELS])
+
+    def test_each_card_shows_its_name_promise_and_what_it_is(self):
+        for key, name, promise, detail, price, mark in D.LEVELS:
+            card = self.doc.by_id(f"level-{key}")
+            self.assertEqual(card.tagged("h3")[0].text(), name)
+            for words in (promise, detail, price):
+                self.assertIn(typo(words), card.text(), name)
+
+    def test_no_level_can_be_bought_or_chosen_from_its_card(self):
+        self.assertEqual(self.levels.tagged("button"), [])
+        self.assertEqual(self.levels.classed("btn"), [])
+
+    def test_it_says_everyone_is_a_member_first_and_can_stay_free(self):
+        text = self.levels.text()
+        self.assertIn("a network member first", text)
+        self.assertIn("You never need a paid level", text)
+
+    def test_it_says_the_paid_levels_are_tested_inside_impact_and_promise_nothing(self):
+        text = self.levels.text()
+        self.assertIn("tested inside Impact", text)
+        self.assertIn("not a promise", text)
+
+
 class Counting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -177,15 +347,18 @@ class Counting(unittest.TestCase):
             self.assertIn(typo(title), text)
             self.assertIn(typo(detail), text)
 
-    def test_statement_is_labeled_as_an_example(self):
-        self.assertIn("Example", self.doc.by_id("statement").text())
+    def test_statement_is_labeled_as_an_example_and_an_illustration(self):
+        text = self.doc.by_id("statement").text()
+        self.assertIn("Example", text)
+        self.assertIn("illustration", text.lower())
+        self.assertIn("not a promise of results", text)
 
-    def test_statement_adds_up(self):
+    def test_statement_is_for_a_free_member_and_adds_up(self):
         text = self.doc.by_id("statement").text()
         jobs = D.STATEMENT["jobs"]
-        price = {t[0]: t[2] for t in D.TIERS}[D.STATEMENT["plan"]]
-        self.assertIn(money(sum(j[2] for j in jobs)), text)
-        self.assertIn(money(price), text)
+        self.assertIn("Found", text)
+        self.assertEqual(self.doc.by_id("st-paid").text(), "$0")
+        self.assertEqual(self.doc.by_id("st-in").text(), money(sum(j[2] for j in jobs)))
         for came_by, job, paid, proof in jobs:
             self.assertIn(typo(job), text)
             self.assertIn(money(paid), text)
@@ -197,211 +370,171 @@ class Counting(unittest.TestCase):
         self.assertEqual(self.doc.by_id("st-new").text(), str(len(D.STATEMENT["jobs"])))
 
 
-class Plans(unittest.TestCase):
+class StayingFree(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc = parse(B.render())
+        cls.free = parse(B.render()).by_id("free")
 
-    def test_membership_is_listed_as_free(self):
-        free = self.doc.by_id("plan-free")
-        text = free.text()
-        self.assertIn("Free", text)
-        for line in D.FREE_GETS:
-            self.assertIn(typo(line), text)
-        self.assertTrue([a for a in free.tagged("a") if a.attrs.get("data-choose") == "free"])
-
-    def test_each_plan_shows_its_name_price_and_purpose(self):
-        for key, name, price, adds, pitch in D.TIERS:
-            card = self.doc.by_id(f"plan-{key}")
-            self.assertEqual(card.tagged("h3")[0].text(), name)
-            self.assertIn(f"{money(price)} a month", card.text())
-            self.assertIn(typo(pitch), card.text())
-
-    def test_each_plan_links_the_services_it_adds_to_the_sister_site(self):
-        for key, name, price, adds, pitch in D.TIERS:
-            hrefs = [a.attrs.get("href") for a in self.doc.by_id(f"plan-{key}").tagged("a")]
-            for sid in adds:
-                self.assertIn(f"{D.SOLUTIONS_URL}#m{sid}", hrefs, name)
-
-    def test_each_plan_says_what_each_added_service_delivers(self):
-        gets = {m[0]: m[4] for m in D.MONTHLY}
-        for key, name, price, adds, pitch in D.TIERS:
-            text = self.doc.by_id(f"plan-{key}").text()
-            for sid in adds:
-                self.assertIn(typo(gets[sid]), text, name)
-
-    def test_each_plan_shows_what_its_services_cost_one_by_one(self):
-        for key, name, price, adds, pitch in D.TIERS:
-            apart = money(separately(tier_services(D.TIERS, key), D.MONTHLY))
-            self.assertIn(apart, self.doc.by_id(f"plan-{key}").text(), name)
-
-    def test_later_plans_say_they_include_the_one_before(self):
-        self.assertIn("Everything in Found", self.doc.by_id("plan-growing").text())
-        self.assertIn("Everything in Growing", self.doc.by_id("plan-run").text())
-
-    def test_each_plan_has_a_button_named_for_it(self):
-        for key, name, price, adds, pitch in D.TIERS:
-            buttons = [a for a in self.doc.by_id(f"plan-{key}").tagged("a") if a.attrs.get("data-choose") == key]
-            self.assertEqual(len(buttons), 1)
-            self.assertEqual(buttons[0].text(), f"Choose {name}")
-            self.assertEqual(buttons[0].attrs["href"], "#join")
-
-    def test_terms_come_from_the_content(self):
-        text = self.doc.by_id("plans").text()
-        for title, detail, confirmed in D.TERMS:
+    def test_the_three_facts_come_from_the_content(self):
+        text = self.free.text()
+        for title, detail, mark in D.STAYS_FREE:
             self.assertIn(typo(title), text)
             self.assertIn(typo(detail), text)
 
-    def test_only_unconfirmed_terms_carry_a_draft_mark(self):
-        items = [c for c in self.doc.by_id("terms").children if not isinstance(c, str)]
-        self.assertEqual([bool(i.classed("draft")) for i in items], [not t[2] for t in D.TERMS])
-
-
-class Math(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.doc = parse(B.render())
-
-    def test_every_plan_has_its_split_in_the_markup_and_none_is_hidden(self):
-        shares = [row[2] for row in D.SPLIT]
-        for key, name, price, adds, pitch in D.TIERS:
-            panel = self.doc.by_id(f"split-{key}")
-            self.assertIsNotNone(panel, key)
-            self.assertNotIn("hidden", panel.attrs)
-            amounts = [int(n.attrs["data-amount"]) for n in panel.find_all(lambda n: "data-amount" in n.attrs)]
-            self.assertEqual(amounts, split_dollars(price, shares))
-            self.assertEqual(sum(amounts), price)
-
-    def test_split_rows_show_label_percent_amount_and_reason(self):
-        panel = self.doc.by_id(f"split-{D.TIERS[0][0]}")
-        text = panel.text()
-        amounts = split_dollars(D.TIERS[0][2], [row[2] for row in D.SPLIT])
-        for (key, label, share, pays_for), amount in zip(D.SPLIT, amounts):
-            self.assertIn(label, text)
-            self.assertIn(f"{share}%", text)
-            self.assertIn(money(amount), text)
-            self.assertIn(typo(pays_for), text)
-
-    def test_one_tab_per_plan_with_the_first_pressed(self):
-        tabs = self.doc.find_all(lambda n: "data-split" in n.attrs)
-        self.assertEqual([t.attrs["data-split"] for t in tabs], [t[0] for t in D.TIERS])
-        self.assertEqual([t.attrs["aria-pressed"] for t in tabs], ["true"] + ["false"] * (len(D.TIERS) - 1))
-        for tab in tabs:
-            self.assertEqual(tab.tag, "button")
-            self.assertEqual(tab.attrs["aria-controls"], f"split-{tab.attrs['data-split']}")
-
-    def test_what_we_cut_is_struck_through(self):
-        struck = [s.text() for s in self.doc.by_id("math").tagged("s")]
-        self.assertEqual(struck, [typo(c) for c in D.CUT])
-
-    def test_what_does_the_work_instead_is_listed(self):
-        text = self.doc.by_id("math").text()
-        for title, detail in D.INSTEAD:
-            self.assertIn(typo(title), text)
-            self.assertIn(typo(detail), text)
+    def test_it_shows_no_figure_at_all(self):
+        self.assertEqual(re.findall(r"\d", self.free.text()), [])
 
 
 class Fund(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = parse(B.render())
-        cls.text = cls.doc.by_id("fund").text()
+        cls.fund = cls.doc.by_id("fund")
 
     def test_totals_are_published_with_their_date(self):
         self.assertEqual(self.doc.by_id("fund-in").text(), money(D.FUND["in"]))
         self.assertEqual(self.doc.by_id("fund-starts").text(), str(D.FUND["starts"]))
-        self.assertIn(D.AS_OF, self.text)
+        self.assertIn(D.AS_OF, self.fund.text())
 
-    def test_share_named_in_the_text_matches_the_split(self):
-        share = {row[0]: row[2] for row in D.SPLIT}["newcomers"]
-        self.assertIn(f"{share} cents of every plan dollar", self.text)
+    def test_it_says_the_fund_is_not_active_and_takes_no_money(self):
+        text = self.fund.text()
+        self.assertIn("not active", text)
+        self.assertIn("takes no money", text)
 
-    def test_sponsoring_is_offered(self):
-        buttons = [a for a in self.doc.by_id("fund").tagged("a") if a.attrs.get("data-choose") == "sponsor"]
-        self.assertEqual(len(buttons), 1)
-        self.assertEqual(buttons[0].text(), "Sponsor a newcomer")
+    def test_the_facts_come_from_the_content(self):
+        text = self.fund.text()
+        for title, detail in D.FUND_FACTS:
+            self.assertIn(typo(title), text)
+            self.assertIn(typo(detail), text)
+
+    def test_work_before_cash_is_a_preference_while_the_funds_rules_are_not_approved(self):
+        text = self.fund.text()
+        self.assertIn("than cash", text)
+        self.assertNotRegex(text, r"never[^.]*cash")
+
+    def test_sponsoring_is_described_but_cannot_be_started(self):
+        sponsor = self.doc.by_id("sponsor")
+        self.assertIn("no money is taken today", sponsor.text())
+        self.assertEqual(self.fund.tagged("button"), [])
+        self.assertEqual(self.fund.classed("btn"), [])
 
 
-class Join(unittest.TestCase):
+class Professionals(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = parse(B.render())
+
+    def test_the_kinds_of_professional_come_from_the_content(self):
+        kinds = [li.text() for li in self.doc.by_id("partner-kinds").tagged("li")]
+        self.assertEqual(kinds, D.PARTNER_KINDS)
+
+    def test_it_says_no_partner_is_listed_yet_and_software_does_not_replace_them(self):
+        text = self.doc.by_id("partner-list").text()
+        self.assertIn("No partners are listed yet", text)
+        self.assertIn("not try to replace them with software", text)
+
+    def test_the_sister_site_is_offered_for_work_done_by_a_person(self):
+        box = self.doc.by_id("solutions-box")
+        self.assertEqual(box.tagged("h3")[0].text(), "Impact Business Solutions")
+        self.assertEqual([a.attrs.get("href") for a in box.classed("btn")], [D.SOLUTIONS_URL])
+
+
+class Join(unittest.TestCase):
+    """As built today: enrollment is not open, so the form is a preview."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = parse(B.render())
+        cls.join = cls.doc.by_id("join")
         cls.form = cls.doc.by_id("join-form")
 
-    def test_form_offers_free_each_plan_and_sponsoring(self):
-        radios = [i for i in self.form.tagged("input") if i.attrs.get("name") == "want"]
-        self.assertEqual([r.attrs["value"] for r in radios], ["free"] + [t[0] for t in D.TIERS] + ["sponsor"])
-        self.assertEqual([("checked" in r.attrs) for r in radios], [True] + [False] * (len(radios) - 1))
+    def test_the_section_is_marked_as_a_preview(self):
+        self.assertEqual(self.join.tagged("h2")[0].text(), "Joining the network")
+        self.assertEqual(len(marks(self.doc.by_id("join-head"), "preview")), 1)
 
-    def test_plan_choices_carry_their_services_for_the_relay(self):
-        radios = {i.attrs["value"]: i for i in self.form.tagged("input") if i.attrs.get("name") == "want"}
-        self.assertEqual(radios["free"].attrs["data-items"], "")
-        self.assertEqual(radios["sponsor"].attrs["data-items"], "")
-        self.assertEqual(radios["found"].attrs["data-items"], "M1,M3,M8")
-        self.assertEqual(radios["growing"].attrs["data-items"], "M1,M3,M8,M4,M7,M12")
+    def test_it_says_enrollment_is_not_open_and_nothing_is_sent_or_saved(self):
+        text = self.doc.by_id("join-preview").text()
+        self.assertIn("Enrollment is not open", text)
+        self.assertIn("Nothing you type is sent or saved", text)
+        self.assertIn("does not make you a member", text)
 
-    def test_each_choice_names_the_button_that_sends_it(self):
-        radios = {i.attrs["value"]: i for i in self.form.tagged("input") if i.attrs.get("name") == "want"}
-        self.assertEqual(radios["free"].attrs["data-go"], "Join free")
-        self.assertEqual(radios["found"].attrs["data-go"], "Ask for the Found plan")
-        self.assertEqual(radios["sponsor"].attrs["data-go"], "Sponsor a newcomer")
-        self.assertEqual(self.doc.by_id("jn-go").text(), "Join free")
+    def test_the_button_does_not_say_join(self):
+        self.assertEqual(self.doc.by_id("jn-go").text(), "Try the preview")
 
-    def test_fields_and_messages_exist(self):
-        for ident in ("jn-name", "jn-biz", "jn-trade", "jn-town", "jn-phone", "jn-email", "jn-heard", "jn-note",
-                      "jn-web", "jn-go", "jn-err", "jn-done", "jn-name-err", "jn-reach-err", "jn-phone-err",
-                      "jn-email-err"):
-            self.assertIsNotNone(self.doc.by_id(ident), ident)
+    def test_it_asks_only_for_what_joining_needs(self):
+        asked = [n.attrs["id"] for n in self.form.find_all(lambda n: n.tag in ("input", "select", "textarea"))]
+        boxes = [f"ok-{key}" for key, label in D.CONSENTS] + [f"wait-{key}" for key, label in D.WAITLISTS]
+        self.assertEqual(asked, ["jn-name", "jn-biz", "jn-trade", "jn-town", "jn-phone", "jn-email"] + boxes + ["jn-web"])
 
     def test_every_field_has_a_label(self):
-        labelled = {n.attrs.get("for") for n in self.doc.by_id("join").tagged("label")}
+        labelled = {l.attrs.get("for") for l in self.form.tagged("label")}
         for field in self.form.find_all(lambda n: n.tag in ("input", "select", "textarea")):
-            self.assertIn(field.attrs["id"], labelled, field.attrs["id"])
+            self.assertIn(field.attrs["id"], labelled)
 
-    def test_choices_come_from_the_content(self):
-        trade = [o.text() for o in self.doc.by_id("jn-trade").tagged("option")]
-        heard = [o.text() for o in self.doc.by_id("jn-heard").tagged("option")]
-        self.assertEqual(trade[1:], D.TRADES)
-        self.assertEqual(heard[1:], D.HEARD)
+    def test_each_consent_is_its_own_box_and_none_starts_ticked(self):
+        for prefix, rows in (("ok", D.CONSENTS), ("wait", D.WAITLISTS)):
+            for key, label in rows:
+                box = self.doc.by_id(f"{prefix}-{key}")
+                self.assertEqual(box.attrs.get("type"), "checkbox", key)
+                self.assertNotIn("checked", box.attrs, key)
+                self.assertNotIn("required", box.attrs, key)
+                wording = [l.text() for l in self.form.tagged("label") if l.attrs.get("for") == f"{prefix}-{key}"]
+                self.assertEqual(wording, [typo(label)])
+
+    def test_consents_and_waiting_lists_are_separate_groups(self):
+        groups = self.form.tagged("fieldset")
+        self.assertEqual([g.attrs["id"] for g in groups], ["jn-consents", "jn-waits"])
+        self.assertIn("none is needed to join", groups[0].text())
+        self.assertIn("optional", groups[1].text().lower())
+
+    def test_trades_come_from_the_content(self):
+        options = [o.text() for o in self.doc.by_id("jn-trade").tagged("option")][1:]
+        self.assertEqual(options, D.TRADES)
 
     def test_form_explains_itself_when_javascript_is_off(self):
-        notes = self.doc.by_id("join").tagged("noscript")
-        self.assertEqual(len(notes), 1)
-        self.assertIn("JavaScript", notes[0].text())
+        self.assertIn("JavaScript", self.join.tagged("noscript")[0].text())
 
-    def test_form_says_what_sending_it_agrees_to(self):
-        self.assertIn("asking us to call, text or email you", self.doc.by_id("jn-consent").text())
-        described = self.doc.by_id("jn-go").attrs.get("aria-describedby", "")
-        self.assertIn("jn-consent", described.split())
+    def test_form_says_what_the_details_are_used_for(self):
+        text = self.doc.by_id("jn-consent").text()
+        self.assertIn("only", text)
+        self.assertIn("contact you about joining", text)
+        self.assertEqual(self.doc.by_id("jn-go").attrs.get("aria-describedby"), "jn-consent")
 
-    def test_confirmation_starts_hidden(self):
+    def test_confirmation_starts_hidden_and_can_list_the_choices(self):
         self.assertIn("hidden", self.doc.by_id("jn-done").attrs)
+        self.assertIsNotNone(self.doc.by_id("jn-f-choices"))
 
 
 class Switches(unittest.TestCase):
-    def test_a_draft_page_says_so_and_marks_its_figures(self):
-        doc = parse(B.render(draft=True))
-        self.assertIsNotNone(doc.by_id("draft-note"))
-        self.assertIn("has not opened yet", doc.by_id("draft-note").text())
-        self.assertGreaterEqual(len(doc.classed("draft")), 2 * len(D.TIERS) + 1)
-        for key, *_ in D.TIERS:
-            self.assertTrue(doc.by_id(f"plan-{key}").classed("draft"), key)
-            self.assertTrue(doc.by_id(f"split-{key}").classed("draft"), key)
-
-    def test_a_confirmed_page_has_no_draft_marks(self):
-        doc = parse(B.render(draft=False))
-        self.assertIsNone(doc.by_id("draft-note"))
-        self.assertEqual(doc.classed("draft"), [])
-
-    def test_without_a_relay_the_form_is_a_demo_and_says_so(self):
+    def test_until_enrollment_exists_nothing_on_the_page_says_join_free(self):
         doc = parse(B.render(relay=""))
         self.assertEqual(doc.by_id("join-form").attrs["data-relay"], "")
-        self.assertIn("demo", doc.by_id("join-demo").text().lower())
+        self.assertNotIn("Join free", seen(doc))
+        self.assertEqual(doc.by_id("head-join").text(), "How to join")
+        self.assertEqual(doc.by_id("hero-copy").tagged("a")[0].text(), "See how joining will work")
 
-    def test_with_a_relay_the_form_posts_there_and_drops_the_demo_note(self):
-        doc = parse(B.render(relay="https://relay.example"))
-        self.assertEqual(doc.by_id("join-form").attrs["data-relay"], "https://relay.example")
-        self.assertIsNone(doc.by_id("join-demo"))
+    def test_with_enrollment_open_the_page_drops_every_preview_wording_at_once(self):
+        doc = parse(B.render(relay=OPEN))
+        self.assertEqual(doc.by_id("join-form").attrs["data-relay"], OPEN)
+        self.assertNotIn("preview", seen(doc).lower())
+        self.assertIsNone(doc.by_id("join-preview"))
+        self.assertEqual(marks(doc, "preview"), [])
+        self.assertEqual(doc.by_id("join").tagged("h2")[0].text(), "Join the network")
+        for ident in ("head-join", "jn-go"):
+            self.assertEqual(doc.by_id(ident).text(), "Join free")
+        self.assertEqual(doc.by_id("hero-copy").tagged("a")[0].text(), "Join free")
+
+    def test_with_enrollment_open_the_notice_says_so_and_still_separates_the_plans(self):
+        notice = parse(B.render(relay=OPEN)).by_id("notice").text()
+        self.assertIn("Enrollment is open", notice)
+        self.assertNotIn("has not opened", notice)
+        for key in ("soon", "dev", "off"):
+            self.assertIn(D.MARKS[key], notice)
+
+    def test_opening_enrollment_changes_nothing_that_is_still_planned(self):
+        before, after = parse(B.render(relay="")), parse(B.render(relay=OPEN))
+        planned = lambda doc: [(m.attrs["data-mark"], m.text()) for m in marks(doc) if m.attrs["data-mark"] != "preview"]
+        self.assertEqual(planned(before), planned(after))
 
     def test_the_published_page_links_the_font(self):
         page = B.render()
@@ -434,10 +567,11 @@ class Switches(unittest.TestCase):
 
 
 class ToDisk(unittest.TestCase):
-    def test_build_writes_the_page(self):
+    def test_build_writes_the_page_and_says_which_state_the_form_is_in(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as said:
             B.build(tmp)
             self.assertIn("index.html", said.getvalue())
+            self.assertIn("preview", said.getvalue())
             self.assertEqual((pathlib.Path(tmp) / "index.html").read_text(encoding="utf-8"), B.render())
 
     def test_the_command_line_builds_the_page(self):

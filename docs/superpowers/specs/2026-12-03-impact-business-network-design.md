@@ -1,104 +1,251 @@
-# Impact Business Network site, version 0: design
+# Impact Business Network: design
 
-Date: December 3, 2026
+Date: December 3, 2026. Rewritten the same day, after the partners replaced the first model.
 
-Status: written from the December 3 planning conversation. The partners have not reviewed this
-document yet. Lines marked **our call** were decided by the builder to keep moving and are the
-partners' to change.
+Status: the direction, the page structure and the development sequence in this document were
+approved by the partners on December 3, 2026. The page built from it is a preview on the
+`network-first` branch. It is not published, and it replaces the live page only when the
+partners say so. Lines marked **our call** were decided by the builder and are the partners' to
+change.
 
-## What it is, and why
+## Mission
 
-Impact Business Network is a free network of local businesses, from informal one-person
-operations to small crews, that send each other work. Every referral and every job is written
-down, so each member can see what the network brought them.
+Make it easier for anyone to start, operate and grow a business, by removing the barriers that
+keep people out.
 
-It is the sister of Impact Business Solutions. Solutions is the catalog of 83 services. The
-Network sells monthly plans made from that catalog and shows where each plan dollar goes.
+Three ideas, in this order:
 
-Why it exists: marketing agencies charge retainers a small business cannot carry. With AI doing
-the first pass and a person checking it, a three-person team can do the same work for far less.
-Low prices can be copied, so the lasting part is the network itself: neighbors who refer each
-other and a record of real jobs.
+1. The network is the foundation.
+2. Free education removes barriers to entrepreneurship.
+3. Automation is how the network earns money. It is a tool for the mission. The Network is not
+   positioned as an AI technology company, and it is not another agency.
+
+## Scope: three separate initiatives
+
+| Initiative | What it is | Covered here |
+|---|---|---|
+| Impact Business Network | The business network, free education, referrals, community, newcomer assistance and, later, automation subscriptions | Yes |
+| Impact Business Solutions | The existing professional service business, with 83 services and seven bundles | No. It stays as it is |
+| Impact's internal AI infrastructure | Where Impact builds and tests systems on itself before offering them to anyone | No |
+
+Nothing in this document authorizes a change to Impact Business Solutions, its catalog, its
+bot, its spreadsheet or its infrastructure. Nothing here builds the paid automation
+environments.
+
+## The model
+
+Every business is a network member first. Paying members choose a different level of help.
+
+| Level | Promise | What it is | State |
+|---|---|---|---|
+| Found | Learn independently | Free membership, networking, education, prompts, templates, guides and resources to build and operate your own systems | Free. Opens first |
+| Growing | Get the systems | A configured and maintained automated business suite that the owner operates | In development. No price |
+| Run | Focus on your craft | Managed automation workflows that let owners spend more time delivering their products or services and less time managing their businesses. Local and hybrid AI options may be included in future | In development. No price |
+
+Impact Business Solutions provides professional services, human expertise and custom
+implementation whenever a member wants them.
+
+The same business need can be met four ways, and the overlap is intended. Found teaches it.
+Growing provides the system. Run operates the workflow. Solutions does it as a professional
+service. The Network's automation may in time be a more affordable alternative to some
+Solutions services, which fits the mission.
+
+### How a capability reaches members
+
+Perform it, document it (Found), automate it (Growing), manage it (Run), improve it.
+
+A capability is advertised only after Impact has run it on itself or in a controlled pilot. It
+does not need to have been sold to a paying client first. A process that begins as a one-time
+Solutions service can still produce a recurring workflow for Run.
+
+### Principle: one improvement, four possible uses
+
+Whenever Impact develops a more efficient way to deliver a business service, we evaluate
+whether that improvement can become a free educational resource, a standardized automation, a
+managed workflow or a more affordable IBS service.
+
+The Network should strengthen Solutions over time by identifying automation opportunities,
+reducing delivery costs and improving accessibility. This principle does not authorize changes
+to Solutions.
+
+### What is kept from the first model
+
+- Free membership. Nobody needs a paid level to belong, to get referrals or to use the guides.
+- Genuine referrals between businesses, each one written down with how we know.
+- Referral rewards, newcomer assistance, sponsorship and reinvestment into members, as
+  commitments in principle. None is active (see "Network and financial commitments").
+- Professional partnerships for regulated work.
+- No link exchanges, no traded or artificial reviews, nothing meant to manipulate search rankings.
+- No sales-based financing, and no wording that offers loans or cash funding. Newcomer help is
+  productive business infrastructure before cash.
 
 ## Who the page is for, and its job
 
-The reader owns a local service business, is probably on a phone, and is not a marketer.
+The reader owns or wants to start a small local business, is probably on a phone, and is not a
+marketer or a technician.
 
-The page has one job: explain the network in plain words, show the plans and exactly where the
-money goes, and take a request to join.
+The page has one job at this stage: say plainly what the network is building and why, and show
+which parts exist today. It does not enroll anyone yet.
 
 ## Goals, non-goals, anti-goals
 
-Goals for version 0:
+Goals for this revision:
 
-- A look that is clearly the same brand as Impact Business Solutions, with its own signature.
-- The subscription offer: free membership and three paid plans, each built from services that
-  already exist in the Solutions catalog.
-- The price explained in the open: where each dollar goes, and what was cut to get there.
-- A join form that is ready to send requests to the relay once the relay has a route for them.
+- The page follows the approved order, with the network and education ahead of the paid levels.
+- The resource center is represented before anything is published in it.
+- A visitor can always tell what is available today from what is planned.
+- The joining form is shown as a preview, with the consent choices real enrollment will have.
+- The look stays a sibling of Impact Business Solutions (see "Look").
 
-Not in version 0:
+Not in this revision:
 
-- Discord and Sheets automations (next phase; see "What comes next").
-- Payments, sign-in, the member directory, real monthly statements, referral logging.
+- Live enrollment, a member directory, published guides, referral recording, statements.
+- Prices, allocations or terms for Growing and Run.
+- Any change to Impact Business Solutions or to Impact's internal systems.
 
 Anti-goals, which would make the page a failure even if it works:
 
-- Anything that looks like results we have not earned: invented members, reviews or statistics.
-- Link-swapping between member sites, or asking members to trade reviews.
-- Any wording that offers loans or cash funding.
-- Prices or percentages shown as final before the partners confirm them.
+- Something planned that reads as available.
+- A form that lets a visitor believe they have joined.
+- Results we have not earned: invented members, reviews or statistics presented as real.
+- A price, a percentage or a financial commitment shown before the partners have approved it.
+- A promise of unlimited automation, unlimited support or guaranteed growth.
+- Link swapping, traded reviews, or wording that offers loans or cash funding.
 
-## Decided in the conversation
+## Available today, and planned
 
-- It is a network. Members help each other; Impact does the work behind the plans.
-- Bill by subscription. Tracing jobs is the proof members judge us by, not the bill.
-- About three paid tiers, offering what marketing agencies and business consultants offer.
-- Explain in full how the prices are possible: AI does the routine work and unneeded steps are
-  cut. Prices sit near our cost and always at least cover our expenses.
-- A community fund pays for newcomers who cannot pay yet.
-- What we cut, raise and create compared with agencies (the four-column grid from the
-  conversation) is approved.
-- Avoid sales-based financing. Avoid link schemes.
-- Reuse the Discord and Sheets automations from Solutions, after the look and the subscription
-  offer are in place.
+Every planned item on the page carries one of these marks.
 
-## Calls made while building (our call, please confirm)
-
-| Call | What we chose | Why |
+| Mark | Means | Used for |
 |---|---|---|
-| Plan names and contents | Found (M1, M3, M8), Growing (adds M4, M7, M12), Run (adds M10, M11) | Uses only monthly services Solutions already sells |
-| Draft prices | $190, $490 and $680 a month | The parts' starter prices minus about 15%, the same range as Solutions bundles |
-| Dollar split | 70% the work, 15% running Impact, 10% referral pool, 5% newcomer fund | Placeholder so the layout can be judged; real numbers need real costs |
-| Free membership | Directory page, referrals, monthly statement, guides and workshops | The parts of the model that cost us little per member |
-| Billing terms | Billed on the 1st, cancel with 30 days' notice | Copied from Solutions so the two sites agree. "Cancel anytime" was discussed and is still open |
-| Guarantee | "Delivered on the date, or that month is free" | We can only promise the work, never a ranking or a result |
-| Newcomer fund | Pays for a Launch Kit and first months of a plan, in work and not cash; totals published monthly | Keeps us clear of lending |
-| Donations | Not asked for. "Sponsor a newcomer" is a purchase on someone else's behalf | Gifts to a for-profit are not deductible and need care |
-| Monthly ad management | Left out of Run | It is not in the Solutions catalog yet |
-| Example content | The hero's neighborhood and the statement use invented businesses, and say so on the page | No real member has agreed to be shown |
-| Colors | The blue edition: Solutions' pen blue as the paper, its yellow as the signal | The partners left the colorway to us; see "Look" |
-| 3D library | three.js r128 from the same address Solutions loads it from, with no integrity hash | One library for both sites. A hash can be added once someone has checked it against the host |
+| Available today | It exists and can be used now | Impact Business Solutions |
+| Coming soon | Planned for the free network. Not available | Member benefits, the resource center's shelves, referral counting, partner listings, Found itself |
+| In development | Being built and tested inside Impact. No price and no feature promises | Growing, Run |
+| Not active yet | A financial commitment whose rules and arrangements are not approved. No money is taken or paid | Referral rewards, the newcomer fund, sponsorship, the shares put back into the network |
+| Preview | A demonstration that sends and saves nothing | The joining form, until real enrollment exists |
+| Example | Invented to illustrate. Not a result and not a promise | The neighborhood in the hero, the sample statement |
 
-While `DRAFT = True` in `src/data.py`, the page shows a notice and marks every price and
-percentage as a draft. Set it to `False` once the numbers are confirmed.
+A notice under the header says the network has not opened and names what is available today.
+
+The build enforces this. It fails if a planned item has no mark, if a dollar amount appears
+outside the example statement, if a percentage appears anywhere, or if the words "guarantee" or
+"unlimited" appear.
 
 ## The page
 
-One page, six sections, in this order:
+One page, nine sections, in the order the partners set.
 
-1. **Hero.** Headline "Send a neighbor work. See what comes back." Beside it, a made-up
-   neighborhood standing in a field of dots, with a job being passed from business to business
-   (see "Look").
-2. **How a job gets counted.** Three steps (a customer reaches you through the network, you do
-   the job, it lands on your statement), three rules (your existing customers stay yours, you
-   own your number and list, every line says how we know), and an example statement.
-3. **Plans.** Free membership and the three paid plans. Each paid plan lists what is done every
-   month, with each service linked to its entry on the Solutions site.
-4. **Where each dollar goes.** Pick a plan and see its price split into four lines. Beside it:
-   what we cut, and what does the work instead.
-5. **Newcomer fund.** What it is, the published totals (zero at launch), and "Sponsor a newcomer".
-6. **Join.** One form for joining free, choosing a plan or sponsoring a newcomer.
+| # | Section | What it holds | State shown |
+|---|---|---|---|
+| 1 | Mission | Headline "A free network to start, run and grow a business." The mission sentence. The made-up neighborhood passing jobs (see "Look") | The neighborhood is labeled made-up |
+| 2 | The free network | "Send a neighbor work. See what comes back." What members get: a directory page, referrals, a monthly statement, other owners to work with. No link swapping or traded reviews. The referral area is not chosen yet | Coming soon |
+| 3 | Free education and resources | The resource center's six shelves: guides, prompts, templates and checklists, automation guides, software setup, blueprints. Free, and open to people anywhere. Tools from other companies may cost money | Coming soon; nothing published yet |
+| 4 | Found, Growing and Run | The three levels with the partners' positioning. No prices. Built and tested inside Impact first | Found: coming soon. Growing, Run: in development |
+| 5 | How referrals are counted and checked | Three steps, three rules, and a sample statement for a Found member: paid $0, the network brought in $540 | Coming soon; the statement is an example |
+| 6 | How the network stays free | Membership costs nothing. Paid levels are meant to pay for the network. Part of every paid dollar is meant to go back to members. No figures | Not active yet |
+| 7 | Newcomer assistance | Help comes as work, in preference to cash. Separate from the levels. Totals published, zero today. Sponsoring a newcomer | Not active yet |
+| 8 | Professionals and Solutions | Licensed professionals for regulated work, with no partners listed yet. Impact Business Solutions for work done by a person | Partners: coming soon. Solutions: available today |
+| 9 | Joining | The joining form | Preview |
+
+**Our calls on wording.** The headline, the section headings and the sentences under them are
+the builder's drafts of the approved structure. The level names, promises and descriptions are
+the partners' own words, turned to address the reader.
+
+## Enrollment
+
+There is no enrollment yet. Where requests go, the first area and the public contact details
+are not decided, and none is invented here.
+
+While `RELAY_URL` in `src/data.py` is empty:
+
+- The joining section is marked Preview and says that enrollment is not open.
+- The form sends and saves nothing. Its button reads "Try the preview".
+- The confirmation says that nothing was sent or saved and that the visitor is not a member.
+- Buttons elsewhere on the page read "How to join" and "See how joining will work".
+
+Real enrollment, when it is approved:
+
+- Collects only what is needed: a name, a way to reach the person, and optionally the business
+  name, trade and town.
+- Asks separately, each one unticked: a listing in the public directory, being included in
+  referrals, and each optional waiting list (Growing, Run, the newcomer fund).
+- Says what the details are used for, beside the button.
+- Gets its own destination, separate from Impact Business Solutions' systems.
+
+## Network and financial commitments
+
+The partners keep the philosophy: referral rewards, newcomer assistance, sponsorship, and
+putting part of what the paid levels earn back into members.
+
+None of it is active. No contribution is taken, no reward is paid and no assistance is promised
+until the rules and the financial arrangements for each have been approved. The public page
+shows no percentage and no price. Examples of statements, earnings or money are labeled as
+illustrations.
+
+### Proposals that still need validation
+
+These came from earlier discussions. They are kept here so they are not lost. None is approved,
+and none appears on the page.
+
+| Proposal | Working figure | Needs before approval |
+|---|---|---|
+| How each paid dollar is divided | 70% the work, 15% running Impact, 10% referral pool, 5% newcomer fund | Real costs: AI use, software, communications, hardware, maintenance, human support, implementation, reserves and profit. Reviewed for fit with the new levels, not kept or dropped by default |
+| Growing price | $190 a month was discussed | A cost model from Impact's own use |
+| Run price | $680 a month or more was discussed | The same, plus the human time each managed workflow takes |
+| Billing terms | Billed on the 1st, cancel with 30 days' notice | Confirmation when a paid level opens |
+| Delivery promise | "On the date, or it's free" | Whether any such promise fits an automation subscription |
+| Referral rewards | Credit for members who send each other paid jobs | The form of the reward, how it is funded before paid levels exist, and the rules for regulated trades |
+| What the newcomer fund pays for | Approved services delivered by Solutions: productive infrastructure before cash. The first model's page said "never in cash" | Who qualifies, who decides, how sponsors pay, whether cash is ever given, and a legal and financial review. Any deferred or performance-based payment needs that review before it is considered |
+
+The first model's plans (Found $190, Growing $490 and Run $680, each built from Solutions'
+monthly services) are withdrawn. The Network does not repackage the Solutions catalog.
+
+## Decisions to confirm
+
+Not decided, and not to be invented:
+
+- The first local area for the referral network.
+- Where join requests go, and who sees them.
+- The public phone number and email address.
+- Whether guides are open pages or need a sign-in. **Our call, proposed:** open pages, so
+  people anywhere can read them and search engines can find them.
+- Where members talk to each other.
+- The newcomer fund's rules, and the terms on which professional partners are listed.
+
+## Development sequence (approved)
+
+1. Approve the outline and record it here. Done.
+2. Rewrite the page. The partners see a preview before it replaces the live one.
+3. Make joining real: the Network's own members list, separate from Solutions' systems, with a
+   notice for each request. Needs the decisions above.
+4. Publish the first few guides, each on something Impact has done itself.
+5. Sign up first members in one area, by hand. Then publish the directory, each listing checked
+   by a person and approved by its owner.
+6. Start the referral record by hand: a way to say "I sent a referral" and "I got a job", a
+   monthly statement to each member, and the network's totals on the page.
+7. Write the fund's rules, get the legal and financial review, then open requests and list the
+   first partners.
+8. Growing and Run: keep a waiting list. When the internal work has something tested, pilot it
+   with a few members. Price and open only after that.
+
+## Approaches considered
+
+How to show what is not ready:
+
+1. **Marks on everything planned, and a notice at the top (chosen).** The partners want the
+   resource center and the paid levels represented before they open, and want today kept apart
+   from the plan.
+2. Hide whatever is not live. Rejected: the page would be nearly empty, and the partners asked
+   for the opposite.
+3. Move the plans to a separate roadmap page. Rejected for now: it splits one story across two
+   pages. The resource center becomes its own pages when the first guides are published.
+
+What to do with the form before enrollment exists:
+
+1. **Keep it as a labeled preview that sends nothing (chosen).** The partners asked for it to be
+   identified as a preview, and it lets them review the consent choices.
+2. Remove it until enrollment exists. Safer, but hides what needs review.
+3. Replace it with an email link. Ruled out: there is no approved address to give.
 
 ## Look
 
@@ -108,8 +255,12 @@ blue is the paper and yellow is the signal: it marks work arriving. Black ink, w
 with hard black shadows, heavy condensed Bricolage Grotesque headlines and the halftone dots are
 family traits, and stay as they are.
 
-The bands of the page run blue (hero), white, black (plans), blue (the money), yellow (the
-newcomer fund, which is Solutions' own paper), white (join) and black (footer).
+The bands of the page run blue (mission), white (the network), blue (education), black (the
+levels), white (counting referrals), blue (staying free), yellow (newcomer assistance, which is
+Solutions' own paper), blue (professionals), white (joining) and black (footer).
+
+A planned item is marked with a small dashed pill. The one thing available today has a solid
+pill.
 
 The Network's own move is that the dots connect.
 
@@ -162,21 +313,22 @@ All three were built, and the partners chose.
 
 The same way as Solutions: a Python script with no dependencies builds one `index.html` from
 `src/data.py` and `src/shell.html`. The published page links the font from Google Fonts; a
-preview build can embed a local font file instead. Content lives in `src/data.py` so prices and
-wording can be changed without touching layout.
+preview build can embed a local font file instead. The lists on the page (what members get, the
+shelves, the levels, the marks) live in `src/data.py`, so wording and status can change without
+touching layout.
 
-The hero scene is `src/network.js`, built into the page. The neighborhood it draws (who is in
-it, where each business stands, who sends work to whom, and the wording of each line) is in
-`src/data.py`. `src/scene.py` checks that the neighborhood can work before the page is built:
-nobody sits on top of a neighbor, and a job anyone sends out has a way round to come back.
+The hero scene is `src/network.js`, built into the page. The neighborhood it draws is in
+`src/data.py`, and `src/scene.py` checks that the neighborhood can work before the page is built.
 three.js is the only script the page loads from outside.
 
-The join form posts JSON to `RELAY_URL + "/join"`. While `RELAY_URL` is empty the form runs as a
-demo and says so, the same way the Solutions booking calendar does.
+The joining form posts JSON to `RELAY_URL + "/join"` once `RELAY_URL` is set. While it is empty
+the form is a preview, as described under "Enrollment".
 
-## What comes next
+## History
 
-1. Relay and Discord: add a `/join` route to the relay so requests reach the Discord server.
-2. Sheets: publish plans and prices from the operations sheet, as Solutions does with `catalog.json`.
-3. The ledger: one record per member of each job, where it came from and what was paid.
-4. Member directory pages, built from details members already supply.
+The first model (December 3, 2026, morning) sold three monthly plans made from Impact Business
+Solutions' monthly services, priced at $190, $490 and $680, with a published split of each
+dollar and a comparison with marketing agencies. The partners replaced it the same day with the
+model above. The plans, the prices, the split, the agency comparison and the money math that
+served them are removed from the page and the code. The figures are kept under "Proposals that
+still need validation".

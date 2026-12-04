@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Impact Business Network</title>
-<meta name="description" content="A free network of local businesses that send each other work. Every job is written down, and monthly plans show where each dollar goes.">
+<meta name="description" content="Impact Business Network is being built: a free network of local businesses that send each other work, with free guides for anyone starting a business.">
 <link rel="canonical" href="{{SITE_URL}}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Impact Business Network">
-<meta property="og:description" content="A free network of local businesses that send each other work. Every job is written down, and monthly plans show where each dollar goes.">
+<meta property="og:description" content="Impact Business Network is being built: a free network of local businesses that send each other work, with free guides for anyone starting a business.">
 <meta property="og:url" content="{{SITE_URL}}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231838B4'/%3E%3Ccircle cx='12.5' cy='19' r='7.6' fill='none' stroke='%23FFDB1F' stroke-width='2.8'/%3E%3Ccircle cx='12.5' cy='19' r='3.2' fill='%23FFDB1F'/%3E%3Ccircle cx='25.2' cy='7.4' r='3.5' fill='%23FFF'/%3E%3C/svg%3E">
@@ -26,7 +26,8 @@
      halftone dots belong to the family and stay as they are.
      The Network's own move is that the dots connect. Its hero is the Solutions dot field with a
      neighborhood standing in it, and the Solutions ball is a job passed from business to business.
-     Layout: full-bleed bands in blue, white, black and yellow; left aligned; one sticky header. */
+     Layout: full-bleed bands in blue, white, black and yellow; left aligned; one sticky header.
+     The page says what is being built. A dashed pill marks anything planned; a solid one, what exists. */
   --paper:#1838B4;
   --paper-deep:#102A8F;
   --ink:#000000;
@@ -92,15 +93,18 @@ section[id]{scroll-margin-top:var(--stick)}
 .menu-btn{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid var(--pop);border-radius:.5rem;background:transparent;color:var(--pop);cursor:pointer}
 .menu-btn .ico{width:1.25rem;height:1.25rem}
 .menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-shut{display:none}
-.menu{position:absolute;inset:100% 0 auto;display:grid;padding:.25rem var(--gutter) 1rem;border-top:2px solid rgba(255,219,31,.3);background:var(--ink);box-shadow:0 1rem 1.5rem rgba(0,0,0,.3)}
-.menu a{padding:.8rem 0;border-bottom:2px dotted rgba(255,219,31,.45);font-size:1.75rem;line-height:1;text-decoration:none}
-@media(min-width:58rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
+.menu{position:absolute;inset:100% 0 auto;display:grid;max-height:calc(100vh - 3.5rem);overflow-y:auto;padding:.25rem var(--gutter) 1rem;border-top:2px solid rgba(255,219,31,.3);background:var(--ink);box-shadow:0 1rem 1.5rem rgba(0,0,0,.3)}
+.menu a{padding:.62rem 0;border-bottom:2px dotted rgba(255,219,31,.45);font-size:1.5rem;line-height:1;text-decoration:none}
+@media(min-width:68rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
 html:not(.js) .menu-btn{display:none}
 
-/* While the numbers are placeholders: a notice under the header and a dashed tag beside each figure. */
-.draft-note{background:var(--sheet);color:var(--ink);border-bottom:3px dashed var(--ink);font-size:.9375rem}
-.draft-note .wrap{padding-block:.6rem}
-.draft{display:inline-block;margin-left:.45rem;padding:.12rem .5rem .16rem;border:2px dashed var(--tagc);border-radius:99rem;color:var(--tagc);font-family:var(--text);font-stretch:100%;font-size:.75rem;font-weight:700;line-height:1.2;letter-spacing:0;vertical-align:middle;white-space:nowrap}
+/* What exists and what is planned. A notice under the header says whether the network has opened. Every
+   planned item carries a dashed pill, and the one thing available today carries a solid one. */
+.notice{background:var(--sheet);color:var(--ink);border-bottom:3px dashed var(--ink);font-size:.9375rem}
+.notice .wrap{padding-block:.6rem}
+.notice a{font-weight:700}
+.mark{display:inline-block;justify-self:start;padding:.12rem .55rem .16rem;border:2px dashed var(--tagc);border-radius:99rem;color:var(--tagc);font-family:var(--text);font-stretch:100%;font-size:.75rem;font-style:normal;font-weight:700;line-height:1.2;letter-spacing:0;white-space:nowrap}
+.mark.now{border-style:solid;background:var(--tagc);color:var(--sheet)}
 
 /* Bands: blue by default, then white, black and yellow. */
 .band{padding-block:3rem}
@@ -213,81 +217,66 @@ html:not(.js) .menu-btn{display:none}
 .small{font-size:.8125rem;color:var(--ink-soft)}
 .slip .small{margin-top:.85rem}
 
-/* Short facts in a row: the counting rules on white, the plan terms on black. */
+/* Short facts in a row: what members get, the counting rules, how the network stays free. */
 .facts{display:grid;gap:1rem;margin-top:2.75rem}
 @media(min-width:44rem){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}}
-.facts li{display:grid;align-content:start;gap:.4rem;padding-top:.75rem;border-top:2px dotted var(--ink)}
+.facts li{display:grid;align-content:start;justify-items:start;gap:.4rem;padding-top:.75rem;border-top:2px dotted var(--ink)}
 .facts b{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:.95;letter-spacing:-.01em}
 .facts span{font-size:.9375rem;font-weight:500;text-wrap:pretty}
+.facts .mark{margin-top:.2rem}
+.facts.flat{margin-top:0}
+@media(min-width:44rem){.facts.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:68rem){.facts.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .facts.dark li{border-top-color:rgba(255,219,31,.65)}
-.facts.dark b .draft{vertical-align:.2em}
+.facts.onblue li{border-top-color:rgba(255,255,255,.6)}
+.facts.onblue b{color:var(--pop)}
+.after{max-width:44rem;margin-top:1.75rem;font-size:.9375rem;font-weight:500;text-wrap:pretty}
 
-/* Plans: boxed ads on black. Membership is the outlined one. */
+/* The three levels: boxed ads on black. Found, which opens first, is the solid one. Growing and Run are
+   drawn in outline, because they are not built yet. */
 .tiers{display:grid;gap:.875rem}
-@media(min-width:40rem){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:70rem){.tiers{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tier{display:flex;flex-direction:column;gap:.75rem;padding:1.1rem 1rem 1.15rem;border:3px solid var(--sheet);background:var(--sheet);color:var(--ink);--tagc:var(--paper)}
-.tier.free{border-color:var(--pop);background:transparent;color:var(--pop)}
-.tier :focus-visible{outline-color:var(--paper)}
-.tier.free :focus-visible{outline-color:var(--pop)}
+@media(min-width:56rem){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tier{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:1.1rem 1rem 1.15rem;border:3px solid var(--sheet);background:var(--sheet);color:var(--ink);--tagc:var(--paper)}
+.tier.later{border-color:var(--pop);border-style:dashed;background:transparent;color:var(--pop);--tagc:var(--pop)}
 .tier h3{font-size:2.75rem;line-height:.86;letter-spacing:-.018em}
-.tier-for{font-weight:600;line-height:1.25}
-.tier-pr{font-size:2.75rem;line-height:.9;font-variant-numeric:tabular-nums}
-.tier-pr small{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:600;letter-spacing:0}
-.tier-sep{margin-top:-.35rem;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
-/* One dot for each service a plan includes, joined in a chain: each plan carries the one before it. */
-.dots{display:flex;gap:.5rem;padding-block:.1rem}
-.dots i{position:relative;width:.75rem;height:.75rem;border-radius:50%;background:var(--paper)}
-.dots i+i::before{content:"";position:absolute;right:100%;top:50%;width:.5rem;margin-top:-1.5px;border-top:3px dotted var(--paper)}
-.tier-plus{padding-top:.75rem;border-top:3px dotted currentColor;font-size:.875rem;font-weight:700}
-.tier-gets{display:grid;gap:.65rem;align-content:start}
-.tier-gets li{font-size:.9375rem;line-height:1.38}
-.tier-gets a{color:var(--paper);font-weight:700}
-.tier-gets span{display:block}
-.tier.free .tier-gets li{padding-left:1.1rem;background:radial-gradient(circle at .3rem .68em,var(--pop) 0 .22rem,transparent .25rem) no-repeat;font-weight:500}
-.tier .btn{align-self:flex-start;margin-top:auto}
+.tier-for{font-size:1.125rem;font-weight:700;line-height:1.25}
+.tier-pr{font-size:2.25rem;line-height:.9}
+.tier-what{line-height:1.42;text-wrap:pretty}
+.tier.later .tier-what{color:var(--sheet)}
+.tier .mark{margin-top:auto}
 
-/* Where each dollar goes: one slip per plan on the blue, with the split as a bar and an itemized list. */
-.math{display:grid;gap:2.75rem}
-@media(min-width:60rem){.math{grid-template-columns:minmax(0,27rem) minmax(0,1fr);column-gap:4.5rem;align-items:start}}
-.tabs{display:none;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
-.js .tabs{display:flex}
-.tab{min-height:2.75rem;padding:.45rem 1.15rem .5rem;border:3px solid var(--sheet);border-radius:99rem;background:transparent;color:var(--sheet);font-weight:700;cursor:pointer}
-.tab:hover{background:var(--paper-deep)}
-.tab[aria-pressed="true"]{border-color:var(--pop);background:var(--pop);color:var(--ink)}
-.bill+.bill{margin-top:2rem}
-.slip :focus-visible{outline-color:var(--paper)}
-.bar{display:flex;height:1.6rem;margin-top:1rem;border:3px solid var(--ink);border-radius:99rem;background:var(--ink);overflow:hidden}
-.bar i+i{border-left:3px solid var(--ink)}
-.s1{background:var(--ink)}
-.s2{background:var(--sheet) radial-gradient(circle,var(--ink) 0 30%,transparent 34%) 0 0/.42rem .42rem}
-.s3{background:var(--paper)}
-.s4{background:var(--pop)}
-.s5{background:var(--pop-shade)}
-.bill-rows li{grid-template-columns:auto minmax(0,1fr) auto auto;align-items:start}
-.key{width:1rem;height:1rem;margin-top:.15rem;border:2px solid var(--ink);border-radius:50%}
-.key.s2{background-size:.28rem .28rem}
-.bill-rows .pc{padding-top:.1rem;font-size:.875rem;font-weight:700;color:var(--paper);font-variant-numeric:tabular-nums}
-.how-low{display:grid;gap:2.25rem}
-@media(min-width:40rem){.how-low{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}}
-.how-low h3{margin-bottom:.6rem;font-size:2rem;line-height:.95;color:var(--pop)}
-.how-low li{padding:.6rem 0;border-bottom:2px dotted rgba(255,255,255,.6)}
-.cut li{font-size:1.125rem;font-weight:600}
-.cut s{text-decoration:line-through;text-decoration-color:var(--pop);text-decoration-thickness:.17em}
-.instead b{display:block;font-size:1.0625rem}
-.instead span{font-size:.9375rem;color:var(--mist)}
+/* The resource center: one boxed ad per shelf. */
+.shelves{display:grid;gap:1rem}
+@media(min-width:36rem){.shelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:62rem){.shelves{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shelf{display:grid;align-content:start;gap:.5rem;padding:1rem 1rem 1.1rem;border:3px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:.3rem .3rem 0 var(--ink);--tagc:var(--paper)}
+.shelf h3{font-size:1.875rem;line-height:.95}
+.shelf p{font-weight:500;line-height:1.4;text-wrap:pretty}
+.shelf .mark{margin-top:.15rem}
 
-/* Newcomer fund: the yellow band. The totals are published even while they are zero. */
+/* Newcomer assistance: the yellow band. The totals are published even while they are zero. */
 .fund{display:grid;gap:2.25rem}
 @media(min-width:56rem){.fund{grid-template-columns:minmax(0,1fr) minmax(0,23rem);column-gap:4.5rem;align-items:start}}
 .fund .band-head{margin-bottom:0}
-.fund-tot{display:flex;flex-wrap:wrap;gap:1.25rem 3.5rem;margin-top:1.75rem}
+.fund .facts{margin-top:1.75rem}
+.fund-tot{display:flex;flex-wrap:wrap;gap:1.25rem 3.5rem;margin-top:2rem}
 .fund-tot dt{font-size:.9375rem;font-weight:600}
 .fund-tot dd{font-size:clamp(3.75rem,13vw,5.5rem);line-height:.9;font-variant-numeric:tabular-nums}
-.fund-asof{margin-top:1rem;font-size:.875rem;font-weight:500}
-.sponsor{display:grid;gap:.75rem;justify-items:start;padding:1.25rem;border:3px solid var(--ink);background:var(--sheet);box-shadow:.4rem .4rem 0 var(--ink)}
-.sponsor h3{font-size:2rem;line-height:.95}
-.sponsor p{font-weight:500;text-wrap:pretty}
+.fund-asof{max-width:40rem;margin-top:1rem;font-size:.875rem;font-weight:500}
+/* A boxed ad: sponsoring a newcomer, and the sister site. */
+.box{display:grid;gap:.75rem;justify-items:start;padding:1.25rem;border:3px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:.4rem .4rem 0 var(--ink);--tagc:var(--paper)}
+.box h3{font-size:2rem;line-height:.95}
+.box p{font-weight:500;text-wrap:pretty}
+.box :focus-visible{outline-color:var(--paper)}
+
+/* Licensed professionals on the left, the sister site on the right. */
+.pair{display:grid;gap:2.25rem}
+@media(min-width:56rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,23rem);column-gap:4.5rem;align-items:start}}
+.pair-l{display:grid;gap:.9rem;justify-items:start}
+.pair-l h3{font-size:2rem;line-height:.95;color:var(--pop)}
+.pair-l p{max-width:38rem;font-weight:500;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{padding:.3rem .8rem .36rem;border:2px solid var(--sheet);border-radius:99rem;font-size:.9375rem;font-weight:700}
 
 /* Join */
 .join{display:grid;gap:1.5rem}
@@ -307,12 +296,13 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 .jn-f label span{font-weight:500;color:var(--ink-soft)}
 .wants{display:grid;gap:.5rem;min-width:0;padding:0;border:0}
 .wants legend,.jn-h{padding:0;margin-bottom:.6rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;letter-spacing:-.01em}
-.want{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:.5rem;cursor:pointer}
+.wants legend span{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--ink-soft)}
+.wants .hint{margin:-.25rem 0 .15rem}
+.want{display:flex;align-items:flex-start;gap:.7rem;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:.5rem;line-height:1.3;cursor:pointer}
 .jn-form .want{font-size:1rem}
-.want input{-webkit-appearance:none;appearance:none;width:1.3rem;height:1.3rem;flex:none;margin:0;border:3px solid var(--ink);border-radius:50%;background:var(--sheet);cursor:pointer}
-.want input:checked{background:radial-gradient(circle,var(--ink) 0 42%,var(--sheet) 48%)}
+.want input{-webkit-appearance:none;appearance:none;width:1.3rem;height:1.3rem;flex:none;margin:0;border:3px solid var(--ink);border-radius:.25rem;background:var(--sheet);cursor:pointer}
+.want input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23FFDB1F' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 25l10 10 20-22'/%3E%3C/svg%3E") center/90% no-repeat}
 .want:has(input:checked){background:var(--pop);box-shadow:.3rem .3rem 0 var(--ink)}
-.want small{margin-left:auto;font-size:.875rem;font-weight:600;color:var(--ink-soft);text-align:right}
 .jn-fields{display:grid;gap:.9rem 1rem}
 @media(min-width:40rem){.jn-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.jn-wide{grid-column:1/-1}}
 .jn-f{display:grid;gap:.35rem;align-content:start}
@@ -361,13 +351,14 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       <span class="brand-name"><b class="d">Impact</b><span>Business Network</span></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#count">How it counts</a>
-      <a href="#plans">Plans</a>
-      <a href="#math">The money</a>
-      <a href="#fund">Newcomer fund</a>
+      <a href="#network">The network</a>
+      <a href="#learn">Guides</a>
+      <a href="#levels">Levels</a>
+      <a href="#count">Referrals</a>
+      <a href="#fund">Newcomers</a>
       <a href="{{SOLUTIONS_URL}}">Solutions</a>
     </nav>
-    <a class="btn y" href="#join" data-choose="free">Join free</a>
+    <a class="btn y" id="head-join" href="#join">{{HEAD_JOIN}}</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
       <svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
@@ -375,23 +366,26 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     </button>
   </div>
   <nav class="menu d" id="menu" aria-label="Menu" hidden>
-    <a href="#count">How it counts</a>
-    <a href="#plans">Plans</a>
-    <a href="#math">The money</a>
-    <a href="#fund">Newcomer fund</a>
-    <a href="#join" data-choose="free">Join free</a>
+    <a href="#network">The network</a>
+    <a href="#learn">Free guides</a>
+    <a href="#levels">The three levels</a>
+    <a href="#count">Counting referrals</a>
+    <a href="#free">How it stays free</a>
+    <a href="#fund">Newcomer assistance</a>
+    <a href="#partners">Professionals</a>
+    <a href="#join">{{HEAD_JOIN}}</a>
     <a href="{{SOLUTIONS_URL}}">Solutions</a>
   </nav>
 </header>
-{{DRAFT_NOTE}}
+{{NOTICE}}
 <main id="main">
 
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy" id="hero-copy">
-      <h1 class="d"><span>Send a</span> <span>neighbor work.</span> <span>See what</span> <span>comes back.</span></h1>
-      <p class="lede">Impact Business Network is a free group of local businesses that send each other customers. Every referral and every job is written down, so each month you can see what the network brought you.</p>
-      <p class="cta"><a class="btn y" href="#join" data-choose="free">Join free</a><a class="btn w" href="#plans">See the plans</a></p>
+      <h1 class="d"><span>A free network</span> <span>to start, run</span> <span>and grow</span> <span>a business.</span></h1>
+      <p class="lede">Our mission is to make it easier for anyone to start, operate and grow a business. We do it with a free network of local businesses that send each other customers, and with free guides for everyone.</p>
+      <p class="cta"><a class="btn y" href="#join">{{HERO_JOIN}}</a><a class="btn w" href="#network">What members get</a></p>
     </div>
   </div>
   <figure class="net" id="net">
@@ -407,11 +401,55 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   </figure>
 </section>
 
+<section class="band sheet" id="network">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Send a neighbor work. See what comes back.</h2>
+      <p>Members send each other customers and work together on jobs. Membership is free and stays free. A referral here is a real customer: members do not swap links or trade reviews.</p>
+    </div>
+    <ul class="facts flat four" id="network-gets">
+{{NETWORK_GETS}}
+    </ul>
+    <p class="after">The referral network will begin in one local area, which has not been chosen yet. The guides will be open to people anywhere.</p>
+  </div>
+</section>
+
+<section class="band" id="learn">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Free guides and tools, for anyone</h2>
+      <p>The resource center will hold what we learn, written so you can do it yourself. It will be free, and open to people anywhere. Nothing is published yet: each shelf opens when its first resource has been tested.</p>
+    </div>
+    <ul class="shelves" id="shelves">
+{{SHELVES}}
+    </ul>
+    <p class="after">The guides are free. Some of the software and equipment they describe is sold by other companies and has its own cost. Each guide will say so.</p>
+  </div>
+</section>
+
+<section class="band ink" id="levels">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Three levels of help</h2>
+      <p>Every business is a network member first. The levels differ only in how much of the work you want to do yourself.</p>
+    </div>
+    <ul class="tiers">
+{{LEVELS}}
+    </ul>
+    <ul class="facts dark" id="level-rules">
+      <li><b>Built and tested first</b><span>Growing and Run are being built and tested inside Impact before anyone is offered them.</span></li>
+      <li><b>No price, no promises</b><span>They have no price yet. What is written here describes the aim, and is not a promise of features or results.</span></li>
+      <li><b>Stay free as long as you like</b><span>You never need a paid level to be a member.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band sheet" id="count">
   <div class="wrap">
     <div class="band-head">
-      <h2 class="d">How a job gets counted</h2>
-      <p>We only count work the network really sent you, and we show you how we know.</p>
+      <h2 class="d">How referrals are counted and checked</h2>
+      <p>Only work the network really sent you is counted, and every line shows how we know. This is how it will work once the network opens.</p>
+      {{MARK_SOON}}
     </div>
     <div class="count">
       <div class="count-l">
@@ -427,69 +465,65 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   </div>
 </section>
 
-<section class="band ink" id="plans">
+<section class="band" id="free">
   <div class="wrap">
     <div class="band-head">
-      <h2 class="d">Pick how much we do for you</h2>
-      <p>Membership is free and stays free. Each plan adds work we do for you every month, and includes everything in the plan before it.</p>
+      <h2 class="d">How the network stays free</h2>
+      <p>Free membership is not a trial. This is how we mean to pay for it, and what we mean to give back.</p>
     </div>
-    <ul class="tiers">
-{{TIERS}}
+    <ul class="facts flat onblue" id="stays-free">
+{{STAYS_FREE}}
     </ul>
-    <ul class="facts dark" id="terms">
-{{TERMS}}
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="math">
-  <div class="wrap">
-    <div class="band-head">
-      <h2 class="d">Where each dollar goes</h2>
-      <p>Every plan is split the same way. Here it is in dollars, plan by plan.</p>
-    </div>
-    <div class="math">
-      <div>
-        <div class="tabs" role="group" aria-label="Plan to show">
-{{TABS}}
-        </div>
-{{BILLS}}
-      </div>
-      <div class="how-low">
-        <div>
-          <h3 class="d">What we cut</h3>
-          <ul class="cut">
-{{CUT}}
-          </ul>
-        </div>
-        <div>
-          <h3 class="d">What does the work instead</h3>
-          <ul class="instead">
-{{INSTEAD}}
-          </ul>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
 <section class="band pop" id="fund">
   <div class="wrap fund">
     <div>
-      <div class="band-head">
-        <h2 class="d">The newcomer fund</h2>
-        <p>{{FUND_LEDE}}</p>
+      <div class="band-head" id="fund-head">
+        <h2 class="d">Newcomer assistance</h2>
+        <p>A fund for people starting a business who cannot yet pay for the basics. It is separate from the three levels.</p>
+        {{MARK_OFF}}
       </div>
+      <ul class="facts" id="fund-facts">
+{{FUND_FACTS}}
+      </ul>
       <dl class="fund-tot">
         <div><dt>In the fund so far</dt><dd class="d" id="fund-in">{{FUND_IN}}</dd></div>
         <div><dt>Starts paid for</dt><dd class="d" id="fund-starts">{{FUND_STARTS}}</dd></div>
       </dl>
       <p class="fund-asof">{{FUND_ASOF}}</p>
     </div>
-    <div class="sponsor">
-      <h3 class="d">Sponsor a newcomer</h3>
-      <p>Pay for one business’s start yourself. You pick the trade or the neighborhood, and we show you what your money paid for.</p>
-      <a class="btn" href="#join" data-choose="sponsor">Sponsor a newcomer</a>
+    <div class="box" id="sponsor">
+      <h3 class="d">Sponsoring a newcomer</h3>
+      <p>A sponsor pays for one business’s start and is shown what the money paid for. Sponsorship is not open, and no money is taken today.</p>
+      {{MARK_OFF}}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partners">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">When you need a professional</h2>
+      <p>The network teaches and connects. Some work still needs a person with the right license or the right skills.</p>
+    </div>
+    <div class="pair">
+      <div class="pair-l" id="partner-list">
+        <h3 class="d">Licensed professionals</h3>
+        <p>For the work below, the network will point members to qualified people. It will not try to replace them with software.</p>
+        <ul class="chips" id="partner-kinds">
+{{PARTNER_KINDS}}
+        </ul>
+        {{MARK_SOON}}
+        <p>No partners are listed yet.</p>
+      </div>
+      <div class="box" id="solutions-box">
+        <h3 class="d">Impact Business Solutions</h3>
+        {{MARK_NOW}}
+        <p>Our sister business does the work for you: websites, branding, bookkeeping, automation and custom projects. Every service is listed with what you get and a starter price.</p>
+        <a class="btn" href="{{SOLUTIONS_URL}}">See the services</a>
+      </div>
     </div>
   </div>
 </section>
@@ -497,19 +531,11 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 <section class="band sheet" id="join">
   <div class="wrap join">
     <div>
-      <div class="band-head">
-        <h2 class="d">Join the network</h2>
-        <p>Tell us about your business. We’ll get in touch to set up your directory page.</p>
-      </div>
-{{JOIN_DEMO}}
-      <noscript><p class="demo">This form needs JavaScript to send. Turn it on in your browser and load the page again.</p></noscript>
+{{JOIN_HEAD}}
+      <noscript><p class="demo">This form needs JavaScript. Turn it on in your browser and load the page again.</p></noscript>
     </div>
     <div>
       <form class="panel jn-form" id="join-form" data-relay="{{RELAY_URL}}" novalidate>
-        <fieldset class="wants">
-          <legend>What would you like?</legend>
-{{WANTS}}
-        </fieldset>
         <div>
           <p class="jn-h">About you</p>
           <div class="jn-fields">
@@ -532,22 +558,24 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
             <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err">
             <p class="err" id="jn-email-err" hidden>Enter an email address, such as name@example.com.</p></div>
             <div class="jn-wide">
-              <p class="hint" id="jn-reach-hint">Give us a phone number, an email, or both.</p>
-              <p class="err" id="jn-reach-err" hidden>Enter a phone number or an email so we can reach you.</p>
+              <p class="hint" id="jn-reach-hint">Give a phone number, an email, or both.</p>
+              <p class="err" id="jn-reach-err" hidden>Enter a phone number or an email.</p>
             </div>
-            <div class="jn-f jn-wide"><label for="jn-heard">How did you hear about us? <span>(optional)</span></label>
-            <select class="inp" id="jn-heard">
-              <option value="">Pick one</option>
-{{HEARD}}
-            </select></div>
-            <div class="jn-f jn-wide"><label for="jn-note">Anything we should know? <span>(optional)</span></label>
-            <textarea class="inp" id="jn-note" rows="3" maxlength="1500"></textarea></div>
           </div>
         </div>
+        <fieldset class="wants" id="jn-consents">
+          <legend>Your choices</legend>
+          <p class="hint">Each one is separate, and none is needed to join.</p>
+{{CONSENTS}}
+        </fieldset>
+        <fieldset class="wants" id="jn-waits">
+          <legend>Waiting lists <span>(optional)</span></legend>
+{{WAITLISTS}}
+        </fieldset>
         <div class="hp" aria-hidden="true"><label for="jn-web">Leave this empty</label><input id="jn-web" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="jn-err" role="alert" hidden></p>
-        <p class="hint" id="jn-consent">By sending this, you’re asking us to call, text or email you about the network.</p>
-        <button class="btn" id="jn-go" type="submit" aria-describedby="jn-consent">Join free</button>
+        <p class="hint" id="jn-consent">{{JOIN_HINT}}</p>
+        <button class="btn" id="jn-go" type="submit" aria-describedby="jn-consent">{{JOIN_GO}}</button>
       </form>
       <div class="panel done" id="jn-done" hidden>
         <span class="saved" id="jn-done-tag"></span>
@@ -556,7 +584,8 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         <dl>
           <div><dt>Name</dt><dd id="jn-f-name"></dd></div>
           <div id="jn-f-biz-row"><dt>Business</dt><dd id="jn-f-biz"></dd></div>
-          <div><dt>We’ll reach you at</dt><dd id="jn-f-reach"></dd></div>
+          <div><dt id="jn-f-reach-dt"></dt><dd id="jn-f-reach"></dd></div>
+          <div><dt>Your choices</dt><dd id="jn-f-choices"></dd></div>
         </dl>
         <button class="btn alt" id="jn-back" type="button">Back to the form</button>
       </div>
@@ -570,16 +599,19 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   <div class="wrap">
     <div>
       <h2 class="d">Impact Business Network</h2>
-      <p>A free network of local businesses that send each other work, with monthly plans priced in the open.</p>
+      <p>A free network for starting, running and growing a business.</p>
     </div>
     <div>
       <h2 class="d">On this page</h2>
       <ul>
-        <li><a href="#count">How a job gets counted</a></li>
-        <li><a href="#plans">Plans</a></li>
-        <li><a href="#math">Where each dollar goes</a></li>
-        <li><a href="#fund">The newcomer fund</a></li>
-        <li><a href="#join">Join the network</a></li>
+        <li><a href="#network">The free network</a></li>
+        <li><a href="#learn">Free guides and tools</a></li>
+        <li><a href="#levels">The three levels</a></li>
+        <li><a href="#count">How referrals are counted</a></li>
+        <li><a href="#free">How it stays free</a></li>
+        <li><a href="#fund">Newcomer assistance</a></li>
+        <li><a href="#partners">Professionals</a></li>
+        <li><a href="#join">Joining</a></li>
       </ul>
     </div>
     <div>
@@ -596,7 +628,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         <div><dt>Email</dt><dd><span class="todo">[Email address: to be added]</span></dd></div>
       </dl>
     </div>
-    <p class="fine">Plan prices in US dollars as of {{AS_OF}}. Monthly services are as listed on Impact Business Solutions on {{SOLUTIONS_AS_OF}}.</p>
+    <p class="fine">As of {{AS_OF}}. Nothing on this page is an offer, a price or a promise of results. Anything marked {{PLANNED}} is a plan.</p>
   </div>
 </footer>
 
@@ -615,43 +647,26 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     if(e.key==='Escape'&&menuBtn.getAttribute('aria-expanded')==='true'){setMenu(false);menuBtn.focus();}
   });
 
-  /* ---------- Where each dollar goes: one plan's slip at a time ---------- */
-  var tabs=all('[data-split]');
-  function showSplit(key){
-    tabs.forEach(function(tab){
-      var k=tab.getAttribute('data-split'),on=k===key;
-      tab.setAttribute('aria-pressed',String(on));
-      $('split-'+k).hidden=!on;
-    });
-  }
-  tabs.forEach(function(tab){tab.addEventListener('click',function(){showSplit(tab.getAttribute('data-split'));});});
-  if(tabs.length){showSplit(tabs[0].getAttribute('data-split'));}
-
-  /* ---------- Join: one form for joining free, asking for a plan or sponsoring ---------- */
+  /* ---------- Joining ----------
+     With no relay address there is no enrollment. The form is then a preview: it sends and saves nothing,
+     and what it shows afterwards says so before anything else. */
   var form=$('join-form'),relay=(form.getAttribute('data-relay')||'').replace(/\/$/,'');
-  var go=$('jn-go'),err=$('jn-err'),done=$('jn-done');
-  var wants=all('input[name="want"]',form);
+  var go=$('jn-go'),goLabel=go.textContent,err=$('jn-err'),done=$('jn-done');
+  var boxes=all('input[type="checkbox"]',form);
   var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var busy=false,sent=false;
 
-  function want(){return wants.filter(function(w){return w.checked;})[0]||wants[0];}
-  function nameButton(){go.textContent=want().getAttribute('data-go');}
   function val(id){return $(id).value.trim();}
   function digits(s){return s.replace(/\D/g,'').length;}
   function mark(input,messageId,bad){input.setAttribute('aria-invalid',String(bad));$(messageId).hidden=!bad;return !bad;}
-
-  wants.forEach(function(w){w.addEventListener('change',nameButton);});
-
-  /* Any "Join free", "Choose ..." or "Sponsor a newcomer" link picks that choice in the form. */
-  document.addEventListener('click',function(e){
-    var el=e.target.closest?e.target.closest('[data-choose]'):null;
-    if(!el){return;}
-    var pick=wants.filter(function(w){return w.value===el.getAttribute('data-choose');})[0];
-    if(!pick){return;}
-    if(!done.hidden){backToForm();}
-    pick.checked=true;
-    nameButton();
-  });
+  function named(prefix){return boxes.filter(function(b){return b.id.indexOf(prefix+'-')===0;});}
+  /* The choices in the visitor's own words: the label of each box they ticked. */
+  function choices(){
+    var said=boxes.filter(function(b){return b.checked;}).map(function(b){
+      return form.querySelector('label[for="'+b.id+'"]').textContent.trim();
+    });
+    return said.length?said.join('. ')+'.':'None ticked.';
+  }
 
   function checkForm(){
     var name=$('jn-name'),phone=$('jn-phone'),mail=$('jn-email');
@@ -678,23 +693,30 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   });});
 
   /* Everything typed is put on the page with textContent, so it can only ever be text. */
-  function showDone(body,choice,reply){
-    var next=reply?'We’ll get in touch to set things up.':'This form is a demo, so nothing was sent.';
-    if(reply&&typeof reply.id==='string'&&reply.id){next+=' Your request number is '+reply.id+'.';}
-    $('jn-done-tag').textContent=reply?'Request sent':'Demo request';
-    $('jn-done-h').textContent=choice.getAttribute('data-done');
+  function showDone(body,reply){
+    var live=!!reply,next;
+    if(live){
+      next='We’ll get in touch to confirm your membership.';
+      if(typeof reply.id==='string'&&reply.id){next+=' Your request number is '+reply.id+'.';}
+    }else{
+      next='Enrollment is not open yet. This is what your request would have said.';
+    }
+    $('jn-done-tag').textContent=live?'Request sent':'Preview only';
+    $('jn-done-h').textContent=live?'You asked to join':'Nothing was sent, and you are not a member';
     $('jn-done-next').textContent=next;
     $('jn-f-name').textContent=body.name;
     $('jn-f-biz').textContent=body.business;
     $('jn-f-biz-row').hidden=!body.business;
+    $('jn-f-reach-dt').textContent=live?'We’ll reach you at':'How you would be reached';
     $('jn-f-reach').textContent=[body.phone,body.email].filter(Boolean).join(' or ');
-    sent=!!reply;
+    $('jn-f-choices').textContent=choices();
+    sent=live;
     form.hidden=true;
     done.hidden=false;
     try{$('jn-done-h').focus();}catch(x){}
   }
   function backToForm(){
-    if(sent){form.reset();sent=false;nameButton();}
+    if(sent){form.reset();sent=false;}
     done.hidden=true;
     form.hidden=false;
   }
@@ -703,15 +725,16 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(busy||!checkForm()){return;}
-    var choice=want();
     var body={
       name:val('jn-name'),business:val('jn-biz'),trade:$('jn-trade').value,town:val('jn-town'),
-      phone:val('jn-phone'),email:val('jn-email'),want:choice.value,heard:$('jn-heard').value,
-      note:val('jn-note'),website:$('jn-web').value,
-      items:(choice.getAttribute('data-items')||'').split(',').filter(Boolean)
+      phone:val('jn-phone'),email:val('jn-email')
     };
+    /* Each consent is sent as its own yes or no, exactly as ticked. */
+    named('ok').forEach(function(b){body[b.value]=b.checked;});
+    body.waitlist=named('wait').filter(function(b){return b.checked;}).map(function(b){return b.value;});
+    body.website=$('jn-web').value;
     err.hidden=true;
-    if(!relay){showDone(body,choice,null);return;}
+    if(!relay){showDone(body,null);return;}
     busy=true;go.disabled=true;go.textContent='Sending…';
     var stop=window.AbortController?new AbortController():null;
     var timer=stop?setTimeout(function(){stop.abort();},15000):0;
@@ -723,13 +746,13 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
           refusal.fromRelay=true;
           throw refusal;
         }
-        showDone(body,choice,res.b);
+        showDone(body,res.b);
       })
       .catch(function(x){
         err.textContent=(x&&x.fromRelay&&x.message)||'We couldn’t send your request. Check your connection and try again.';
         err.hidden=false;
       })
-      .then(function(){clearTimeout(timer);busy=false;go.disabled=false;nameButton();});
+      .then(function(){clearTimeout(timer);busy=false;go.disabled=false;go.textContent=goLabel;});
   });
 })();
 </script>

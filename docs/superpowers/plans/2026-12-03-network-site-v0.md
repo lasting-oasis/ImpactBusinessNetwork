@@ -15,6 +15,10 @@
 > scene (`src/network.js`, with `src/scene.py` preparing its data), and the page is the blue edition. The
 > design document's "Look" section describes what is built; the tasks below are kept as the record of
 > version 0's first pass.
+>
+> **The model this plan built was replaced the same day.** The three paid plans, their prices, the split
+> and the money math (`src/calc.py`) are withdrawn. The plan that replaced the page is
+> `2026-12-03-network-first-redesign.md`, and the design document describes the current model.
 
 ## Global Constraints
 
