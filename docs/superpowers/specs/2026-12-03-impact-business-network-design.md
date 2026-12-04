@@ -3,10 +3,10 @@
 Date: December 3, 2026. Rewritten the same day, after the partners replaced the first model.
 
 Status: the direction, the page structure and the development sequence in this document were
-approved by the partners on December 3, 2026. The page built from it is a preview on the
-`network-first` branch. It is not published, and it replaces the live page only when the
-partners say so. Lines marked **our call** were decided by the builder and are the partners' to
-change.
+approved by the partners on December 3, 2026. The page built from it was shown as a private
+preview and published the same day, when the repository's owner had it merged. Its wording had
+not been reviewed line by line at that point. Lines marked **our call** were decided by the
+builder and are the partners' to change.
 
 ## Mission
 
@@ -215,7 +215,7 @@ Not decided, and not to be invented:
 ## Development sequence (approved)
 
 1. Approve the outline and record it here. Done.
-2. Rewrite the page. The partners see a preview before it replaces the live one.
+2. Rewrite the page. Done: previewed, then published on December 3, 2026.
 3. Make joining real: the Network's own members list, separate from Solutions' systems, with a
    notice for each request. Needs the decisions above.
 4. Publish the first few guides, each on something Impact has done itself.

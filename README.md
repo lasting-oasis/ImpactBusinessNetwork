@@ -135,9 +135,13 @@ The site appears at `https://lasting-oasis.github.io/ImpactBusinessNetwork/`.
 If the repository moves to another account, the address changes with it. Set `SITE_URL` in
 `src/data.py` to the new address and rebuild, so the page's own links to itself stay right.
 
-## Before it replaces the live page
+## Still to decide
 
-- The partners review the preview and approve it.
-- Still to decide, and not invented anywhere in the page: the first local area, where join
-  requests go, and the public phone number and email (two placeholders in the footer of
-  `src/shell.html`).
+Not invented anywhere in the page:
+
+- The first local area for the referral network.
+- Where join requests go. Until that is approved, `RELAY_URL` stays empty and the form stays a preview.
+- The public phone number and email. The footer of `src/shell.html` shows two placeholders until then.
+
+The wording of the page is a draft of the approved structure. It was published before the
+partners had reviewed it line by line.

@@ -110,6 +110,9 @@ scene, unchanged), Playwright for Python for browser checks.
 
 ## As carried out
 
+- The page was shown as a private preview and a draft pull request, then merged and published on
+  December 3, 2026 at the repository owner's instruction. The constraint above about not merging
+  held until that instruction.
 - The whole-branch review at the end was done by the author. No second reviewer read the change.
 - `tests/check_page.py` has 32 checks. Each new one was seen to fail against a page broken on
   purpose (eleven breaks), and the unit tests against sixteen more.
