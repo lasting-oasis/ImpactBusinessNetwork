@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -126,11 +127,18 @@ class Document(unittest.TestCase):
             self.assertNotIn(word, text)
 
     def test_the_only_dollar_amounts_are_the_example_statement_and_the_fund_total(self):
-        jobs = D.STATEMENT["jobs"]
-        allowed = [money(j[2]) for j in jobs] + [money(D.STATEMENT["paid"]), money(sum(j[2] for j in jobs)), money(D.FUND["in"])]
+        lines = D.STATEMENT["lines"]
+        allowed = [money(line[4]) for line in lines if line[4]]
+        allowed += [money(sum(line[4] for line in lines if line[5] == kind)) for kind in ("paid", "said")]
+        allowed += [money(D.STATEMENT["paid"]), money(D.FUND["in"])]
         self.assertEqual(sorted(re.findall(r"\$[\d,]+", seen(self.doc))), sorted(allowed))
         elsewhere = " ".join(self.doc.by_id(sid).text() for sid in SECTIONS if sid not in ("count", "fund"))
         self.assertNotIn("$", elsewhere)
+
+    def test_no_placeholder_is_shown_to_visitors(self):
+        text = seen(self.doc)
+        self.assertNotIn("to be added", text)
+        self.assertEqual(re.findall(r"\[[^\]]*\]", text), [])
 
     def test_no_percentage_appears_anywhere(self):
         text = seen(self.doc).lower()
@@ -335,39 +343,84 @@ class Counting(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = parse(B.render())
         cls.count = cls.doc.by_id("count")
+        cls.slip = cls.doc.by_id("statement")
+        cls.lines = D.STATEMENT["lines"]
 
-    def test_steps_are_an_ordered_list_of_three(self):
-        lists = self.count.tagged("ol")
-        self.assertEqual(len(lists), 1)
-        self.assertEqual(len([c for c in lists[0].children if not isinstance(c, str)]), 3)
+    def test_the_four_kinds_of_entry_come_from_the_content_in_order(self):
+        kinds = [c for c in self.doc.by_id("proof-kinds").children if not isinstance(c, str)]
+        self.assertEqual([k.attrs["data-kind"] for k in kinds], [row[0] for row in D.PROOF])
+        for node, (key, name, meaning) in zip(kinds, D.PROOF):
+            self.assertEqual(node.tagged("h3")[0].text(), name)
+            self.assertEqual(node.tagged("p")[0].text(), typo(meaning))
 
-    def test_steps_and_rules_come_from_the_content(self):
+    def test_the_kinds_are_a_plain_list_because_the_fourth_is_not_a_fourth_step(self):
+        self.assertEqual(self.doc.by_id("proof-kinds").tag, "ul")
+        self.assertEqual(self.count.tagged("ol"), [])
+
+    def test_every_kind_has_a_picture_that_exists(self):
+        symbols = {n.attrs["id"] for n in self.doc.tagged("symbol")}
+        for kind in self.doc.by_id("proof-kinds").tagged("li"):
+            used = [u.attrs["href"].lstrip("#") for u in kind.tagged("use")]
+            self.assertEqual(len(used), 1)
+            self.assertIn(used[0], symbols)
+
+    def test_it_says_a_call_log_alone_is_a_lead_and_nothing_more(self):
         text = self.count.text()
-        for title, detail in D.COUNT_STEPS + D.RULES:
+        for title, detail in D.RULES:
             self.assertIn(typo(title), text)
             self.assertIn(typo(detail), text)
+        self.assertIn("A call log shows that someone called", text)
+        self.assertIn("nothing more", text)
+
+    def test_it_says_the_four_are_counted_apart(self):
+        self.assertIn("never added together", self.count.tagged("p")[0].text())
+        self.assertIn("never added together", self.slip.text())
 
     def test_statement_is_labeled_as_an_example_and_an_illustration(self):
-        text = self.doc.by_id("statement").text()
+        text = self.slip.text()
         self.assertIn("Example", text)
         self.assertIn("illustration", text.lower())
         self.assertIn("not a promise of results", text)
 
-    def test_statement_is_for_a_free_member_and_adds_up(self):
-        text = self.doc.by_id("statement").text()
-        jobs = D.STATEMENT["jobs"]
-        self.assertIn("Found", text)
-        self.assertEqual(self.doc.by_id("st-paid").text(), "$0")
-        self.assertEqual(self.doc.by_id("st-in").text(), money(sum(j[2] for j in jobs)))
-        for came_by, job, paid, proof in jobs:
-            self.assertIn(typo(job), text)
-            self.assertIn(money(paid), text)
-            self.assertIn(proof, text)
+    def test_statement_is_for_a_free_member(self):
+        self.assertIn("Found", self.slip.text())
+        self.assertEqual(self.doc.by_id("st-fee").text(), "$0")
 
-    def test_statement_counts_its_new_customers(self):
-        rows = self.doc.by_id("statement").find_all(lambda n: "data-paid" in n.attrs)
-        self.assertEqual(len(rows), len(D.STATEMENT["jobs"]))
-        self.assertEqual(self.doc.by_id("st-new").text(), str(len(D.STATEMENT["jobs"])))
+    def test_every_line_says_how_the_customer_came_and_what_shows_it(self):
+        rows = self.slip.find_all(lambda n: "data-kind" in n.attrs)
+        self.assertEqual(len(rows), len(self.lines))
+        for row, (what, came_by, lead_proof, done, dollars, kind) in zip(rows, self.lines):
+            self.assertIn(typo(what), row.text())
+            self.assertIn(typo(came_by), row.text())
+            if lead_proof == "call log":
+                self.assertIn("call log", row.text())
+
+    def test_every_line_is_labeled_by_how_far_it_got(self):
+        label = {"paid": "Verified payment", "said": "Self-reported", "": "Lead only"}
+        rows = self.slip.find_all(lambda n: "data-kind" in n.attrs)
+        for row, (what, came_by, lead_proof, done, dollars, kind) in zip(rows, self.lines):
+            self.assertEqual(row.attrs["data-kind"], kind or "lead")
+            self.assertEqual(row.classed("how")[0].text(), label[kind])
+
+    def test_a_line_shows_dollars_only_when_the_job_was_done(self):
+        rows = self.slip.find_all(lambda n: "data-kind" in n.attrs)
+        for row, (what, came_by, lead_proof, done, dollars, kind) in zip(rows, self.lines):
+            if dollars:
+                self.assertEqual(row.classed("pr")[0].text(), money(dollars))
+            else:
+                self.assertNotIn("$", row.text())
+                self.assertIn("No job yet", row.text())
+
+    def test_each_total_stands_on_its_own(self):
+        self.assertEqual(self.doc.by_id("st-leads").text(), str(len(self.lines)))
+        self.assertEqual(self.doc.by_id("st-jobs").text(), str(sum(1 for line in self.lines if line[3])))
+        self.assertEqual(self.doc.by_id("st-verified").text(), money(sum(l[4] for l in self.lines if l[5] == "paid")))
+        self.assertEqual(self.doc.by_id("st-said").text(), money(sum(l[4] for l in self.lines if l[5] == "said")))
+
+    def test_verified_and_self_reported_money_is_never_added_together(self):
+        both = money(sum(line[4] for line in self.lines))
+        self.assertNotIn(both, self.doc.by_id("count").text())
+        self.assertIsNone(self.doc.by_id("st-in"))
 
 
 class StayingFree(unittest.TestCase):
@@ -407,13 +460,15 @@ class Fund(unittest.TestCase):
             self.assertIn(typo(title), text)
             self.assertIn(typo(detail), text)
 
-    def test_work_before_cash_is_a_preference_while_the_funds_rules_are_not_approved(self):
+    def test_the_first_program_gives_services_and_tools_and_no_cash(self):
         text = self.fund.text()
-        self.assertIn("than cash", text)
-        self.assertNotRegex(text, r"never[^.]*cash")
+        self.assertIn("The first program provides services", text)
+        self.assertIn("It does not give out cash", text)
+        self.assertNotIn("rather", text)
 
     def test_sponsoring_is_described_but_cannot_be_started(self):
         sponsor = self.doc.by_id("sponsor")
+        self.assertIn("pays for the services", sponsor.text())
         self.assertIn("no money is taken today", sponsor.text())
         self.assertEqual(self.fund.tagged("button"), [])
         self.assertEqual(self.fund.classed("btn"), [])
@@ -455,8 +510,34 @@ class Join(unittest.TestCase):
     def test_it_says_enrollment_is_not_open_and_nothing_is_sent_or_saved(self):
         text = self.doc.by_id("join-preview").text()
         self.assertIn("Enrollment is not open", text)
-        self.assertIn("Nothing you type is sent or saved", text)
+        self.assertIn("Nothing is sent or saved", text)
         self.assertIn("does not make you a member", text)
+
+    def test_it_says_the_details_are_made_up_and_cannot_be_typed_over(self):
+        for ident in ("join-preview", "jn-sample"):
+            text = self.doc.by_id(ident).text()
+            self.assertIn("made up", text, ident)
+        self.assertIn("cannot type", self.doc.by_id("join-preview").text())
+        self.assertEqual(self.form.classed("jn-h")[0].text(), "A made-up member")
+        self.assertIn("jn-sample", self.doc.by_id("jn-name").attrs.get("aria-describedby", ""))
+
+    def test_every_field_about_the_person_holds_the_sample_and_cannot_be_edited(self):
+        for ident, key in (("jn-name", "name"), ("jn-biz", "business"), ("jn-town", "town"),
+                           ("jn-phone", "phone"), ("jn-email", "email")):
+            field = self.doc.by_id(ident)
+            self.assertIn("readonly", field.attrs, ident)
+            self.assertEqual(field.attrs.get("value"), typo(D.SAMPLE[key]), ident)
+
+    def test_the_trade_is_set_to_the_samples_and_cannot_be_changed(self):
+        trade = self.doc.by_id("jn-trade")
+        self.assertIn("disabled", trade.attrs)
+        chosen = [o.text() for o in trade.tagged("option") if "selected" in o.attrs]
+        self.assertEqual(chosen, [D.SAMPLE["trade"]])
+
+    def test_the_choices_can_still_be_tried_because_they_hold_nothing_personal(self):
+        for box in self.form.find_all(lambda n: n.attrs.get("type") == "checkbox"):
+            self.assertNotIn("disabled", box.attrs)
+            self.assertNotIn("readonly", box.attrs)
 
     def test_the_button_does_not_say_join(self):
         self.assertEqual(self.doc.by_id("jn-go").text(), "Try the preview")
@@ -524,6 +605,21 @@ class Switches(unittest.TestCase):
             self.assertEqual(doc.by_id(ident).text(), "Join free")
         self.assertEqual(doc.by_id("hero-copy").tagged("a")[0].text(), "Join free")
 
+    def test_with_enrollment_open_the_form_is_empty_and_can_be_typed_in(self):
+        doc = parse(B.render(relay=OPEN))
+        for ident in ("jn-name", "jn-biz", "jn-town", "jn-phone", "jn-email"):
+            field = doc.by_id(ident)
+            self.assertNotIn("readonly", field.attrs, ident)
+            self.assertNotIn("value", field.attrs, ident)
+        trade = doc.by_id("jn-trade")
+        self.assertNotIn("disabled", trade.attrs)
+        self.assertEqual([o for o in trade.tagged("option") if "selected" in o.attrs], [])
+        self.assertIsNone(doc.by_id("jn-sample"))
+        self.assertEqual(doc.by_id("join-form").classed("jn-h")[0].text(), "About you")
+        join = doc.by_id("join").text().lower()
+        for word in ("made up", "sample", D.SAMPLE["name"].lower(), D.SAMPLE["email"]):
+            self.assertNotIn(word, join)
+
     def test_with_enrollment_open_the_notice_says_so_and_still_separates_the_plans(self):
         notice = parse(B.render(relay=OPEN)).by_id("notice").text()
         self.assertIn("Enrollment is open", notice)
@@ -566,6 +662,36 @@ class Switches(unittest.TestCase):
         self.assertNotIn("fonts.googleapis.com", page)
 
 
+class Contact(unittest.TestCase):
+    """Contact details show only when official ones exist. Until then the footer has no contact block at all."""
+
+    def footer(self, **details):
+        with mock.patch.dict(D.CONTACT, {"phone": "", "email": "", **details}):
+            return parse(B.render()).tagged("footer")[0]
+
+    def test_with_nothing_set_the_footer_has_no_contact_block(self):
+        foot = self.footer()
+        self.assertEqual([h.text() for h in foot.tagged("h2")], ["Impact Business Network", "On this page", "Sister site"])
+        self.assertEqual(foot.tagged("dl"), [])
+        self.assertNotIn("Contact", foot.text())
+        self.assertNotIn("has-contact", foot.tagged("div")[0].attrs.get("class", ""))
+
+    def test_the_page_is_built_today_with_nothing_set(self):
+        self.assertEqual(D.CONTACT, {"phone": "", "email": ""})
+        self.assertNotIn("Contact", parse(B.render()).tagged("footer")[0].text())
+
+    def test_a_phone_and_an_email_are_shown_as_text_and_as_links(self):
+        foot = self.footer(phone="(555) 555-0199", email="hello@example.com")
+        self.assertEqual([h.text() for h in foot.tagged("h2")][-1], "Contact")
+        self.assertIn("has-contact", foot.tagged("div")[0].attrs["class"])
+        links = {a.text(): a.attrs["href"] for a in foot.tagged("dl")[0].tagged("a")}
+        self.assertEqual(links, {"(555) 555-0199": "tel:+15555550199", "hello@example.com": "mailto:hello@example.com"})
+
+    def test_only_what_is_set_is_shown(self):
+        foot = self.footer(email="hello@example.com")
+        self.assertEqual([d.text() for d in foot.tagged("dt")], ["Email"])
+
+
 class ToDisk(unittest.TestCase):
     def test_build_writes_the_page_and_says_which_state_the_form_is_in(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as said:
@@ -594,8 +720,36 @@ class ToDisk(unittest.TestCase):
             self.assertNotIn("cdnjs", page)
 
     def test_github_pages_serves_the_page_as_it_is(self):
-        # Without this file GitHub runs Jekyll over the repo, which trips on the docs and publishes nothing.
+        # Without this file GitHub runs Jekyll over the repo, which trips on doubled braces and publishes nothing.
         self.assertTrue((ROOT / ".nojekyll").exists())
+
+
+class Repository(unittest.TestCase):
+    """This repository is public. Internal documents and unapproved figures are kept somewhere private."""
+
+    PUBLIC_WORDS = ("README.md", "CLAUDE.md")
+    PUBLIC_SOURCE = ("src/data.py", "src/build.py", "src/shell.html")
+
+    def test_it_neither_carries_nor_points_at_the_private_documents(self):
+        for name in self.PUBLIC_WORDS + self.PUBLIC_SOURCE:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for phrase in ("docs/superpowers", "still need validation", "design document"):
+                self.assertNotIn(phrase, text, f"{name} mentions {phrase!r}")
+
+    def test_its_own_documents_quote_no_price_and_no_percentage(self):
+        for name in self.PUBLIC_WORDS:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r"\$\s?\d[\d,.]*|\d+(?:\.\d+)?\s?%", text), [], name)
+
+    def test_a_working_copy_of_the_internal_documents_cannot_be_committed_by_accident(self):
+        ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").split()
+        self.assertIn("/docs/", ignored)
+
+    def test_the_publishing_rule_is_written_where_people_and_agents_will_read_it(self):
+        for name in self.PUBLIC_WORDS:
+            text = " ".join((ROOT / name).read_text(encoding="utf-8").split())
+            self.assertIn("Passing automated tests does not constitute approval", text, name)
+            self.assertIn("explicitly approved for publication", text, name)
 
     def test_the_committed_page_is_up_to_date(self):
         self.assertEqual((ROOT / "index.html").read_text(encoding="utf-8"), B.render(),

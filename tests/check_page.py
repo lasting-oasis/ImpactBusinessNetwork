@@ -85,7 +85,8 @@ class Site:
         return page
 
 
-def fill_basics(page, name="Rosa Diaz", phone="704-555-0142", email=""):
+def fill_basics(page, name=D.SAMPLE["name"], phone=D.SAMPLE["phone"], email=""):
+    """Type a name and a way to reach them into the form of the copy that has enrollment switched on."""
     page.fill("#jn-name", name)
     page.fill("#jn-phone", phone)
     page.fill("#jn-email", email)
@@ -366,7 +367,6 @@ def survives_without_3d(site):
     expect(tags.count() == len(D.MEMBERS) and tags.first.is_visible(), "the business labels are missing")
     expect(tags.first.is_disabled(), "a label can be pressed though nothing would happen")
     expect(not page.is_visible("#net-how"), "the caption still says to tap a business")
-    fill_basics(page)
     page.click("#jn-go")
     expect(page.is_visible("#jn-done"), "the joining form stopped working")
     page.context.close()
@@ -518,7 +518,7 @@ def nothing_is_ticked(site):
 
 @check("an empty request asks for a name and puts the cursor there")
 def needs_a_name(site):
-    page = site.open()
+    page = site.open("relay.html")
     page.click("#jn-go")
     expect(page.is_visible("#jn-name-err"), "no message about the name")
     expect(page.get_attribute("#jn-name", "aria-invalid") == "true", "the name field is not marked")
@@ -531,8 +531,8 @@ def needs_a_name(site):
 
 @check("a request needs a phone number or an email")
 def needs_a_way_to_reach(site):
-    page = site.open()
-    page.fill("#jn-name", "Rosa Diaz")
+    page = site.open("relay.html")
+    page.fill("#jn-name", D.SAMPLE["name"])
     page.click("#jn-go")
     expect(page.is_visible("#jn-reach-err"), "no message asking for a phone number or an email")
     expect(page.evaluate("document.activeElement.id") == "jn-phone", "the cursor is not in the phone field")
@@ -544,7 +544,7 @@ def needs_a_way_to_reach(site):
 
 @check("a phone number that is too short and a malformed email are each refused")
 def refuses_bad_contact_details(site):
-    page = site.open()
+    page = site.open("relay.html")
     fill_basics(page, phone="555")
     page.click("#jn-go")
     expect(page.is_visible("#jn-phone-err"), "a three-digit phone number was accepted")
@@ -559,15 +559,24 @@ def refuses_bad_contact_details(site):
 
 # ---------- Sending ----------
 
-@check("before enrollment exists the form is a preview: it sends and saves nothing, and says first that you are not a member")
+@check("before enrollment exists the form holds a made-up member that cannot be typed over, and it sends and saves nothing")
 def preview_sends_nothing(site):
     page = site.open()
     sent = []
     page.on("request", lambda r: sent.append(r.url) if r.method != "GET" else None)
-    expect(page.is_visible("#join-preview"), "no note that the form is a preview")
+    expect(page.is_visible("#join-preview") and "made up" in page.inner_text("#join-preview"), "no note that the details are made up")
+    expect(page.is_visible("#jn-sample"), "no note beside the fields that they are made up")
     expect(page.inner_text("#jn-go") == "Try the preview", f"the button says {page.inner_text('#jn-go')!r}")
-    fill_basics(page)
-    page.fill("#jn-biz", "Rosa's Cleaning")
+    held = {"jn-name": D.SAMPLE["name"], "jn-biz": D.SAMPLE["business"].replace("'", "’"), "jn-town": D.SAMPLE["town"],
+            "jn-phone": D.SAMPLE["phone"], "jn-email": D.SAMPLE["email"]}
+    for ident, value in held.items():
+        expect(page.input_value(f"#{ident}") == value, f"{ident} holds {page.input_value('#' + ident)!r}")
+        page.focus(f"#{ident}")
+        page.keyboard.type("my own details")
+        page.keyboard.press("Backspace")
+        expect(page.input_value(f"#{ident}") == value, f"{ident} could be typed over: {page.input_value('#' + ident)!r}")
+    expect(page.is_disabled("#jn-trade"), "the trade can be changed")
+    expect(page.evaluate("document.getElementById('jn-trade').value") == D.SAMPLE["trade"], "the trade is not the sample's")
     page.check("#ok-directory")
     page.check("#wait-growing")
     page.click("#jn-go")
@@ -575,11 +584,14 @@ def preview_sends_nothing(site):
     expect(not page.is_visible("#join-form"), "the form is still showing beside what came back")
     expect(page.inner_text("#jn-done-tag") == "Preview only", f"the tag says {page.inner_text('#jn-done-tag')!r}")
     expect(page.inner_text("#jn-done-h") == "Nothing was sent, and you are not a member", f"heading: {page.inner_text('#jn-done-h')!r}")
-    expect("not open" in page.inner_text("#jn-done-next"), "it does not say that enrollment is not open")
+    following = page.inner_text("#jn-done-next")
+    expect("not open" in following and "made up" in following, f"under the heading: {following!r}")
     said = page.inner_text("#jn-done")
     expect("We’ll" not in said and "Request sent" not in said, "the preview reads as if a request went through")
-    expect(page.inner_text("#jn-f-biz") == "Rosa's Cleaning", "the business name is not repeated back")
-    expect(page.inner_text("#jn-f-reach") == "704-555-0142", f"reach line: {page.inner_text('#jn-f-reach')!r}")
+    expect(page.inner_text("#jn-f-name") == D.SAMPLE["name"], f"name read back as {page.inner_text('#jn-f-name')!r}")
+    expect(page.inner_text("#jn-f-biz") == held["jn-biz"], "the business name is not read back")
+    expect(page.inner_text("#jn-f-reach") == f"{D.SAMPLE['phone']} or {D.SAMPLE['email']}", f"reach line: {page.inner_text('#jn-f-reach')!r}")
+    expect("you" not in page.inner_text("#jn-f-reach-dt").lower(), "the reach line speaks as if the details were the visitor's")
     expect(page.inner_text("#jn-f-choices") == f"{D.CONSENTS[0][1]}. {D.WAITLISTS[0][1]}.",
            f"choices read back as {page.inner_text('#jn-f-choices')!r}")
     expect(page.evaluate("document.activeElement.id") == "jn-done-h", "focus did not move to what came back")
@@ -588,7 +600,7 @@ def preview_sends_nothing(site):
     expect(kept == 0, "the preview saved something in the browser")
     page.click("#jn-back")
     expect(page.is_visible("#join-form") and not page.is_visible("#jn-done"), "Back to the form did not bring the form back")
-    expect(page.input_value("#jn-name") == "Rosa Diaz", "the typed name was lost")
+    expect(page.input_value("#jn-name") == D.SAMPLE["name"], "the sample was lost")
     expect(page.is_checked("#ok-directory") and page.is_checked("#wait-growing"), "the ticked boxes were lost")
     page.context.close()
 
@@ -606,10 +618,13 @@ def relay_gets_every_field(site):
     expect(not page.is_visible("#join-preview"), "the preview note shows though enrollment is open")
     expect("preview" not in page.inner_text("body").lower(), "the page still calls something a preview")
     expect(page.inner_text("#jn-go") == "Join free", f"the button says {page.inner_text('#jn-go')!r}")
+    empty = page.evaluate("['jn-name','jn-biz','jn-town','jn-phone','jn-email'].every(i => { const f = document.getElementById(i); return f.value === '' && !f.readOnly; })")
+    expect(empty and page.is_enabled("#jn-trade"), "the open form is not empty and ready to type in")
+    expect("made up" not in page.inner_text("#join").lower(), "the open form still talks about made-up details")
     fill_basics(page, email="rosa@example.com")
     page.fill("#jn-biz", "Rosa's Cleaning")
     page.select_option("#jn-trade", label="Cleaning")
-    page.fill("#jn-town", "Charlotte")
+    page.fill("#jn-town", "Anytown")
     page.check("#ok-referrals")
     page.check("#wait-run")
     page.click("#jn-go")
@@ -619,14 +634,14 @@ def relay_gets_every_field(site):
     expect(request.url == f"{RELAY}/join" and request.method == "POST", f"{request.method} {request.url}")
     expect("application/json" in request.headers.get("content-type", ""), "the request is not marked as JSON")
     body = json.loads(request.post_data)
-    wanted = {"name": "Rosa Diaz", "business": "Rosa's Cleaning", "trade": "Cleaning", "town": "Charlotte",
-              "phone": "704-555-0142", "email": "rosa@example.com", "directory": False, "referrals": True,
+    wanted = {"name": D.SAMPLE["name"], "business": "Rosa's Cleaning", "trade": "Cleaning", "town": "Anytown",
+              "phone": D.SAMPLE["phone"], "email": "rosa@example.com", "directory": False, "referrals": True,
               "waitlist": ["run"], "website": ""}
     expect(body == wanted, f"sent {body}")
     expect(page.inner_text("#jn-done-tag") == "Request sent", f"the tag says {page.inner_text('#jn-done-tag')!r}")
     expect(page.inner_text("#jn-done-h") == "You asked to join", f"heading: {page.inner_text('#jn-done-h')!r}")
     expect("N-1001" in page.inner_text("#jn-done-next"), "the confirmation does not show the request number")
-    expect(page.inner_text("#jn-f-reach") == "704-555-0142 or rosa@example.com", f"reach line: {page.inner_text('#jn-f-reach')!r}")
+    expect(page.inner_text("#jn-f-reach") == f"{D.SAMPLE['phone']} or rosa@example.com", f"reach line: {page.inner_text('#jn-f-reach')!r}")
     expect(page.inner_text("#jn-f-choices") == f"{D.CONSENTS[1][1]}. {D.WAITLISTS[1][1]}.",
            f"choices read back as {page.inner_text('#jn-f-choices')!r}")
     page.click("#jn-back")
@@ -654,7 +669,7 @@ def relay_failure_is_survivable(site):
         page.wait_for_selector("#jn-err:not([hidden])", timeout=5000)
         expect(wanted in page.inner_text("#jn-err"), f"{label}: the message is {page.inner_text('#jn-err')!r}")
         expect(page.is_enabled("#jn-go") and page.inner_text("#jn-go") == "Join free", f"{label}: the button is stuck")
-        expect(page.input_value("#jn-name") == "Rosa Diaz", f"{label}: the typed name was lost")
+        expect(page.input_value("#jn-name") == D.SAMPLE["name"], f"{label}: the typed name was lost")
         expect(not page.is_visible("#jn-done"), f"{label}: a confirmation showed anyway")
         page.context.close()
 
@@ -678,17 +693,6 @@ def no_double_send(site):
 
 @check("odd input is shown as text, never run as markup, and is sent unchanged")
 def odd_input_is_only_text(site):
-    page = site.open()
-    fill_basics(page, name=ODD_NAME)
-    page.fill("#jn-biz", ODD_BIZ)
-    page.click("#jn-go")
-    expect(page.inner_text("#jn-f-name") == ODD_NAME, f"name shown as {page.inner_text('#jn-f-name')!r}")
-    expect(page.inner_text("#jn-f-biz") == ODD_BIZ, f"business shown as {page.inner_text('#jn-f-biz')!r}")
-    expect(page.inner_text("#jn-f-choices") == "None ticked.", f"with no box ticked, choices read {page.inner_text('#jn-f-choices')!r}")
-    expect(page.evaluate("document.querySelectorAll('#jn-done b, #jn-done script').length") == 0, "typed markup became elements")
-    expect(page.evaluate("typeof window.pwned") == "undefined", "typed script ran")
-    page.context.close()
-
     page = site.open("relay.html")
     got = []
     page.route(f"{RELAY}/**", lambda r: (got.append(json.loads(r.request.post_data)),
@@ -697,20 +701,64 @@ def odd_input_is_only_text(site):
     page.fill("#jn-biz", ODD_BIZ)
     page.click("#jn-go")
     page.wait_for_selector("#jn-done:not([hidden])", timeout=5000)
+    expect(page.inner_text("#jn-f-name") == ODD_NAME, f"name shown as {page.inner_text('#jn-f-name')!r}")
+    expect(page.inner_text("#jn-f-biz") == ODD_BIZ, f"business shown as {page.inner_text('#jn-f-biz')!r}")
+    expect(page.inner_text("#jn-f-choices") == "None ticked.", f"with no box ticked, choices read {page.inner_text('#jn-f-choices')!r}")
+    expect(page.evaluate("document.querySelectorAll('#jn-done b, #jn-done script').length") == 0, "typed markup became elements")
+    expect(page.evaluate("typeof window.pwned") == "undefined", "typed script ran")
     expect(got and got[0]["name"] == ODD_NAME and got[0]["business"] == ODD_BIZ, f"sent {got}")
     page.context.close()
 
 
 @check("a very long unbroken business name does not push the confirmation off a phone screen")
 def long_name_wraps(site):
-    page = site.open(width=320, height=700)
+    page = site.open("relay.html", width=320, height=700)
+    page.route(f"{RELAY}/**", lambda r: r.fulfill(status=200, content_type="application/json", body='{"ok":true}'))
     fill_basics(page)
     page.locator("#jn-biz").press_sequentially(LONG_BIZ + "x" * 60, delay=0)
     typed = page.input_value("#jn-biz")
     expect(len(typed) == 120, f"the field took {len(typed)} characters, not its limit of 120")
     page.click("#jn-go")
-    expect(page.is_visible("#jn-done"), "no confirmation")
+    page.wait_for_selector("#jn-done:not([hidden])", timeout=5000)
     expect(sideways(page) <= 0, f"the confirmation is {sideways(page)}px wider than the screen")
+    page.context.close()
+
+
+@check("the example statement keeps leads, jobs, verified payments and self-reported revenue apart, on a phone too")
+def statement_keeps_them_apart(site):
+    for width in (320, 1280):
+        page = site.open(width=width)
+        rows = page.evaluate("""[...document.querySelectorAll('#statement [data-kind]')].map(r => {
+            const how = r.querySelector('.how'), box = r.getBoundingClientRect(), chip = how.getBoundingClientRect();
+            return [r.dataset.kind, how.textContent, r.textContent.includes('$'), chip.width, chip.left >= box.left - 1 && chip.right <= box.right + 1,
+                    getComputedStyle(how).borderTopStyle, getComputedStyle(how).backgroundColor]; })""")
+        expect([r[0] for r in rows] == [(line[5] or "lead") for line in D.STATEMENT["lines"]], f"{width}px: the lines are {[r[0] for r in rows]}")
+        for kind, words, has_money, chip_width, inside, border, fill in rows:
+            expect(chip_width > 40 and inside, f"{width}px: the label {words!r} does not fit its line")
+            expect(has_money == (kind != "lead"), f"{width}px: a {kind} line {'shows' if has_money else 'lacks'} dollars")
+        looks = {r[0]: (r[5], r[6]) for r in rows}
+        expect(len(set(looks.values())) == len(looks), f"{width}px: two kinds of line look the same: {looks}")
+        expect(looks["said"][0] == "dashed", f"{width}px: a self-reported amount is drawn {looks['said'][0]}, like a verified one")
+        lead = page.locator('#statement [data-kind="lead"]')
+        expect("No job yet" in lead.inner_text() and "call log" in lead.inner_text(), f"{width}px: the call-log line reads {lead.inner_text()!r}")
+        for ident in ("st-fee", "st-leads", "st-jobs", "st-verified", "st-said"):
+            expect(page.is_visible(f"#{ident}"), f"{width}px: the total {ident} is not showing")
+        slip = page.evaluate("(() => { const s = document.getElementById('statement'); return s.scrollWidth - s.clientWidth; })()")
+        expect(slip <= 0 and sideways(page) <= 0, f"{width}px: the statement is too wide for the screen")
+        kinds = page.locator("#proof-kinds li")
+        expect(kinds.count() == len(D.PROOF) and all(kinds.nth(i).is_visible() for i in range(kinds.count())), f"{width}px: the four kinds are not all showing")
+        page.context.close()
+
+
+@check("the footer shows no contact block and no placeholder while there are no official details")
+def footer_has_no_placeholders(site):
+    page = site.open()
+    words = page.inner_text("footer")
+    expect("to be added" not in words and "[" not in words and "Contact" not in words, "the footer still shows a contact placeholder")
+    tops = page.evaluate("[...document.querySelectorAll('footer .wrap > div')].map(d => Math.round(d.getBoundingClientRect().top))")
+    expect(len(tops) == 3 and len(set(tops)) == 1, f"the footer's columns sit at {tops}")
+    widths = page.evaluate("(() => { const w = document.querySelector('footer .wrap'), last = w.querySelectorAll(':scope > div')[2].getBoundingClientRect(), box = w.getBoundingClientRect(); return [Math.round(box.right - last.right), Math.round(box.width)]; })()")
+    expect(widths[0] < widths[1] * 0.12, f"an empty column is left where the contact details were ({widths[0]}px of {widths[1]}px)")
     page.context.close()
 
 
@@ -722,6 +770,7 @@ CHECKS = [
     phone_menu, hero_buttons_work, marks_show, nothing_is_ticked,
     needs_a_name, needs_a_way_to_reach, refuses_bad_contact_details, preview_sends_nothing, relay_gets_every_field,
     relay_failure_is_survivable, no_double_send, odd_input_is_only_text, long_name_wraps,
+    statement_keeps_them_apart, footer_has_no_placeholders,
 ]
 
 

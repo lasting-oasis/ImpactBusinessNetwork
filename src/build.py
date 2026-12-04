@@ -18,7 +18,10 @@ sys.path.insert(0, str(HERE))
 import data as D  # noqa: E402
 from scene import links_svg, scene_json, tags_html  # noqa: E402
 
-STEP_ICONS = ["reach", "done", "slip"]
+# The picture beside each kind of entry in "How referrals are counted".
+PROOF_ICONS = {"lead": "reach", "job": "done", "paid": "slip", "said": "said"}
+# The label a statement line carries, by how its dollars are known. A line with no dollars is only a lead.
+LINE_LABELS = {"paid": "Verified payment", "said": "Self-reported", "": "Lead only"}
 # The hero scene is drawn with three.js r128, loaded exactly as the Solutions site loads it.
 THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
 
@@ -127,21 +130,28 @@ def levels():
     return "\n".join(out)
 
 
-def steps():
+def proof_kinds():
+    """The four things that are counted, each with what it means. A list, not steps: the fourth is not a fourth step."""
     return "\n".join(
-        f'        <li><span class="flow-ico">{icon(ico)}</span><h3>{esc(title)}</h3><p>{esc(detail)}</p></li>'
-        for ico, (title, detail) in zip(STEP_ICONS, D.COUNT_STEPS)
+        f'        <li data-kind="{key}"><span class="flow-ico">{icon(PROOF_ICONS[key])}</span>'
+        f"<h3>{esc(name)}</h3><p>{esc(meaning)}</p></li>"
+        for key, name, meaning in D.PROOF
     )
 
 
 def statement():
+    """The example statement. Leads, jobs, verified payments and self-reported revenue are totalled apart."""
     level = {row[0]: row for row in D.LEVELS}[D.STATEMENT["level"]]
-    jobs = D.STATEMENT["jobs"]
-    rows = "\n".join(
-        f'          <li data-paid="{paid}"><span class="nm">{esc(job)}<small>{esc(came_by)}</small></span>'
-        f'<span class="how">{esc(proof)}</span><b class="pr">{money(paid)}</b></li>'
-        for came_by, job, paid, proof in jobs
-    )
+    lines = D.STATEMENT["lines"]
+    rows = []
+    for what, came_by, lead_proof, done, dollars, kind in lines:
+        amount = f'<b class="pr">{money(dollars)}</b>' if dollars else '<span class="pr none">No job yet</span>'
+        rows.append(
+            f'          <li data-kind="{kind or "lead"}"><span class="nm">{esc(what)}'
+            f"<small>{esc(came_by)}</small></span>"
+            f'<span class="how">{LINE_LABELS[kind]}</span>{amount}</li>'
+        )
+    total = {kind: sum(line[4] for line in lines if line[5] == kind) for kind in ("paid", "said")}
     return f"""      <div class="slip" id="statement">
         <div class="slip-head">
           <h3 class="d">Your month</h3>
@@ -149,13 +159,16 @@ def statement():
           <p class="slip-sub">On {esc(level[1])}, the free level</p>
         </div>
         <ul class="rows st-rows">
-{rows}
+{chr(10).join(rows)}
         </ul>
         <dl class="slip-tot">
-          <div><dt>You paid</dt><dd id="st-paid">{money(D.STATEMENT["paid"])}</dd></div>
-          <div><dt>The network brought in</dt><dd id="st-in">{money(sum(j[2] for j in jobs))}</dd></div>
-          <div class="lesser"><dt>New customers</dt><dd id="st-new">{len(jobs)}</dd></div>
+          <div><dt>You paid</dt><dd id="st-fee">{money(D.STATEMENT["paid"])}</dd></div>
+          <div class="lesser"><dt>Confirmed leads</dt><dd id="st-leads">{len(lines)}</dd></div>
+          <div class="lesser"><dt>Completed jobs</dt><dd id="st-jobs">{sum(1 for line in lines if line[3])}</dd></div>
+          <div class="ver"><dt>Verified payments</dt><dd id="st-verified">{money(total["paid"])}</dd></div>
+          <div class="said"><dt>Self-reported revenue</dt><dd id="st-said">{money(total["said"])}</dd></div>
         </dl>
+        <p class="small" id="st-apart">Verified payments and self-reported revenue are listed apart and never added together.</p>
         <p class="small">An illustration only. This month is invented to show what a statement looks like. It is not a result, and it is not a promise of results.</p>
       </div>"""
 
@@ -180,8 +193,36 @@ def boxes(prefix, rows):
     )
 
 
-def options(lines):
-    return "\n".join(f"              <option>{esc(line)}</option>" for line in lines)
+def options(lines, chosen=""):
+    return "\n".join(
+        f'              <option{" selected" if line == chosen else ""}>{esc(line)}</option>' for line in lines
+    )
+
+
+def sample(key, is_open):
+    """The attributes that turn a field into part of the sample: filled with the made-up member and not editable.
+
+    With enrollment open a field gets nothing, so it is empty and can be typed in.
+    """
+    if is_open:
+        return ""
+    return f' value="{attr(typo(D.SAMPLE[key]))}" readonly'
+
+
+def contact():
+    """The footer's contact block. Empty until official details are set, so no placeholder is ever shown."""
+    rows = []
+    phone, email = D.CONTACT["phone"].strip(), D.CONTACT["email"].strip()
+    if phone:
+        digits = "".join(ch for ch in phone if ch.isdigit())
+        dial = "+" + (digits if len(digits) == 11 and digits.startswith("1") else "1" + digits)
+        rows.append(f'        <div><dt>Phone</dt><dd><a href="tel:{attr(dial)}">{esc(phone)}</a></dd></div>')
+    if email:
+        rows.append(f'        <div><dt>Email</dt><dd><a href="mailto:{attr(email)}">{esc(email)}</a></dd></div>')
+    if not rows:
+        return ""
+    return ('    <div id="contact">\n      <h2 class="d">Contact</h2>\n      <dl>\n'
+            + "\n".join(rows) + "\n      </dl>\n    </div>")
 
 
 def join_head(is_open):
@@ -198,8 +239,9 @@ def join_head(is_open):
         f"        {mark('preview')}\n"
         "        <p>This is how joining will work once enrollment opens.</p>\n"
         "      </div>\n"
-        '      <p class="demo" id="join-preview"><b>Enrollment is not open yet.</b> This form is a preview. '
-        "Nothing you type is sent or saved, and trying it does not make you a member.</p>"
+        '      <p class="demo" id="join-preview"><b>Enrollment is not open yet.</b> This form is a preview, '
+        "filled in with details that are made up. You cannot type in it. Nothing is sent or saved, and trying it "
+        "does not make you a member.</p>"
     )
 
 
@@ -227,7 +269,7 @@ def render(local_font=None, relay=None, local_three=None):
         "{{NETWORK_GETS}}": facts(D.NETWORK),
         "{{SHELVES}}": shelves(),
         "{{LEVELS}}": levels(),
-        "{{STEPS}}": steps(),
+        "{{PROOF_KINDS}}": proof_kinds(),
         "{{RULES}}": facts(D.RULES),
         "{{STATEMENT}}": statement(),
         "{{STAYS_FREE}}": facts(D.STAYS_FREE),
@@ -238,7 +280,21 @@ def render(local_font=None, relay=None, local_three=None):
         "{{PARTNER_KINDS}}": chips(D.PARTNER_KINDS),
         "{{JOIN_HEAD}}": join_head(is_open),
         "{{RELAY_URL}}": attr(relay),
-        "{{TRADES}}": options(D.TRADES),
+        "{{TRADES}}": options(D.TRADES, "" if is_open else D.SAMPLE["trade"]),
+        "{{S_NAME}}": sample("name", is_open),
+        "{{S_BIZ}}": sample("business", is_open),
+        "{{S_TOWN}}": sample("town", is_open),
+        "{{S_PHONE}}": sample("phone", is_open),
+        "{{S_EMAIL}}": sample("email", is_open),
+        "{{S_TRADE}}": "" if is_open else " disabled",
+        "{{S_SAID}}": "" if is_open else " jn-sample",
+        "{{ABOUT}}": "About you" if is_open else "A made-up member",
+        "{{SAMPLE_NOTE}}": "" if is_open else (
+            '          <p class="hint" id="jn-sample">These details are made up, like the neighborhood at the top of the '
+            "page. They cannot be changed until enrollment opens.</p>\n"
+        ),
+        "{{CONTACT}}": contact(),
+        "{{FOOT_CLASS}}": " has-contact" if contact() else "",
         "{{CONSENTS}}": boxes("ok", D.CONSENTS),
         "{{WAITLISTS}}": boxes("wait", D.WAITLISTS),
         "{{JOIN_HINT}}": (

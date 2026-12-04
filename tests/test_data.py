@@ -1,5 +1,6 @@
 """The content in data.py has to obey the rules the page relies on."""
 import pathlib
+import re
 import sys
 import unittest
 
@@ -8,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import data as D  # noqa: E402
 
 PLANNED = ("soon", "dev", "off")
-WORDED = ("MARKS", "NETWORK", "SHELVES", "LEVELS", "COUNT_STEPS", "RULES", "KNOW", "STAYS_FREE",
+WORDED = ("MARKS", "NETWORK", "SHELVES", "LEVELS", "PROOF", "LEAD_PROOF", "RULES", "STAYS_FREE",
           "FUND_FACTS", "PARTNER_KINDS", "CONSENTS", "WAITLISTS", "TRADES", "SAY")
 
 
@@ -81,26 +82,65 @@ class Network(unittest.TestCase):
         self.assertEqual(len(titles), len(set(titles)))
 
     def test_every_item_is_a_title_and_a_sentence(self):
-        for name in ("NETWORK", "SHELVES", "STAYS_FREE", "FUND_FACTS", "COUNT_STEPS", "RULES"):
+        for name in ("NETWORK", "SHELVES", "STAYS_FREE", "FUND_FACTS", "RULES"):
             for row in getattr(D, name):
                 self.assertTrue(row[0] and not row[0].endswith("."), f"{name}: {row[0]}")
                 self.assertTrue(row[1].endswith("."), f"{name}: {row[0]}")
 
 
 class Counting(unittest.TestCase):
-    def test_count_has_three_steps_and_three_rules(self):
-        self.assertEqual(len(D.COUNT_STEPS), 3)
+    """Four different things are counted. Each has its own proof, and none stands in for another."""
+
+    def test_four_kinds_of_entry_in_the_order_they_happen(self):
+        self.assertEqual([row[0] for row in D.PROOF], ["lead", "job", "paid", "said"])
+        self.assertEqual([row[1] for row in D.PROOF],
+                         ["Confirmed lead", "Completed job", "Verified payment", "Self-reported revenue"])
+        for key, name, meaning in D.PROOF:
+            self.assertTrue(meaning.endswith("."), key)
+
+    def test_three_rules_keep_the_count_fair(self):
         self.assertEqual(len(D.RULES), 3)
+
+    def test_a_call_log_is_proof_of_a_lead_and_of_nothing_else(self):
+        self.assertIn("call log", D.LEAD_PROOF)
+        told = " ".join(f"{title} {detail}" for title, detail in D.RULES)
+        self.assertIn("call log", told.lower())
+        self.assertIn("nothing more", told)
+        for key, name, meaning in D.PROOF:
+            if key != "lead":
+                self.assertNotIn("call log", meaning.lower(), key)
 
     def test_the_example_statement_is_for_a_free_member(self):
         self.assertEqual(D.STATEMENT["level"], "found")
         self.assertEqual(D.STATEMENT["paid"], 0)
 
-    def test_every_example_job_was_paid_and_says_how_we_know(self):
-        self.assertTrue(D.STATEMENT["jobs"])
-        for came_by, job, paid, proof in D.STATEMENT["jobs"]:
-            self.assertGreater(paid, 0, job)
-            self.assertIn(proof, D.KNOW, job)
+    def test_every_example_line_is_a_lead_shown_by_something_on_the_list(self):
+        self.assertTrue(D.STATEMENT["lines"])
+        for what, came_by, lead_proof, done, dollars, kind in D.STATEMENT["lines"]:
+            self.assertIn(lead_proof, D.LEAD_PROOF, what)
+            self.assertTrue(what and came_by, what)
+
+    def test_dollars_need_a_completed_job_and_say_how_they_are_known(self):
+        for what, came_by, lead_proof, done, dollars, kind in D.STATEMENT["lines"]:
+            self.assertIsInstance(done, bool, what)
+            self.assertIn(kind, ("paid", "said", ""), what)
+            if dollars:
+                self.assertGreater(dollars, 0, what)
+                self.assertTrue(done, f"{what}: dollars on a job that was never completed")
+                self.assertIn(kind, ("paid", "said"), f"{what}: dollars with nothing to say how they are known")
+            else:
+                self.assertEqual(kind, "", what)
+
+    def test_the_example_shows_each_case_once_including_a_call_that_led_to_no_job(self):
+        lines = D.STATEMENT["lines"]
+        kinds = [line[5] for line in lines]
+        self.assertEqual(kinds.count("paid"), 1)
+        self.assertEqual(kinds.count("said"), 1)
+        calls = [line for line in lines if line[2] == "call log"]
+        self.assertEqual(len(calls), 1)
+        what, came_by, lead_proof, done, dollars, kind = calls[0]
+        self.assertFalse(done, "the call-log line reads as a job")
+        self.assertEqual((dollars, kind), (0, ""), "the call-log line carries money")
 
 
 class Money(unittest.TestCase):
@@ -114,6 +154,13 @@ class Money(unittest.TestCase):
         self.assertIsInstance(D.FUND["starts"], int)
         self.assertGreaterEqual(D.FUND["in"], 0)
         self.assertGreaterEqual(D.FUND["starts"], 0)
+
+    def test_the_first_program_gives_services_and_infrastructure_and_no_cash(self):
+        title, detail = D.FUND_FACTS[0]
+        self.assertIn("not cash", title)
+        self.assertIn("first program", detail)
+        self.assertIn("services", detail)
+        self.assertIn("does not give out cash", detail)
 
     def test_the_fund_is_described_in_three_facts(self):
         self.assertEqual(len(D.FUND_FACTS), 3)
@@ -149,6 +196,45 @@ class Joining(unittest.TestCase):
     def test_form_choices_exist(self):
         self.assertGreaterEqual(len(D.TRADES), 3)
         self.assertGreaterEqual(len(D.PARTNER_KINDS), 3)
+
+
+class Sample(unittest.TestCase):
+    """Before enrollment exists the form is filled with a made-up member, so nobody is asked to type their own details."""
+
+    def test_the_sample_fills_every_field_of_the_form(self):
+        self.assertEqual(sorted(D.SAMPLE), ["business", "email", "name", "phone", "town", "trade"])
+        self.assertTrue(D.SAMPLE["name"] and D.SAMPLE["business"])
+
+    def test_the_sample_business_is_one_of_the_made_up_neighbors(self):
+        made_up = {f"{m[1]} {m[2]}": m[3] for m in D.MEMBERS}
+        self.assertIn(D.SAMPLE["business"], made_up)
+        self.assertEqual(D.SAMPLE["trade"], made_up[D.SAMPLE["business"]])
+        self.assertIn(D.SAMPLE["trade"], D.TRADES)
+
+    def test_the_sample_phone_can_belong_to_nobody_and_points_at_no_place(self):
+        digits = re.sub(r"\D", "", D.SAMPLE["phone"])
+        self.assertEqual(len(digits), 10)
+        self.assertEqual(digits[:3], "555", "an area code would name a place")
+        self.assertEqual(digits[3:8], "55501", "outside the range set aside for made-up numbers")
+
+    def test_the_sample_email_is_at_the_address_reserved_for_examples(self):
+        self.assertTrue(D.SAMPLE["email"].endswith("@example.com"))
+
+    def test_the_sample_names_no_place(self):
+        self.assertEqual(D.SAMPLE["town"], "")
+
+
+class Contact(unittest.TestCase):
+    def test_contact_details_are_a_phone_and_an_email_and_may_be_empty(self):
+        self.assertEqual(sorted(D.CONTACT), ["email", "phone"])
+
+    def test_a_phone_number_if_set_is_a_whole_number(self):
+        if D.CONTACT["phone"]:
+            self.assertGreaterEqual(len(re.sub(r"\D", "", D.CONTACT["phone"])), 10)
+
+    def test_an_email_if_set_is_an_address(self):
+        if D.CONTACT["email"]:
+            self.assertRegex(D.CONTACT["email"], r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 
 
 class Links(unittest.TestCase):
