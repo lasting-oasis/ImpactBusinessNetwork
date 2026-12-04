@@ -16,14 +16,14 @@ SITE_URL = "https://lasting-oasis.github.io/ImpactBusinessNetwork/"
 # Enrollment. Join requests are posted to RELAY_URL + "/join".
 # While this is empty there is no enrollment: the joining form is a preview that sends and saves
 # nothing, and the page says so. Leave it empty until the partners approve where requests go.
-RELAY_URL = ""
+RELAY_URL = "https://ibn-relay.blueoceanlegacies.workers.dev"
 
 # Google sign-in on account.html. Empty: only the emailed code is offered. Leave it empty until the owner approves it.
 GOOGLE_CLIENT_ID = ""
 
 # Public contact details. While both are empty the footer shows no contact block at all.
 # Leave them empty until official details exist. Never put a placeholder or a guess here.
-CONTACT = {"phone": "", "email": ""}
+CONTACT = {"phone": "", "email": "impactbusinessnetwork07@gmail.com"}
 
 # The made-up member the joining form is filled with while there is no enrollment, so that no
 # visitor is asked to type their own details into a form that goes nowhere. Rosa's Cleaning is one

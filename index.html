@@ -379,7 +379,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       <a href="#fund">Newcomers</a>
       <a href="https://lasting-oasis.github.io/impact-business-solutions/">Solutions</a>
     </nav>
-    <a class="btn y" id="head-join" href="#join">How to join</a>
+    <a class="btn y" id="head-join" href="#join">Join free</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
       <svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
@@ -394,11 +394,11 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     <a href="#free">How it stays free</a>
     <a href="#fund">Newcomer assistance</a>
     <a href="#partners">Professionals</a>
-    <a href="#join">How to join</a>
+    <a href="#join">Join free</a>
     <a href="https://lasting-oasis.github.io/impact-business-solutions/">Solutions</a>
   </nav>
 </header>
-<div class="notice" id="notice"><p class="wrap"><b>The network has not opened yet.</b> Anything marked Coming soon, In development or Not active yet is planned, and the joining form is a preview. Available today: <a href="https://lasting-oasis.github.io/impact-business-solutions/">Impact Business Solutions</a>.</p></div>
+<div class="notice" id="notice"><p class="wrap"><b>Enrollment is open.</b> Anything marked Coming soon, In development or Not active yet is planned and not available. Available today: joining the network, and <a href="https://lasting-oasis.github.io/impact-business-solutions/">Impact Business Solutions</a>.</p></div>
 <main id="main">
 
 <section class="hero" id="top">
@@ -406,7 +406,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     <div class="hero-copy" id="hero-copy">
       <h1 class="d"><span>A free network</span> <span>to start, run</span> <span>and grow</span> <span>a business.</span></h1>
       <p class="lede">Our mission is to make it easier for anyone to start, operate and grow a business. We do it with a free network of local businesses that send each other customers, and with free guides for everyone.</p>
-      <p class="cta"><a class="btn y" href="#join">See how joining will work</a><a class="btn w" href="#network">What members get</a></p>
+      <p class="cta"><a class="btn y" href="#join">Join free</a><a class="btn w" href="#network">What members get</a></p>
     </div>
   </div>
   <figure class="net" id="net">
@@ -619,28 +619,25 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   <div class="wrap join">
     <div>
       <div class="band-head" id="join-head">
-        <h2 class="d">Joining the network</h2>
-        <i class="mark" data-mark="preview">Preview</i>
-        <p>This is how joining will work once enrollment opens.</p>
+        <h2 class="d">Join the network</h2>
+        <p>Tell us about your business. We’ll get in touch to confirm your membership.</p>
       </div>
-      <p class="demo" id="join-preview"><b>Enrollment is not open yet.</b> This form is a preview, filled in with details that are made up. You cannot type in it. Nothing is sent or saved, and trying it does not make you a member.</p>
       <noscript><p class="demo">This form needs JavaScript. Turn it on in your browser and load the page again.</p></noscript>
     </div>
     <div>
-      <form class="panel jn-form" id="join-form" data-relay="" novalidate>
+      <form class="panel jn-form" id="join-form" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" novalidate>
         <div>
-          <p class="jn-h">A made-up member</p>
-          <p class="hint" id="jn-sample">These details are made up, like the neighborhood at the top of the page. They cannot be changed until enrollment opens.</p>
+          <p class="jn-h">About you</p>
           <div class="jn-fields">
             <div class="jn-f"><label for="jn-name">Your name</label>
-            <input class="inp" id="jn-name" type="text" autocomplete="name" maxlength="80" aria-describedby="jn-name-err jn-sample" value="Rosa Bell" readonly>
+            <input class="inp" id="jn-name" type="text" autocomplete="name" maxlength="80" aria-describedby="jn-name-err">
             <p class="err" id="jn-name-err" hidden>Enter your name.</p></div>
             <div class="jn-f"><label for="jn-biz">Business name <span>(optional)</span></label>
-            <input class="inp" id="jn-biz" type="text" autocomplete="organization" maxlength="120" value="Rosa’s Cleaning" readonly></div>
+            <input class="inp" id="jn-biz" type="text" autocomplete="organization" maxlength="120"></div>
             <div class="jn-f"><label for="jn-trade">Trade <span>(optional)</span></label>
-            <select class="inp" id="jn-trade" disabled>
+            <select class="inp" id="jn-trade">
               <option value="">Pick one</option>
-              <option selected>Cleaning</option>
+              <option>Cleaning</option>
               <option>Heating and air</option>
               <option>Lawn and landscaping</option>
               <option>Plumbing</option>
@@ -650,12 +647,12 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
               <option>Something else</option>
             </select></div>
             <div class="jn-f"><label for="jn-town">Town or zip code <span>(optional)</span></label>
-            <input class="inp" id="jn-town" type="text" autocomplete="address-level2" maxlength="80" value="" readonly></div>
+            <input class="inp" id="jn-town" type="text" autocomplete="address-level2" maxlength="80"></div>
             <div class="jn-f"><label for="jn-phone">Phone</label>
-            <input class="inp" id="jn-phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="jn-reach-hint jn-reach-err jn-phone-err" value="(555) 555-0142" readonly>
+            <input class="inp" id="jn-phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="jn-reach-hint jn-reach-err jn-phone-err">
             <p class="err" id="jn-phone-err" hidden>Enter the full phone number, with its area code.</p></div>
             <div class="jn-f"><label for="jn-email">Email</label>
-            <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err" value="rosa@example.com" readonly>
+            <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err">
             <p class="err" id="jn-email-err" hidden>Enter an email address, such as name@example.com.</p></div>
             <div class="jn-wide">
               <p class="hint" id="jn-reach-hint">Give a phone number, an email, or both.</p>
@@ -677,8 +674,8 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         </fieldset>
         <div class="hp" aria-hidden="true"><label for="jn-web">Leave this empty</label><input id="jn-web" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="jn-err" role="alert" hidden></p>
-        <p class="hint" id="jn-consent">In the real form, sending it asks us to contact you about joining the network. Your details would be used only for that and for the boxes you ticked.</p>
-        <button class="btn" id="jn-go" type="submit" aria-describedby="jn-consent">Try the preview</button>
+        <p class="hint" id="jn-consent">By sending this, you ask us to contact you about joining the network. We use your details only for that and for the boxes you ticked.</p>
+        <button class="btn" id="jn-go" type="submit" aria-describedby="jn-consent">Join free</button>
       </form>
       <div class="panel done" id="jn-done" hidden>
         <span class="saved" id="jn-done-tag"></span>
@@ -699,7 +696,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="wrap has-contact">
     <div>
       <h2 class="d">Impact Business Network</h2>
       <p>A free network for starting, running and growing a business.</p>
@@ -724,7 +721,12 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       </ul>
       <p>Every service we offer, each with what you get and a starter price.</p>
     </div>
-
+    <div id="contact">
+      <h2 class="d">Contact</h2>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:impactbusinessnetwork07@gmail.com">impactbusinessnetwork07@gmail.com</a></dd></div>
+      </dl>
+    </div>
     <p class="fine">As of December 3, 2026. Nothing on this page is an offer, a price or a promise of results. Anything marked Coming soon, In development or Not active yet is a plan.</p>
   </div>
 </footer>

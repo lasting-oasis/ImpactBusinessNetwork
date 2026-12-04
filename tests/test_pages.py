@@ -28,14 +28,13 @@ class Built(unittest.TestCase):
         for page in (self.track, self.account):
             self.assertIn('<meta name="robots" content="noindex">', page)
 
-    def test_no_relay_address_or_sign_in_id_is_invented(self):
-        self.assertEqual(D.RELAY_URL, "", "the relay address stays empty until the owner approves it")
+    def test_the_pages_use_the_networks_relay_and_no_invented_sign_in_id(self):
         self.assertEqual(D.GOOGLE_CLIENT_ID, "")
         for page in (self.track, self.account):
-            self.assertIn('data-relay=""', page)
+            self.assertIn('data-relay="https://ibn-relay.blueoceanlegacies.workers.dev"', page)
             self.assertIn('data-google=""', page)
 
-    def test_while_closed_the_pages_say_so_and_ask_for_nothing(self):
+    def test_while_closed_the_pages_would_say_so_and_ask_for_nothing(self):
         self.assertIn("Tracking is not open yet", self.track)
         self.assertIn("Your account is not open yet", self.account)
         self.assertIn("else if(!RELAY){show('closed');}", self.track)

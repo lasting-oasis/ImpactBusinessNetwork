@@ -158,7 +158,8 @@ class Status(unittest.TestCase):
         cls.doc = parse(B.render())
 
     def test_a_notice_says_the_network_has_not_opened_and_names_what_is_available_today(self):
-        notice = self.doc.by_id("notice")
+        with mock.patch.object(D, "RELAY_URL", ""):
+            notice = parse(B.render()).by_id("notice")
         self.assertIn("has not opened", notice.text())
         self.assertIn("Available today", notice.text())
         self.assertEqual([a.attrs.get("href") for a in notice.tagged("a")], [D.SOLUTIONS_URL])
@@ -495,11 +496,13 @@ class Professionals(unittest.TestCase):
 
 
 class Join(unittest.TestCase):
-    """As built today: enrollment is not open, so the form is a preview."""
+    """The page as it is built with no relay address: enrollment is not open, so the form is a preview. (The owner
+    opened enrollment on 4 December 2026; this state stays tested because it is what the page falls back to.)"""
 
     @classmethod
     def setUpClass(cls):
-        cls.doc = parse(B.render())
+        with mock.patch.object(D, "RELAY_URL", ""):
+            cls.doc = parse(B.render())
         cls.join = cls.doc.by_id("join")
         cls.form = cls.doc.by_id("join-form")
 
@@ -662,6 +665,16 @@ class Switches(unittest.TestCase):
         self.assertNotIn("fonts.googleapis.com", page)
 
 
+class AsPublished(unittest.TestCase):
+    """The page as built today, with enrollment opened by the owner on 4 December 2026."""
+
+    def test_the_form_posts_to_the_networks_relay_and_says_join_free(self):
+        doc = parse(B.render())
+        self.assertEqual(doc.by_id("join-form").attrs["data-relay"], "https://ibn-relay.blueoceanlegacies.workers.dev")
+        self.assertEqual(doc.by_id("jn-go").text(), "Join free")
+        self.assertIn("Enrollment is open", doc.by_id("notice").text())
+
+
 class Contact(unittest.TestCase):
     """Contact details show only when official ones exist. Until then the footer has no contact block at all."""
 
@@ -676,9 +689,10 @@ class Contact(unittest.TestCase):
         self.assertNotIn("Contact", foot.text())
         self.assertNotIn("has-contact", foot.tagged("div")[0].attrs.get("class", ""))
 
-    def test_the_page_is_built_today_with_nothing_set(self):
-        self.assertEqual(D.CONTACT, {"phone": "", "email": ""})
-        self.assertNotIn("Contact", parse(B.render()).tagged("footer")[0].text())
+    def test_the_page_is_built_today_with_the_approved_email_only(self):
+        # The owner approved the Network's Gmail as its official contact on 4 December 2026. No phone yet.
+        self.assertEqual(D.CONTACT, {"phone": "", "email": "impactbusinessnetwork07@gmail.com"})
+        self.assertIn("impactbusinessnetwork07@gmail.com", parse(B.render()).tagged("footer")[0].text())
 
     def test_a_phone_and_an_email_are_shown_as_text_and_as_links(self):
         foot = self.footer(phone="(555) 555-0199", email="hello@example.com")
@@ -697,7 +711,7 @@ class ToDisk(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as said:
             B.build(tmp)
             self.assertIn("index.html", said.getvalue())
-            self.assertIn("preview", said.getvalue())
+            self.assertIn("enrollment open", said.getvalue())
             self.assertEqual((pathlib.Path(tmp) / "index.html").read_text(encoding="utf-8"), B.render())
 
     def test_the_command_line_builds_the_page(self):
