@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Your request · Impact Business Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#FFF;--mist:#DCE3F8;--pop:#FFDB1F;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:52rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-size:1.375rem;text-decoration:none}
+.head a.back{font-weight:600;font-size:.9375rem}
+main{padding-block:2rem 4rem}
+h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
+.lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
+.card{margin-top:1.75rem;padding:1.5rem 1.25rem;background:var(--sheet);color:var(--ink);border:3px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink)}
+.card h2{font-size:1.75rem;line-height:1;margin-bottom:.75rem}
+.now b{display:block;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95;color:var(--paper)}
+.now span{font-weight:600;color:var(--ink-soft)}
+.stops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.3rem;margin-top:1.25rem}
+.stops li{font-size:.8125rem;font-weight:700;line-height:1.15;padding-top:.6rem;border-top:.45rem solid var(--mist);color:var(--ink-soft)}
+.stops li.done{border-top-color:var(--ink);color:var(--ink)}
+.stops li.cur{border-top-color:var(--paper);color:var(--paper)}
+@media(max-width:34rem){.stops{grid-template-columns:1fr}.stops li{padding:.35rem 0 .35rem .7rem;border-top:0;border-left:.45rem solid var(--mist)}
+  .stops li.done{border-left-color:var(--ink)}.stops li.cur{border-left-color:var(--paper)}}
+.list li{padding:.55rem 0;border-top:1px solid var(--mist)}
+.list li:first-child{border-top:0}
+.when{display:block;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.step.ok::before{content:"\2713  ";font-weight:800}
+.step::before{content:"\25CB  "}
+.proof{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--mist)}
+.proof:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:3px solid var(--ink);background:var(--pop);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.quiet{background:var(--sheet)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.inp{width:100%;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
+label{font-size:.875rem;font-weight:700}
+.field{display:grid;gap:.35rem}
+.err{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
+.hint{font-size:.9375rem;color:var(--ink-soft)}
+.foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><a class="back" href="./">Back to the site</a></div></header>
+<main class="wrap" id="app" data-relay="" data-google="" data-page="track">
+<section id="loading"><p class="lede">Loading your request&hellip;</p></section>
+<section id="oops" hidden>
+  <h1 class="d">We can't find that request</h1>
+  <p class="lede" id="oops-why">Check that the whole link from your email was opened. If you are signed in, your requests are on <a href="account.html">your account</a>.</p>
+</section>
+<section id="closed" hidden>
+  <h1 class="d">Tracking is not open yet</h1>
+  <p class="lede">When the Network opens, the link you receive after sending a request brings you here. <a href="track.html?preview">See a made-up example</a>.</p>
+</section>
+<section id="req" hidden>
+  <p class="tag" id="sample" hidden>Made-up example. Nothing here is a real request.</p>
+  <h1 class="d" id="hello"></h1>
+  <p class="lede" id="what"></p>
+  <div class="card" aria-live="polite">
+    <p class="now"><b class="d" id="now"></b><span id="now-when"></span></p>
+    <ol class="stops" id="stops"></ol>
+  </div>
+  <div class="card" id="quote-box" hidden><h2 class="d">Your quote</h2><p id="quote"></p></div>
+  <div class="card" id="proofs-box" hidden><h2 class="d">For your review</h2><div id="proofs"></div><p class="err" id="proof-err" role="alert" hidden></p></div>
+  <div class="card" id="steps-box" hidden><h2 class="d">Setting up</h2><ul class="list" id="steps"></ul></div>
+  <div class="card"><h2 class="d">What has happened</h2><ul class="list" id="events"></ul></div>
+  <p class="foot">This page is private to you: keep the link to yourself. <a href="account.html">Sign in</a> to see all your requests in one place.</p>
+</section>
+</main>
+<script>
+
+var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||'').replace(/\/$/,''),
+    GOOGLE=app.getAttribute('data-google')||'',PREVIEW=/[?&]preview\b/.test(location.search);
+function $(i){return document.getElementById(i);}
+function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
+var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
+var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
+  stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
+  quote:{text:'As we agreed on the call.'},
+  steps:[{label:'Missed-call text set up',done:true},{label:'Booking page',done:false}],
+  proofs:[{step:'s2',v:1,label:'Booking page',status:'waiting',latest:true,file:''}],delivery:[],
+  events:[{at:'2026-12-01T15:00:00Z',text:'Request received'},{at:'2026-12-02T10:00:00Z',text:'Quote sent'},
+          {at:'2026-12-02T16:00:00Z',text:'First month billed'},{at:'2026-12-03T11:00:00Z',text:'Done: Missed-call text set up'},
+          {at:'2026-12-04T09:00:00Z',text:'Version 1 of Booking page is ready for your review'}]};
+
+var q=new URLSearchParams(location.search),ID=q.get('c')||'',T=q.get('t')||'';
+function draw(v,sample){
+  show('req');$('sample').hidden=!sample;
+  $('hello').textContent=v.status==='declined'?'Thank you, '+v.first:(v.status==='live'?'You are live, ':'Hello, ')+(v.status==='declined'?'':v.first);
+  $('what').textContent=(KIND[v.kind]||'Your request')+(v.business?' for '+v.business:'')+'. Request '+v.id+'.';
+  var last=v.events[v.events.length-1]||{};
+  $('now').textContent=v.status==='declined'?'Not accepted':v.stages[v.stage];
+  $('now-when').textContent=last.at?'Last update '+when(last.at):'';
+  var ol=$('stops');ol.textContent='';ol.style.setProperty('--n',v.stages.length);
+  v.stages.forEach(function(s,i){var li=el('li',i<v.stage||(i===v.stage&&v.status!=='open')?'done':(i===v.stage?'cur':''),s);
+    if(i===v.stage){li.setAttribute('aria-current','step');}ol.appendChild(li);});
+  $('quote-box').hidden=!v.quote;if(v.quote){$('quote').textContent=v.quote.text;}
+  $('steps-box').hidden=!v.steps.length;var ul=$('steps');ul.textContent='';
+  v.steps.forEach(function(s){ul.appendChild(el('li','step'+(s.done?' ok':''),s.label));});
+  var box=$('proofs');box.textContent='';var open=v.proofs.filter(function(p){return p.latest;});
+  $('proofs-box').hidden=!open.length;
+  open.forEach(function(p){
+    var d=el('div','proof');d.appendChild(el('b',null,p.label+', version '+p.v));
+    if(p.file){var a=el('a','btn quiet','Open it');a.href=/^\//.test(p.file)?RELAY+p.file:p.file;a.rel='noopener';d.appendChild(a);}
+    if(p.status==='waiting'){
+      var note=el('textarea','inp');note.rows=3;note.setAttribute('aria-label','What should change (needed only to ask for changes)');
+      var row=el('div','row'),yes=el('button','btn','Approve'),no=el('button','btn quiet','Ask for changes');yes.type=no.type='button';
+      yes.onclick=function(){decide(p,'approve','',[yes,no]);};no.onclick=function(){decide(p,'change',note.value.trim(),[yes,no]);};
+      row.appendChild(yes);row.appendChild(no);d.appendChild(note);d.appendChild(row);
+    }else{d.appendChild(el('p','hint',p.status==='approved'?'You approved this version.':'You asked for changes. A new version will follow.'));}
+    box.appendChild(d);});
+  var ev=$('events');ev.textContent='';
+  v.events.slice().reverse().forEach(function(e){var li=el('li');li.appendChild(el('span','when',when(e.at)));li.appendChild(document.createTextNode(e.text));ev.appendChild(li);});
+}
+function decide(p,kind,note,buttons){
+  var err=$('proof-err');err.hidden=true;
+  if(kind==='change'&&!note){err.textContent='Write what should change, then press Ask for changes.';err.hidden=false;return;}
+  if(PREVIEW){err.textContent='This is a made-up example: nothing was sent.';err.hidden=false;return;}
+  buttons.forEach(function(b){b.disabled=true;});
+  fetch(RELAY+'/api/decide/'+encodeURIComponent(ID),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,step:p.step,v:p.v,kind:kind,note:note})})
+    .then(function(r){return r.json();}).then(function(b){if(b&&b.ok){draw(b.view,false);}else{throw new Error(b&&b.error);}})
+    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;buttons.forEach(function(b){b.disabled=false;});});
+}
+if(PREVIEW){draw(SAMPLE,true);}
+else if(!RELAY){show('closed');}
+else if(!/^IBN-[A-Z0-9]{6}$/.test(ID)||!T){show('oops');}
+else{fetch(RELAY+'/api/track/'+encodeURIComponent(ID)+'?t='+encodeURIComponent(T),{cache:'no-store'})
+  .then(function(r){return r.json();}).then(function(b){if(b&&b.ok){draw(b.view,false);}else{show('oops');}})
+  .catch(function(){$('oops-why').textContent='We could not reach the Network just now. Try again in a minute.';show('oops');});}
+
+</script>
+</body>
+</html>

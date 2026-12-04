@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Your account · Impact Business Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#FFF;--mist:#DCE3F8;--pop:#FFDB1F;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:52rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-size:1.375rem;text-decoration:none}
+.head a.back{font-weight:600;font-size:.9375rem}
+main{padding-block:2rem 4rem}
+h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
+.lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
+.card{margin-top:1.75rem;padding:1.5rem 1.25rem;background:var(--sheet);color:var(--ink);border:3px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink)}
+.card h2{font-size:1.75rem;line-height:1;margin-bottom:.75rem}
+.now b{display:block;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95;color:var(--paper)}
+.now span{font-weight:600;color:var(--ink-soft)}
+.stops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.3rem;margin-top:1.25rem}
+.stops li{font-size:.8125rem;font-weight:700;line-height:1.15;padding-top:.6rem;border-top:.45rem solid var(--mist);color:var(--ink-soft)}
+.stops li.done{border-top-color:var(--ink);color:var(--ink)}
+.stops li.cur{border-top-color:var(--paper);color:var(--paper)}
+@media(max-width:34rem){.stops{grid-template-columns:1fr}.stops li{padding:.35rem 0 .35rem .7rem;border-top:0;border-left:.45rem solid var(--mist)}
+  .stops li.done{border-left-color:var(--ink)}.stops li.cur{border-left-color:var(--paper)}}
+.list li{padding:.55rem 0;border-top:1px solid var(--mist)}
+.list li:first-child{border-top:0}
+.when{display:block;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.step.ok::before{content:"\2713  ";font-weight:800}
+.step::before{content:"\25CB  "}
+.proof{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--mist)}
+.proof:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:3px solid var(--ink);background:var(--pop);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.quiet{background:var(--sheet)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.inp{width:100%;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
+label{font-size:.875rem;font-weight:700}
+.field{display:grid;gap:.35rem}
+.err{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
+.hint{font-size:.9375rem;color:var(--ink-soft)}
+.foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><a class="back" href="./">Back to the site</a></div></header>
+<main class="wrap" id="app" data-relay="" data-google="" data-page="account">
+<section id="closed" hidden>
+  <h1 class="d">Your account is not open yet</h1>
+  <p class="lede">When the Network opens, you sign in here with your email to follow every request you have sent. <a href="account.html?preview">See a made-up example</a>.</p>
+</section>
+<section id="signin" hidden>
+  <h1 class="d">Sign in</h1>
+  <p class="lede">Use the email you gave us. We send a six-digit code to it: no password to remember.</p>
+  <form class="card" id="ask" novalidate>
+    <div class="field"><label for="email">Email</label>
+    <input class="inp" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></div>
+    <p class="err" id="ask-err" role="alert" hidden></p>
+    <div class="row" style="margin-top:1rem"><button class="btn" id="ask-go" type="submit">Email me a code</button><span id="google"></span></div>
+  </form>
+  <form class="card" id="code-form" hidden novalidate>
+    <p>We sent a code to <b id="to"></b>. It works once, for 10 minutes.</p>
+    <div class="field" style="margin-top:.8rem"><label for="code">Six-digit code</label>
+    <input class="inp" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+    <p class="err" id="code-err" role="alert" hidden></p>
+    <div class="row" style="margin-top:1rem"><button class="btn" id="code-go" type="submit">Sign in</button><button class="btn quiet" id="again" type="button">Use another email</button></div>
+  </form>
+</section>
+<section id="mine" hidden>
+  <p class="tag" id="sample" hidden>Made-up example. Nothing here is a real account.</p>
+  <h1 class="d" id="hi"></h1>
+  <p class="lede"><span id="who"></span> <button class="btn quiet" id="out" type="button">Sign out</button></p>
+  <ul id="list"></ul>
+  <p class="lede" id="none" hidden>Nothing has been sent under this email yet.</p>
+</section>
+</main>
+<script>
+
+var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||'').replace(/\/$/,''),
+    GOOGLE=app.getAttribute('data-google')||'',PREVIEW=/[?&]preview\b/.test(location.search);
+function $(i){return document.getElementById(i);}
+function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
+var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
+var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
+  stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
+  quote:{text:'As we agreed on the call.'},
+  steps:[{label:'Missed-call text set up',done:true},{label:'Booking page',done:false}],
+  proofs:[{step:'s2',v:1,label:'Booking page',status:'waiting',latest:true,file:''}],delivery:[],
+  events:[{at:'2026-12-01T15:00:00Z',text:'Request received'},{at:'2026-12-02T10:00:00Z',text:'Quote sent'},
+          {at:'2026-12-02T16:00:00Z',text:'First month billed'},{at:'2026-12-03T11:00:00Z',text:'Done: Missed-call text set up'},
+          {at:'2026-12-04T09:00:00Z',text:'Version 1 of Booking page is ready for your review'}]};
+
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function list(email,name,cases,sample){
+  show('mine');$('sample').hidden=!sample;$('hi').textContent=name?'Hello, '+name.split(' ')[0]:'Your requests';
+  $('who').textContent='Signed in as '+email+'.';
+  var ul=$('list');ul.textContent='';$('none').hidden=!!cases.length;
+  cases.forEach(function(c){var li=el('li','card');li.appendChild(el('h2','d',(KIND[c.kind]||'Request')+(c.business?' for '+c.business:'')));
+    li.appendChild(el('p',null,c.status==='declined'?'Not accepted':c.stages[c.stage]));
+    li.appendChild(el('p','hint',c.last+' ('+when(c.lastAt)+')'));
+    if(c.review){li.appendChild(el('p',null,'Something is waiting for your review.'));}
+    var a=el('a','btn','Open the tracker');a.href=sample?'track.html?preview':c.track;li.appendChild(a);ul.appendChild(li);});
+}
+function load(){api('/api/me').then(function(r){if(r.status===200&&r.b.ok){list(r.b.email,r.b.name,r.b.cases,false);}else{setSess(null);show('signin');}})
+  .catch(function(){show('signin');$('ask-err').textContent='We could not reach the Network just now. Try again in a minute.';$('ask-err').hidden=false;});}
+function busy(b,on,label){b.disabled=on;b.textContent=on?'Sending…':label;}
+$('ask').addEventListener('submit',function(e){e.preventDefault();var addr=$('email').value.trim(),err=$('ask-err'),b=$('ask-go');err.hidden=true;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){err.textContent='Enter an email address, such as name@example.com.';err.hidden=false;return;}
+  busy(b,true);api('/auth/email/start',{method:'POST',body:{email:addr}}).then(function(r){busy(b,false,'Email me a code');
+    if(r.b.ok){$('to').textContent=addr.toLowerCase();$('ask').hidden=true;$('code-form').hidden=false;$('code').focus();}
+    else{err.textContent=r.b.error||'That did not go through. Try again.';err.hidden=false;}})
+  .catch(function(){busy(b,false,'Email me a code');err.textContent='We could not reach the Network just now.';err.hidden=false;});});
+$('code-form').addEventListener('submit',function(e){e.preventDefault();var code=$('code').value.replace(/\D/g,''),err=$('code-err'),b=$('code-go');err.hidden=true;
+  if(code.length!==6){err.textContent='Enter the six digits from the email.';err.hidden=false;return;}
+  busy(b,true);api('/auth/email/verify',{method:'POST',body:{email:$('to').textContent,code:code}}).then(function(r){busy(b,false,'Sign in');
+    if(r.b.ok){setSess({token:r.b.token});load();}else{err.textContent=r.b.error||'That code did not work.';err.hidden=false;}});});
+$('again').addEventListener('click',function(){$('code-form').hidden=true;$('ask').hidden=false;$('email').focus();});
+$('out').addEventListener('click',function(){if(PREVIEW){location.href='account.html';return;}api('/auth/logout',{method:'POST'}).then(function(){},function(){});setSess(null);show('signin');});
+function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+  s.onload=function(){try{window.google.accounts.id.initialize({client_id:GOOGLE,callback:function(resp){
+    api('/auth/google',{method:'POST',body:{credential:resp.credential}}).then(function(r){if(r.b.ok){setSess({token:r.b.token});load();}
+      else{$('ask-err').textContent=r.b.error||'Google sign-in did not go through.';$('ask-err').hidden=false;}});}});
+    window.google.accounts.id.renderButton($('google'),{theme:'outline',size:'large',text:'signin_with'});}catch(x){}};document.head.appendChild(s);}
+if(PREVIEW){list('rosa@example.com','Rosa Bell',[{kind:'growing',business:"Rosa's Cleaning",stage:4,status:'open',stages:SAMPLE.stages,
+  last:'Version 1 of Booking page is ready for your review',lastAt:'2026-12-04T09:00:00Z',review:true,track:''},
+  {kind:'join',business:"Rosa's Cleaning",stage:2,status:'accepted',stages:['Request received','Being reviewed','Welcome to the Network'],
+  last:'Welcome to the Network. A partner will be in touch about next steps.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);}
+else if(!RELAY){show('closed');}
+else if(sess()){load();google();}
+else{show('signin');google();}
+
+</script>
+</body>
+</html>

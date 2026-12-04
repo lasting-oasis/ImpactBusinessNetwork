@@ -18,6 +18,9 @@ SITE_URL = "https://lasting-oasis.github.io/ImpactBusinessNetwork/"
 # nothing, and the page says so. Leave it empty until the partners approve where requests go.
 RELAY_URL = ""
 
+# Google sign-in on account.html. Empty: only the emailed code is offered. Leave it empty until the owner approves it.
+GOOGLE_CLIENT_ID = ""
+
 # Public contact details. While both are empty the footer shows no contact block at all.
 # Leave them empty until official details exist. Never put a placeholder or a guess here.
 CONTACT = {"phone": "", "email": ""}
