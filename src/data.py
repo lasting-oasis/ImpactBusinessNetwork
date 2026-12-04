@@ -1,83 +1,77 @@
 """Content for the Impact Business Network page.
 
-Edit this file to change plans, prices and wording, then rebuild. Layout lives in shell.html.
+Edit this file to change wording or to move an item from planned to available, then rebuild.
+Layout lives in shell.html. The model behind the wording is in
+docs/superpowers/specs/2026-12-03-impact-business-network-design.md.
+
+Two rules the tests enforce: no price or percentage goes in here, and every planned item
+carries one of the marks below.
 """
 
 AS_OF = "December 3, 2026"
 
-# True while the prices and percentages below are placeholders. The page then shows a notice and
-# marks every figure as a draft. Set to False once the partners have confirmed the numbers.
-DRAFT = True
-
 SOLUTIONS_URL = "https://lasting-oasis.github.io/impact-business-solutions/"
 SITE_URL = "https://lasting-oasis.github.io/ImpactBusinessNetwork/"
 
-# Join requests are posted to RELAY_URL + "/join". Empty until the relay has that route;
-# while empty, the form runs as a demo and says so.
+# Enrollment. Join requests are posted to RELAY_URL + "/join".
+# While this is empty there is no enrollment: the joining form is a preview that sends and saves
+# nothing, and the page says so. Leave it empty until the partners approve where requests go.
 RELAY_URL = ""
 
-# Monthly services, copied from the Solutions catalog under the same IDs (M1 to M12).
-# (id, name, starter low, starter high, what you get each month)
-SOLUTIONS_AS_OF = "November 27, 2026"
-MONTHLY = [
-    (1, "Website care", 50, 150, "Updates, backups, security, an uptime check and 1 hour of edits."),
-    (2, "SEO blog posts", 200, 400, "4 posts a month of 600–1,000 words, with images."),
-    (3, "Google visibility", 100, 200, "4 profile posts, review responses, a photo refresh and a ranking check."),
-    (4, "Social media lite", 150, 300, "12 posts, scheduling and basic engagement."),
-    (5, "Social media standard", 300, 600, "20 posts, 2 short videos, engagement and a monthly report."),
-    (6, "Short-form video editing", 200, 500, "8–12 edited clips a month from your raw footage."),
-    (7, "Email marketing", 100, 250, "2 campaigns, list cleanup and a report."),
-    (8, "Performance report", 75, 150, "One page covering your site, Google, social and leads, plus a 15-minute call."),
-    (9, "Admin block", 250, 400, "10 hours of admin tasks."),
-    (10, "Bookkeeping", 150, 400, "Books categorized and reconciled, with a P&L and balance sheet."),
-    (11, "Financial review call", 75, 150, "A 30-minute call and a one-page summary with 3 actions."),
-    (12, "Automation care", 100, 200, "Your automations monitored and fixed, plus 1 new automation."),
+# The marks that tell a visitor what exists and what is planned. (key: the words on the page)
+#   now   it exists and can be used today
+#   soon  planned for the free network, not available
+#   dev   being built and tested inside Impact; no price and no feature promises
+#   off   a financial commitment whose rules are not approved; no money is taken or paid
+MARKS = {
+    "now": "Available today",
+    "soon": "Coming soon",
+    "dev": "In development",
+    "off": "Not active yet",
+}
+
+# What the free network gives its members. (title, detail, mark)
+NETWORK = [
+    ("A page in the member directory", "Where customers and other members can find your business.", "soon"),
+    ("Referrals between members", "Real customers sent to you by members nearby, and yours sent to them.", "soon"),
+    ("A statement each month", "What the network sent you, with how we know for every line.", "soon"),
+    ("Other owners to work with", "People in other trades to share what works with and to team up with on jobs.", "soon"),
 ]
 
-# What every member gets, free.
-FREE_GETS = [
-    "A page in the member directory",
-    "Referrals to and from members near you",
-    "A statement each month of what the network sent you",
-    "Guides for your trade, and group workshops",
+# The shelves of the free resource center. (title, what will be on it, mark)
+# A shelf changes to "now" only when its first resource is published.
+SHELVES = [
+    ("Guides", "Step-by-step guides to everyday business tasks.", "soon"),
+    ("Prompts", "Prompts for writing, replying and planning with AI tools.", "soon"),
+    ("Templates and checklists", "Checklists, calculators and written procedures to copy.", "soon"),
+    ("Automation guides", "How to set up your own automations and your own AI assistant.", "soon"),
+    ("Software setup", "Which tools suit a small business, and how to set them up.", "soon"),
+    ("Blueprints", "Whole systems that Impact built and tested on itself, written up so you can build your own.", "soon"),
 ]
 
-# Paid plans. Each one includes everything in the plan before it.
-# (key, name, price a month, monthly service IDs this plan adds, what it is for)
-TIERS = [
-    ("found", "Found", 190, [1, 3, 8], "Stay easy to find."),
-    ("growing", "Growing", 490, [4, 7, 12], "Keep customers hearing from you."),
-    ("run", "Run", 680, [10, 11], "Know your numbers."),
+# The three levels. (key, name, promise, what it is, price line, mark)
+LEVELS = [
+    ("found", "Found", "Learn independently.",
+     "Free membership, networking, education, prompts, templates, guides and resources to build and operate "
+     "your own systems.",
+     "Free", "soon"),
+    ("growing", "Growing", "Get the systems.",
+     "A configured and maintained automated business suite that you operate.",
+     "No price yet", "dev"),
+    ("run", "Run", "Focus on your craft.",
+     "Managed automation workflows that let you spend more time delivering your products or services and less "
+     "time managing your business. Local and hybrid AI options may be included in future.",
+     "No price yet", "dev"),
 ]
 
-# The terms printed under the plans. (title, detail, already confirmed by the partners?)
-# A term that is not confirmed carries a draft mark while DRAFT is True.
-TERMS = [
-    ("Month to month", "Billed on the 1st. Cancel with 30 days' notice.", True),
-    ("On the date, or it's free", "If we miss a delivery date, that month is free.", False),
-    ("Stay free as long as you like", "You never need a plan to be a member.", False),
-]
-
-# Where each plan dollar goes. Percentages must total 100.
-# (key, label, percent, what it pays for)
-SPLIT = [
-    ("work", "The work itself", 70, "The tools, the AI that does the first pass and the person who checks it."),
-    ("impact", "Running Impact", 15, "Admin, taxes and a reserve for refunds."),
-    ("referrals", "Referral pool", 10, "Credit for members who send each other paid jobs."),
-    ("newcomers", "Newcomer fund", 5, "A start for businesses that can't pay yet."),
-]
-
-# The newcomer fund so far, published on the page. Dollars in, and starts paid for.
-FUND = {"in": 0, "starts": 0}
-
-# How a job gets counted: three steps in order. (title, detail)
+# How a referral gets counted: three steps in order. (title, detail)
 COUNT_STEPS = [
     ("A customer reaches you through the network",
      "By your directory page, a neighbor's referral, a tracked link or number, or a promo code."),
     ("You do the job and get paid",
      "Tell us when it's done, or let your payment link mark it paid."),
     ("It lands on your statement",
-     "Once a month you see what you paid and what the network brought in."),
+     "Once a month you see what the network brought in."),
 ]
 
 # The rules that keep the count fair. (title, detail)
@@ -91,9 +85,11 @@ RULES = [
 KNOW = ["call log", "payment", "your word"]
 
 # The example statement. Invented, and labeled as an example on the page.
-# jobs: (how the customer reached you, the job, dollars paid, how we know)
+# paid: what the member paid the network that month. jobs: (how the customer reached you, the job,
+# dollars the customer paid the member, how we know)
 STATEMENT = {
-    "plan": "found",
+    "level": "found",
+    "paid": 0,
     "jobs": [
         ("A neighbor's referral", "Move-out clean", 240, "payment"),
         ("Your directory page", "First weekly clean", 120, "call log"),
@@ -101,23 +97,47 @@ STATEMENT = {
     ],
 }
 
-# What agencies charge for that we cut.
-CUT = [
-    "Retainers and long contracts",
-    "A cut of your ad spend",
-    "Account-manager meetings",
-    "Reports nobody reads",
+# How the network stays free. (title, detail, mark or "" for a standing promise)
+# No figures: the shares are proposals in the design document until the partners approve them.
+STAYS_FREE = [
+    ("Membership costs nothing",
+     "You never need a paid level to be a member, to get referrals or to use the guides.", ""),
+    ("Paid levels are meant to pay for it",
+     "When Growing and Run open, what they earn is meant to cover the cost of running the network.", "dev"),
+    ("Part of it goes back to members",
+     "Some of every paid dollar is meant for rewards to members who send each other work, and for the newcomer "
+     "fund. The shares are not set. Once approved, they will be published here with what came in and what went out.",
+     "off"),
 ]
 
-# What does the work instead. (title, detail)
-INSTEAD = [
-    ("AI does the first pass", "Drafts, checks and routine updates are done by software in minutes."),
-    ("A person checks it", "Nothing goes out until one of us has read it."),
-    ("Each trade's playbook is reused",
-     "What we learn setting up one cleaner or heating company carries to the next, so nobody pays for it twice."),
+# Newcomer assistance, in three facts. (title, detail)
+# The partners' position is a preference: productive business infrastructure before cash. The fund's rules are
+# not approved, so the page states the preference and does not turn it into a rule.
+FUND_FACTS = [
+    ("Help comes as work",
+     "A website, a first set of tools or another approved service from Impact Business Solutions. "
+     "We would rather give a new business the tools to work than cash."),
+    ("Separate from the levels", "Help does not depend on buying Growing or Run."),
+    ("Totals in the open", "What comes in and what it pays for will be published here."),
 ]
 
-# Choices on the join form.
+# The newcomer fund so far, published on the page. Dollars in, and starts paid for.
+FUND = {"in": 0, "starts": 0}
+
+# The kinds of licensed professional the network will point members to. None is listed yet.
+PARTNER_KINDS = ["Banks and lenders", "Attorneys", "Accountants", "Insurance agents"]
+
+# Choices on the joining form. Each is a separate box, and none starts ticked. (key, label)
+CONSENTS = [
+    ("directory", "List my business in the public member directory"),
+    ("referrals", "Include me in referrals, so members can send me customers and I can send them mine"),
+]
+WAITLISTS = [
+    ("growing", "Tell me when Growing opens"),
+    ("run", "Tell me when Run opens"),
+    ("fund", "Tell me when the newcomer fund opens"),
+]
+
 TRADES = [
     "Cleaning",
     "Heating and air",
@@ -127,13 +147,6 @@ TRADES = [
     "Painting",
     "Auto repair",
     "Something else",
-]
-HEARD = [
-    "A member told me",
-    "Google",
-    "Facebook or Instagram",
-    "A flyer or sign",
-    "Somewhere else",
 ]
 
 # The made-up neighborhood in the hero: one invented business per trade.

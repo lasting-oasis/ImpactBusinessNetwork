@@ -4,10 +4,10 @@
 Usage: python3 -I tests/check_page.py [--font <woff2>] [--three <three.min.js>] [--shots <dir>]
                                       [--only <part of a check's name>] [--chrome <path>]
 
-Builds two preview pages into a temporary folder (one with the join form in demo mode, one
-pointed at a pretend relay), opens them in Chrome through Playwright, prints one line per
-check and exits non-zero if any check fails. The pretend relay and the font host are answered
-by the test itself.
+Builds the page into a temporary folder twice: once as it is today, with the joining form as a
+preview, and once with enrollment switched on and pointed at a pretend relay. It opens them in
+Chrome through Playwright, prints one line per check and exits non-zero if any check fails. The
+pretend relay and the font host are answered by the test itself.
 
 The hero's 3D scene needs three.js r128, the same build the Solutions site loads. With --three
 the page gets that local copy and nothing leaves the machine; without it the page fetches the
@@ -65,7 +65,7 @@ class Site:
     def __init__(self, browser, folder, three=None):
         self.browser, self.folder, self.three = browser, folder, three
 
-    def open(self, page_name="demo.html", width=1280, height=800, hold=True, block_3d=False, **context):
+    def open(self, page_name="today.html", width=1280, height=800, hold=True, block_3d=False, **context):
         """A page on the built file. hold gives it a moment to settle; block_3d makes the 3D library fail to load."""
         ctx = self.browser.new_context(viewport={"width": width, "height": height}, **context)
         # The published page links its font from Google. Answer that here so the checks run offline.
@@ -366,8 +366,9 @@ def survives_without_3d(site):
     expect(tags.count() == len(D.MEMBERS) and tags.first.is_visible(), "the business labels are missing")
     expect(tags.first.is_disabled(), "a label can be pressed though nothing would happen")
     expect(not page.is_visible("#net-how"), "the caption still says to tap a business")
-    page.click(f'[data-split="{D.TIERS[-1][0]}"]')
-    expect(page.is_visible(f"#split-{D.TIERS[-1][0]}"), "the plan tabs stopped working")
+    fill_basics(page)
+    page.click("#jn-go")
+    expect(page.is_visible("#jn-done"), "the joining form stopped working")
     page.context.close()
 
 
@@ -382,12 +383,14 @@ def loads_clean(site):
     page.context.close()
 
 
-@check("no sideways scrolling at 320, 390, 768 and 1280 pixels wide")
+@check("no sideways scrolling from a 320 pixel phone to a 1440 pixel desktop")
 def no_sideways_scroll(site):
-    for width in (320, 390, 768, 1280):
+    for width in (320, 390, 768, 1024, 1100, 1280, 1440):
         page = site.open(width=width)
         alive(page)
         expect(sideways(page) <= 0, f"{width}px wide: the page is {sideways(page)}px wider than the screen")
+        head = page.evaluate("""(() => { const h = document.querySelector('.head-in'); return h.scrollWidth - h.clientWidth; })()""")
+        expect(head <= 0, f"{width}px wide: the header's contents are {head}px too wide for it")
         page.context.close()
 
 
@@ -402,16 +405,21 @@ def headline_fits(site):
     page.context.close()
 
 
-@check("with JavaScript off, the hero, every plan's split and the form's note are all readable")
+@check("with JavaScript off, every section, every mark and the form's note can still be read")
 def works_without_javascript(site):
     page = site.open(java_script_enabled=False)
     expect(page.is_visible(".hero h1"), "the headline is hidden")
     expect(page.is_visible(".net-links"), "the flat drawing of the neighborhood is not showing")
     tags = page.locator("#net-stage .tag")
     expect(tags.count() == len(D.MEMBERS) and tags.first.is_visible() and tags.first.is_disabled(), "the business labels are wrong")
-    for key, *_ in D.TIERS:
-        expect(page.is_visible(f"#split-{key}"), f"the {key} split is hidden")
-    expect(not page.is_visible("[data-split]"), "the plan tabs show though they cannot work")
+    for sid in ("network", "learn", "levels", "count", "free", "fund", "partners", "join"):
+        expect(page.is_visible(f"#{sid} h2"), f"the {sid} section's heading is hidden")
+    for key, *_ in D.LEVELS:
+        expect(page.is_visible(f"#level-{key}"), f"the {key} level is hidden")
+    marks = page.locator("[data-mark]")
+    shown = sum(1 for i in range(marks.count()) if marks.nth(i).is_visible())
+    expect(shown == marks.count() and shown >= 20, f"{shown} of {marks.count()} marks are showing")
+    expect(page.is_visible("#notice"), "the notice that the network has not opened is hidden")
     expect(page.is_visible("#join noscript p"), "no note about JavaScript")
     page.context.close()
 
@@ -449,72 +457,60 @@ def phone_menu(site):
     expect(not page.is_visible("#menu"), "Escape did not close the menu")
     expect(page.evaluate("document.activeElement.id") == "menu-btn", "focus did not return to the menu button")
     page.click("#menu-btn")
-    page.click('#menu a[href="#plans"]')
+    last = page.locator("#menu a").last
+    last.scroll_into_view_if_needed()
+    box = last.bounding_box()
+    expect(box and box["y"] + box["height"] <= 780, "the last menu link cannot be reached on a phone")
+    page.click('#menu a[href="#levels"]')
     expect(not page.is_visible("#menu"), "the menu stayed open after choosing a link")
-    expect(page.evaluate("location.hash") == "#plans", "the link did not go to the plans")
+    expect(page.evaluate("location.hash") == "#levels", "the link did not go to the levels")
     page.context.close()
 
 
 # ---------- Where each dollar goes ----------
 
-@check("pressing a plan's tab shows that plan's split and no other")
-def split_tabs(site):
-    page = site.open()
-    keys = [t[0] for t in D.TIERS]
-
-    def shown():
-        return [k for k in keys if page.is_visible(f"#split-{k}")]
-
-    def pressed():
-        return [k for k in keys if page.get_attribute(f'[data-split="{k}"]', "aria-pressed") == "true"]
-
-    expect(shown() == keys[:1] and pressed() == keys[:1], f"at first: shown {shown()}, pressed {pressed()}")
-    for key in reversed(keys):
-        page.click(f'[data-split="{key}"]')
-        expect(shown() == [key] and pressed() == [key], f"after pressing {key}: shown {shown()}, pressed {pressed()}")
-    page.focus(f'[data-split="{keys[1]}"]')
-    page.keyboard.press("Enter")
-    expect(shown() == [keys[1]], "Enter on a focused tab did not switch")
-    page.context.close()
-
-
 # ---------- Choosing a plan ----------
 
-@check("a plan's Choose button goes to the form with that plan selected")
-def choose_a_plan(site):
-    page = site.open()
-    page.click('#plan-growing [data-choose="growing"]')
-    page.wait_for_timeout(900)
-    expect(page.evaluate("location.hash") == "#join", "the page did not go to the form")
-    expect(page.is_checked("#want-growing"), "the Growing plan is not selected")
-    expect(page.inner_text("#jn-go") == "Ask for the Growing plan", f"the button says {page.inner_text('#jn-go')!r}")
-    top = page.evaluate("document.getElementById('join').getBoundingClientRect().top")
-    expect(0 <= top < 400, f"the form section is at {top:.0f}px, not at the top of the screen")
-    page.context.close()
-
-
-@check("Join free and Sponsor a newcomer select their own choices")
-def choose_free_and_sponsor(site):
-    page = site.open()
-    page.click('#fund [data-choose="sponsor"]')
-    expect(page.is_checked("#want-sponsor"), "sponsoring is not selected")
-    expect(page.inner_text("#jn-go") == "Sponsor a newcomer", f"the button says {page.inner_text('#jn-go')!r}")
-    page.click('.head [data-choose="free"]')
-    expect(page.is_checked("#want-free"), "joining free is not selected")
-    expect(page.inner_text("#jn-go") == "Join free", f"the button says {page.inner_text('#jn-go')!r}")
-    page.check("#want-run")
-    expect(page.inner_text("#jn-go") == "Ask for the Run plan", "picking a plan in the form did not rename the button")
-    page.context.close()
-
-
-@check("the hero's own Join free button works, with the scene running behind it")
+@check("the hero's own button goes to the joining form, with the scene running behind it")
 def hero_buttons_work(site):
     page = site.open()
     alive(page)
-    page.click('#hero-copy [data-choose="free"]')
+    page.click('#hero-copy a[href="#join"]')
     page.wait_for_timeout(900)
-    expect(page.evaluate("location.hash") == "#join", "the hero's Join free button did not go to the form")
+    expect(page.evaluate("location.hash") == "#join", "the hero's button did not go to the form")
+    top = page.evaluate("document.getElementById('join').getBoundingClientRect().top")
+    expect(0 <= top < 400, f"the joining section is at {top:.0f}px, not at the top of the screen")
     expect(scene(page)["jobs"] == 0, "pressing the button also tapped the scene")
+    page.context.close()
+
+
+@check("every mark can be read, on a phone and on a desktop, and only what exists today is solid")
+def marks_show(site):
+    for width in (320, 1280):
+        page = site.open(width=width)
+        marks = page.evaluate("""[...document.querySelectorAll('[data-mark]')].map(m => { const r = m.getBoundingClientRect();
+            return [m.dataset.mark, m.textContent, r.width, r.height, r.left, r.right, getComputedStyle(m).borderTopStyle]; })""")
+        expect(len(marks) >= 20, f"{width}px wide: only {len(marks)} marks on the page")
+        for key, words, w, h, left, right, border in marks:
+            expect(w > 40 and h > 12, f"{width}px wide: the mark {words!r} is {w:.0f} by {h:.0f}px")
+            expect(left >= 0 and right <= width, f"{width}px wide: the mark {words!r} runs off the screen")
+            expect((border == "solid") == (key == "now"), f"{width}px wide: the mark {words!r} is drawn {border}")
+        page.context.close()
+
+
+@check("nothing is ticked for the visitor, and each choice is ticked on its own")
+def nothing_is_ticked(site):
+    page = site.open()
+    boxes = page.locator('#join-form input[type="checkbox"]')
+    expect(boxes.count() == len(D.CONSENTS) + len(D.WAITLISTS), f"{boxes.count()} tick boxes on the form")
+    expect(page.evaluate("[...document.querySelectorAll('#join-form input[type=checkbox]')].every(b => !b.checked)"),
+           "a box is ticked before the visitor has chosen anything")
+    page.click('label[for="ok-directory"]')
+    ticked = page.evaluate("[...document.querySelectorAll('#join-form input[type=checkbox]')].filter(b => b.checked).map(b => b.id)")
+    expect(ticked == ["ok-directory"], f"ticking the directory box left these ticked: {ticked}")
+    page.focus("#wait-run")
+    page.keyboard.press("Space")
+    expect(page.is_checked("#wait-run"), "a box cannot be ticked from the keyboard")
     page.context.close()
 
 
@@ -563,31 +559,41 @@ def refuses_bad_contact_details(site):
 
 # ---------- Sending ----------
 
-@check("in demo mode a good request is confirmed as a demo and nothing is sent")
-def demo_sends_nothing(site):
+@check("before enrollment exists the form is a preview: it sends and saves nothing, and says first that you are not a member")
+def preview_sends_nothing(site):
     page = site.open()
     sent = []
     page.on("request", lambda r: sent.append(r.url) if r.method != "GET" else None)
-    page.click('#plan-found [data-choose="found"]')
+    expect(page.is_visible("#join-preview"), "no note that the form is a preview")
+    expect(page.inner_text("#jn-go") == "Try the preview", f"the button says {page.inner_text('#jn-go')!r}")
     fill_basics(page)
     page.fill("#jn-biz", "Rosa's Cleaning")
+    page.check("#ok-directory")
+    page.check("#wait-growing")
     page.click("#jn-go")
-    expect(page.is_visible("#jn-done"), "no confirmation")
-    expect(not page.is_visible("#join-form"), "the form is still showing beside the confirmation")
-    expect(page.inner_text("#jn-done-tag") == "Demo request", f"the tag says {page.inner_text('#jn-done-tag')!r}")
-    expect(page.inner_text("#jn-done-h") == "You asked for the Found plan", f"heading: {page.inner_text('#jn-done-h')!r}")
-    expect("nothing was sent" in page.inner_text("#jn-done-next").lower(), "the confirmation does not say nothing was sent")
+    expect(page.is_visible("#jn-done"), "nothing came back")
+    expect(not page.is_visible("#join-form"), "the form is still showing beside what came back")
+    expect(page.inner_text("#jn-done-tag") == "Preview only", f"the tag says {page.inner_text('#jn-done-tag')!r}")
+    expect(page.inner_text("#jn-done-h") == "Nothing was sent, and you are not a member", f"heading: {page.inner_text('#jn-done-h')!r}")
+    expect("not open" in page.inner_text("#jn-done-next"), "it does not say that enrollment is not open")
+    said = page.inner_text("#jn-done")
+    expect("We’ll" not in said and "Request sent" not in said, "the preview reads as if a request went through")
     expect(page.inner_text("#jn-f-biz") == "Rosa's Cleaning", "the business name is not repeated back")
     expect(page.inner_text("#jn-f-reach") == "704-555-0142", f"reach line: {page.inner_text('#jn-f-reach')!r}")
-    expect(page.evaluate("document.activeElement.id") == "jn-done-h", "focus did not move to the confirmation")
+    expect(page.inner_text("#jn-f-choices") == f"{D.CONSENTS[0][1]}. {D.WAITLISTS[0][1]}.",
+           f"choices read back as {page.inner_text('#jn-f-choices')!r}")
+    expect(page.evaluate("document.activeElement.id") == "jn-done-h", "focus did not move to what came back")
     expect(sent == [], f"something was sent: {sent}")
+    kept = page.evaluate("(() => { try { return localStorage.length + sessionStorage.length + document.cookie.length; } catch (e) { return 0; } })()")
+    expect(kept == 0, "the preview saved something in the browser")
     page.click("#jn-back")
     expect(page.is_visible("#join-form") and not page.is_visible("#jn-done"), "Back to the form did not bring the form back")
     expect(page.input_value("#jn-name") == "Rosa Diaz", "the typed name was lost")
+    expect(page.is_checked("#ok-directory") and page.is_checked("#wait-growing"), "the ticked boxes were lost")
     page.context.close()
 
 
-@check("with a relay, the request is posted to /join with every field")
+@check("with enrollment open, the request is posted to /join with each consent exactly as ticked")
 def relay_gets_every_field(site):
     page = site.open("relay.html")
     got = []
@@ -597,14 +603,15 @@ def relay_gets_every_field(site):
         route.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True, "id": "N-1001"}))
 
     page.route(f"{RELAY}/**", answer)
-    expect(not page.is_visible("#join-demo"), "the demo note shows though a relay is set")
-    page.click('#plan-found [data-choose="found"]')
+    expect(not page.is_visible("#join-preview"), "the preview note shows though enrollment is open")
+    expect("preview" not in page.inner_text("body").lower(), "the page still calls something a preview")
+    expect(page.inner_text("#jn-go") == "Join free", f"the button says {page.inner_text('#jn-go')!r}")
     fill_basics(page, email="rosa@example.com")
     page.fill("#jn-biz", "Rosa's Cleaning")
     page.select_option("#jn-trade", label="Cleaning")
     page.fill("#jn-town", "Charlotte")
-    page.select_option("#jn-heard", label="A member told me")
-    page.fill("#jn-note", "Mornings are best.")
+    page.check("#ok-referrals")
+    page.check("#wait-run")
     page.click("#jn-go")
     page.wait_for_selector("#jn-done:not([hidden])", timeout=5000)
     expect(len(got) == 1, f"{len(got)} requests were sent")
@@ -613,15 +620,20 @@ def relay_gets_every_field(site):
     expect("application/json" in request.headers.get("content-type", ""), "the request is not marked as JSON")
     body = json.loads(request.post_data)
     wanted = {"name": "Rosa Diaz", "business": "Rosa's Cleaning", "trade": "Cleaning", "town": "Charlotte",
-              "phone": "704-555-0142", "email": "rosa@example.com", "want": "found", "heard": "A member told me",
-              "note": "Mornings are best.", "website": "", "items": ["M1", "M3", "M8"]}
+              "phone": "704-555-0142", "email": "rosa@example.com", "directory": False, "referrals": True,
+              "waitlist": ["run"], "website": ""}
     expect(body == wanted, f"sent {body}")
     expect(page.inner_text("#jn-done-tag") == "Request sent", f"the tag says {page.inner_text('#jn-done-tag')!r}")
+    expect(page.inner_text("#jn-done-h") == "You asked to join", f"heading: {page.inner_text('#jn-done-h')!r}")
     expect("N-1001" in page.inner_text("#jn-done-next"), "the confirmation does not show the request number")
     expect(page.inner_text("#jn-f-reach") == "704-555-0142 or rosa@example.com", f"reach line: {page.inner_text('#jn-f-reach')!r}")
+    expect(page.inner_text("#jn-f-choices") == f"{D.CONSENTS[1][1]}. {D.WAITLISTS[1][1]}.",
+           f"choices read back as {page.inner_text('#jn-f-choices')!r}")
     page.click("#jn-back")
     expect(page.input_value("#jn-name") == "", "a sent request was left in the form")
-    expect(page.is_checked("#want-free") and page.inner_text("#jn-go") == "Join free", "the form did not go back to its start")
+    expect(page.evaluate("[...document.querySelectorAll('#join-form input[type=checkbox]')].every(b => !b.checked)"),
+           "a sent request left its boxes ticked")
+    expect(page.inner_text("#jn-go") == "Join free", "the form did not go back to its start")
     page.context.close()
 
 
@@ -672,6 +684,7 @@ def odd_input_is_only_text(site):
     page.click("#jn-go")
     expect(page.inner_text("#jn-f-name") == ODD_NAME, f"name shown as {page.inner_text('#jn-f-name')!r}")
     expect(page.inner_text("#jn-f-biz") == ODD_BIZ, f"business shown as {page.inner_text('#jn-f-biz')!r}")
+    expect(page.inner_text("#jn-f-choices") == "None ticked.", f"with no box ticked, choices read {page.inner_text('#jn-f-choices')!r}")
     expect(page.evaluate("document.querySelectorAll('#jn-done b, #jn-done script').length") == 0, "typed markup became elements")
     expect(page.evaluate("typeof window.pwned") == "undefined", "typed script ran")
     page.context.close()
@@ -706,8 +719,8 @@ CHECKS = [
     scene_is_live, dots_clear_of_words, labels_fit, labels_stay_with_their_business, first_job_travels,
     press_sends_and_returns, press_with_keyboard, tap_the_picture, tap_the_dots, presses_are_limited,
     scene_is_calm, follows_a_change_of_mind, scene_pauses_out_of_view,
-    phone_menu, split_tabs, choose_a_plan, choose_free_and_sponsor, hero_buttons_work,
-    needs_a_name, needs_a_way_to_reach, refuses_bad_contact_details, demo_sends_nothing, relay_gets_every_field,
+    phone_menu, hero_buttons_work, marks_show, nothing_is_ticked,
+    needs_a_name, needs_a_way_to_reach, refuses_bad_contact_details, preview_sends_nothing, relay_gets_every_field,
     relay_failure_is_survivable, no_double_send, odd_input_is_only_text, long_name_wraps,
 ]
 
@@ -744,7 +757,7 @@ def main(argv):
     wanted = [c for c in CHECKS if not opts["--only"] or opts["--only"] in c.__name__]
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         folder = pathlib.Path(tmp)
-        (folder / "demo.html").write_text(B.render(local_font=opts["--font"], relay=""), encoding="utf-8")
+        (folder / "today.html").write_text(B.render(local_font=opts["--font"], relay=""), encoding="utf-8")
         (folder / "relay.html").write_text(B.render(local_font=opts["--font"], relay=RELAY), encoding="utf-8")
         (folder / "nofont.html").write_text(B.render(relay=""), encoding="utf-8")   # as it is before the typeface loads
         browser = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else pw.chromium.launch()
