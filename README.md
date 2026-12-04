@@ -6,7 +6,10 @@ guides for everyone, and paid levels of help that are still in development. It i
 self-contained page, `index.html`.
 
 The network has not opened. The page says what is being built, and marks everything that is
-planned. The model behind it is in `docs/superpowers/specs/`.
+planned.
+
+This repository is public and its `main` branch is the live site. Read "Publishing rule" below
+before changing anything.
 
 It is the sister site of [Impact Business Solutions](https://github.com/lasting-oasis/impact-business-solutions)
 and is built the same way.
@@ -21,7 +24,25 @@ and is built the same way.
   - `scene.py`: checks the hero's neighborhood and writes its labels, flat drawing and data.
   - `build.py`: builds the page.
 - `tests/`: the checks (see below).
-- `docs/superpowers/`: the design document and the build plans.
+- `CLAUDE.md`: the same two rules as below, for AI coding sessions.
+
+## Publishing rule
+
+Passing automated tests does not constitute approval of business strategy or public-facing
+content.
+
+Every revision stays in preview until it is explicitly approved for publication by the owner:
+
+- Work on a branch, open a draft pull request, and show the page as a private preview.
+- Do not merge, and do not push to `main`, until the owner says in so many words to publish
+  that revision.
+- An approval covers the revision it was given for. It does not carry over to the next one.
+
+## What does not belong in this repository
+
+Internal documents are kept privately: designs and specifications, build plans, business
+strategy, notes on undecided questions, and any unapproved price, percentage or financial
+model. `/docs/` is ignored so that a working copy written there is not committed by accident.
 
 ## Rebuild after editing
 
@@ -39,8 +60,12 @@ python3 -I -m unittest discover -s tests
 
 These need nothing installed. They keep the page honest. They fail if a planned item has no
 mark, if a dollar amount appears outside the example statement, if a percentage appears
-anywhere, if the page says "Join free" before enrollment exists, or if a consent box starts
-ticked. One of them fails when `index.html` is older than its sources, which means: rebuild.
+anywhere, if the page says "Join free" before enrollment exists, if a consent box starts
+ticked, if a lead that rests on a call log carries dollars, if a contact placeholder is shown,
+or if this repository points at the internal documents. One of them fails when `index.html` is
+older than its sources, which means: rebuild.
+
+Passing these checks is not approval to publish. See "Publishing rule".
 
 ```
 python3 -I tests/check_page.py
@@ -90,20 +115,21 @@ Every list item in `src/data.py` ends with a mark, and the page shows it as a sm
 
 To open something, change its mark to `now` and rebuild. Do it only when the thing exists.
 
-No price and no percentage goes in `data.py` or on the page. The figures the partners have
-discussed are in the design document, under "Proposals that still need validation".
+No price and no percentage goes in `data.py` or on the page.
 
 ## Enrollment
 
 `RELAY_URL` in `src/data.py` is where the joining form sends requests. It is empty, and a test
 keeps it empty until the partners approve where requests go.
 
-While it is empty there is no enrollment. The joining section is marked Preview, the form sends
-and saves nothing, and what it shows afterwards starts with "Nothing was sent, and you are not a
-member". Buttons elsewhere read "How to join".
+While it is empty there is no enrollment. The joining section is marked Preview. Its fields hold
+a made-up member (`SAMPLE` in `src/data.py`) and cannot be typed in, so no visitor is asked for
+personal details. The tick boxes can be tried. The form sends and saves nothing, and what it
+shows afterwards starts with "Nothing was sent, and you are not a member". Buttons elsewhere
+read "How to join".
 
-Once it is set, every preview wording changes at once and the form posts JSON to
-`RELAY_URL + "/join"`:
+Once it is set, every preview wording changes at once, the fields are empty and can be typed
+in, and the form posts JSON to `RELAY_URL + "/join"`:
 
 | Field | What it holds |
 |---|---|
@@ -114,6 +140,21 @@ Once it is set, every preview wording changes at once and the form posts JSON to
 | `website` | A trap for bots. People never see it, so anything in it means a bot |
 
 The relay should answer `{"ok": true, "id": "..."}`, or `{"ok": false, "error": "a sentence to show"}`.
+
+## Counting referrals
+
+Four different things are counted, and the example statement lists and totals them apart:
+confirmed leads, completed jobs, verified payments and self-reported revenue (`PROOF` in
+`src/data.py`). The rules the tests hold the example to:
+
+- Dollars need a completed job, and say whether a payment record or the member's word backs them.
+- A lead that rests on a call log alone has no job and no dollars.
+- Verified payments and self-reported revenue are never added together.
+
+## Contact details
+
+`CONTACT` in `src/data.py` holds the public phone number and email. While both are empty the
+footer has no contact block. Never put a placeholder there.
 
 ## Preview with no connection
 
@@ -135,13 +176,8 @@ The site appears at `https://lasting-oasis.github.io/ImpactBusinessNetwork/`.
 If the repository moves to another account, the address changes with it. Set `SITE_URL` in
 `src/data.py` to the new address and rebuild, so the page's own links to itself stay right.
 
-## Still to decide
+## Values that are not invented
 
-Not invented anywhere in the page:
-
-- The first local area for the referral network.
-- Where join requests go. Until that is approved, `RELAY_URL` stays empty and the form stays a preview.
-- The public phone number and email. The footer of `src/shell.html` shows two placeholders until then.
-
-The wording of the page is a draft of the approved structure. It was published before the
-partners had reviewed it line by line.
+`RELAY_URL` and `CONTACT` in `src/data.py` stay empty until official values are approved, and
+the page names no service area. While they are empty the page shows a sample joining form and
+no contact details.

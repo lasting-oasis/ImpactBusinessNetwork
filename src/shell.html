@@ -191,6 +191,10 @@ html:not(.js) .menu-btn{display:none}
 .flow h3{padding-top:.3rem;font-size:1.25rem;font-weight:700;line-height:1.2}
 .flow h3::before{content:counter(step) ". ";color:var(--paper)}
 .flow p{grid-column:2;max-width:30rem;line-height:1.4;color:var(--ink-soft)}
+/* Kinds of entry, not steps: no numbers and no line joining them. The one that rests on the member's word is drawn dashed. */
+.flow.kinds::before{content:none}
+.flow.kinds h3::before{content:none}
+.flow.kinds [data-kind="said"] .flow-ico{background:var(--sheet);color:var(--paper);border:3px dashed var(--paper)}
 
 .slip{position:relative;padding:1.25rem 1.15rem 1.6rem;background:var(--sheet);color:var(--ink);--tagc:var(--paper);
   filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(.4rem .4rem 0 var(--ink))}
@@ -204,18 +208,29 @@ html:not(.js) .menu-btn{display:none}
 .rows .nm{font-weight:700;line-height:1.2}
 .rows .nm small{display:block;margin-top:.15rem;font-size:.8125rem;font-weight:500;color:var(--ink-soft)}
 .rows .pr{min-width:3.4rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.375rem;line-height:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.st-rows li{grid-template-columns:minmax(0,1fr) auto auto}
-.how{padding:.2rem .7rem .26rem;border:2px solid var(--paper);border-radius:50%;color:var(--paper);font-size:.75rem;font-weight:700;line-height:1.2;white-space:nowrap}
+.st-rows li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm pr" "how how"}
+.st-rows .nm{grid-area:nm}
+.st-rows .pr{grid-area:pr}
+.st-rows .how{grid-area:how;justify-self:start}
+.rows .pr.none{min-width:0;font-family:var(--text);font-stretch:100%;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+/* How far a line got. Solid for a payment a record shows, dashed for the member's word, plain for a lead and no more. */
+.how{padding:.16rem .6rem .2rem;border:2px solid var(--paper);border-radius:99rem;color:var(--paper);font-size:.75rem;font-weight:700;line-height:1.2;white-space:nowrap}
+[data-kind="paid"] .how{background:var(--paper);color:var(--sheet)}
+[data-kind="said"] .how{border-style:dashed}
+[data-kind="lead"] .how{border-color:var(--ink-soft);color:var(--ink-soft)}
 .slip-tot{display:grid;gap:.55rem;margin-top:1rem}
 .slip-tot div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem}
 .slip-tot dt{font-weight:600}
 .slip-tot dd{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2.375rem;line-height:1;font-variant-numeric:tabular-nums}
-/* Yellow means work arriving: the total the network brought in gets the highlighter. */
-.slip-tot div:nth-child(2) dd{padding-inline:.2rem;background:linear-gradient(transparent 14%,var(--pop) 14% 92%,transparent 92%)}
-.slip-tot .lesser{padding-top:.5rem;border-top:2px dotted var(--ink)}
 .slip-tot .lesser dd{font-size:1.375rem}
+.slip-tot .lesser,.slip-tot .ver{padding-top:.5rem;border-top:2px dotted var(--ink)}
+.slip-tot .lesser+.lesser{padding-top:0;border-top:0}
+/* Yellow means work arriving, so only money a record shows gets the highlighter. The member's word is underlined in dashes. */
+.slip-tot .ver dd{padding-inline:.2rem;background:linear-gradient(transparent 14%,var(--pop) 14% 92%,transparent 92%)}
+.slip-tot .said dd{font-size:1.75rem;border-bottom:3px dashed var(--paper)}
 .small{font-size:.8125rem;color:var(--ink-soft)}
 .slip .small{margin-top:.85rem}
+.slip .small+.small{margin-top:.4rem}
 
 /* Short facts in a row: what members get, the counting rules, how the network stays free. */
 .facts{display:grid;gap:1rem;margin-top:2.75rem}
@@ -289,6 +304,10 @@ html:not(.js) .menu-btn{display:none}
 .inp::placeholder{color:var(--ink-soft);opacity:.75}
 .inp:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
 .inp[aria-invalid="true"]{border-color:var(--bad)}
+/* A field that holds the made-up member: dashed like everything planned, and plainly not for typing in. */
+.inp[readonly],select.inp:disabled{border-style:dashed;border-color:var(--paper);background-color:transparent;color:var(--ink);opacity:1;cursor:default}
+select.inp:disabled{background-image:none}
+.jn-h+.hint{margin:-.25rem 0 .8rem}
 textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 18l14 14 14-14'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:1.1rem}
 .jn-form{display:grid;gap:1.25rem}
@@ -321,14 +340,13 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 /* Footer: black, as on Solutions. */
 .foot{background:var(--ink);color:var(--pop)}
 .foot .wrap{display:grid;gap:1.75rem;padding-block:2.75rem 2rem}
-@media(min-width:48rem){.foot .wrap{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));column-gap:2.5rem}.fine{grid-column:1/-1}}
+@media(min-width:48rem){.foot .wrap{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));column-gap:2.5rem}.foot .wrap.has-contact{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}.fine{grid-column:1/-1}}
 .foot h2{font-size:1.375rem;line-height:1}
 .foot ul{display:grid;gap:.45rem;margin-top:.7rem;font-weight:500}
 .foot p{max-width:24rem;margin-top:.7rem;font-size:.9375rem}
 .foot dl{display:grid;gap:.8rem;margin-top:.7rem}
 .foot dt{font-size:.8125rem;font-weight:600}
 .foot dd{margin-top:.3rem}
-.todo{display:inline-block;padding:.3rem .65rem;border:2px dashed var(--pop);font-size:.9375rem;font-weight:600}
 .fine{max-width:none!important;margin-top:0!important;padding-top:1rem;border-top:2px dotted var(--pop);font-size:.8125rem!important}
 </style>
 </head>
@@ -337,6 +355,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-reach" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H23l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M14 18h20M14 25h12"/></symbol>
   <symbol id="i-done" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 24.5l6.5 6.5L34 18"/></symbol>
+  <symbol id="i-said" viewBox="0 0 48 48"><path d="M9 39l3-11L32 8l8 8-20 20-11 3z"/><path d="M27 13l8 8"/></symbol>
   <symbol id="i-slip" viewBox="0 0 48 48"><path d="M12 5h17l9 9v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path d="M28 5v10h10M16 24h16M16 31h16M16 37h9"/></symbol>
   <symbol id="i-menu" viewBox="0 0 48 48"><path d="M7 13h34M7 24h34M7 35h34"/></symbol>
   <symbol id="i-close" viewBox="0 0 48 48"><path d="M10 10l28 28M38 10L10 38"/></symbol>
@@ -448,15 +467,15 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   <div class="wrap">
     <div class="band-head">
       <h2 class="d">How referrals are counted and checked</h2>
-      <p>Only work the network really sent you is counted, and every line shows how we know. This is how it will work once the network opens.</p>
+      <p>Only what the network really sent you is counted. Four different things are counted, each with its own proof, and they are never added together. This is how it will work once the network opens.</p>
       {{MARK_SOON}}
     </div>
     <div class="count">
       <div class="count-l">
-        <ol class="flow">
-{{STEPS}}
-        </ol>
-        <ul class="facts">
+        <ul class="flow kinds" id="proof-kinds">
+{{PROOF_KINDS}}
+        </ul>
+        <ul class="facts" id="count-rules">
 {{RULES}}
         </ul>
       </div>
@@ -496,7 +515,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     </div>
     <div class="box" id="sponsor">
       <h3 class="d">Sponsoring a newcomer</h3>
-      <p>A sponsor pays for one business’s start and is shown what the money paid for. Sponsorship is not open, and no money is taken today.</p>
+      <p>A sponsor pays for the services one new business receives, and is shown what the money paid for. Sponsorship is not open, and no money is taken today.</p>
       {{MARK_OFF}}
     </div>
   </div>
@@ -537,25 +556,25 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     <div>
       <form class="panel jn-form" id="join-form" data-relay="{{RELAY_URL}}" novalidate>
         <div>
-          <p class="jn-h">About you</p>
-          <div class="jn-fields">
+          <p class="jn-h">{{ABOUT}}</p>
+{{SAMPLE_NOTE}}          <div class="jn-fields">
             <div class="jn-f"><label for="jn-name">Your name</label>
-            <input class="inp" id="jn-name" type="text" autocomplete="name" maxlength="80" aria-describedby="jn-name-err">
+            <input class="inp" id="jn-name" type="text" autocomplete="name" maxlength="80" aria-describedby="jn-name-err{{S_SAID}}"{{S_NAME}}>
             <p class="err" id="jn-name-err" hidden>Enter your name.</p></div>
             <div class="jn-f"><label for="jn-biz">Business name <span>(optional)</span></label>
-            <input class="inp" id="jn-biz" type="text" autocomplete="organization" maxlength="120"></div>
+            <input class="inp" id="jn-biz" type="text" autocomplete="organization" maxlength="120"{{S_BIZ}}></div>
             <div class="jn-f"><label for="jn-trade">Trade <span>(optional)</span></label>
-            <select class="inp" id="jn-trade">
+            <select class="inp" id="jn-trade"{{S_TRADE}}>
               <option value="">Pick one</option>
 {{TRADES}}
             </select></div>
             <div class="jn-f"><label for="jn-town">Town or zip code <span>(optional)</span></label>
-            <input class="inp" id="jn-town" type="text" autocomplete="address-level2" maxlength="80"></div>
+            <input class="inp" id="jn-town" type="text" autocomplete="address-level2" maxlength="80"{{S_TOWN}}></div>
             <div class="jn-f"><label for="jn-phone">Phone</label>
-            <input class="inp" id="jn-phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="jn-reach-hint jn-reach-err jn-phone-err">
+            <input class="inp" id="jn-phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="jn-reach-hint jn-reach-err jn-phone-err"{{S_PHONE}}>
             <p class="err" id="jn-phone-err" hidden>Enter the full phone number, with its area code.</p></div>
             <div class="jn-f"><label for="jn-email">Email</label>
-            <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err">
+            <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err"{{S_EMAIL}}>
             <p class="err" id="jn-email-err" hidden>Enter an email address, such as name@example.com.</p></div>
             <div class="jn-wide">
               <p class="hint" id="jn-reach-hint">Give a phone number, an email, or both.</p>
@@ -596,7 +615,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="wrap{{FOOT_CLASS}}">
     <div>
       <h2 class="d">Impact Business Network</h2>
       <p>A free network for starting, running and growing a business.</p>
@@ -621,13 +640,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       </ul>
       <p>Every service we offer, each with what you get and a starter price.</p>
     </div>
-    <div>
-      <h2 class="d">Contact</h2>
-      <dl>
-        <div><dt>Phone</dt><dd><span class="todo">[Phone number: to be added]</span></dd></div>
-        <div><dt>Email</dt><dd><span class="todo">[Email address: to be added]</span></dd></div>
-      </dl>
-    </div>
+{{CONTACT}}
     <p class="fine">As of {{AS_OF}}. Nothing on this page is an offer, a price or a promise of results. Anything marked {{PLANNED}} is a plan.</p>
   </div>
 </footer>
@@ -699,7 +712,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       next='We’ll get in touch to confirm your membership.';
       if(typeof reply.id==='string'&&reply.id){next+=' Your request number is '+reply.id+'.';}
     }else{
-      next='Enrollment is not open yet. This is what your request would have said.';
+      next='Enrollment is not open yet. This is what a request would say. The details are made up.';
     }
     $('jn-done-tag').textContent=live?'Request sent':'Preview only';
     $('jn-done-h').textContent=live?'You asked to join':'Nothing was sent, and you are not a member';
@@ -707,7 +720,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     $('jn-f-name').textContent=body.name;
     $('jn-f-biz').textContent=body.business;
     $('jn-f-biz-row').hidden=!body.business;
-    $('jn-f-reach-dt').textContent=live?'We’ll reach you at':'How you would be reached';
+    $('jn-f-reach-dt').textContent=live?'We’ll reach you at':'How the member would be reached';
     $('jn-f-reach').textContent=[body.phone,body.email].filter(Boolean).join(' or ');
     $('jn-f-choices').textContent=choices();
     sent=live;

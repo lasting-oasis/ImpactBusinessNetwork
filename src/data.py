@@ -1,8 +1,8 @@
 """Content for the Impact Business Network page.
 
 Edit this file to change wording or to move an item from planned to available, then rebuild.
-Layout lives in shell.html. The model behind the wording is in
-docs/superpowers/specs/2026-12-03-impact-business-network-design.md.
+Layout lives in shell.html. The reasoning behind the wording is kept in the owners' private
+documents, not in this public repository.
 
 Two rules the tests enforce: no price or percentage goes in here, and every planned item
 carries one of the marks below.
@@ -17,6 +17,24 @@ SITE_URL = "https://lasting-oasis.github.io/ImpactBusinessNetwork/"
 # While this is empty there is no enrollment: the joining form is a preview that sends and saves
 # nothing, and the page says so. Leave it empty until the partners approve where requests go.
 RELAY_URL = ""
+
+# Public contact details. While both are empty the footer shows no contact block at all.
+# Leave them empty until official details exist. Never put a placeholder or a guess here.
+CONTACT = {"phone": "", "email": ""}
+
+# The made-up member the joining form is filled with while there is no enrollment, so that no
+# visitor is asked to type their own details into a form that goes nowhere. Rosa's Cleaning is one
+# of the invented businesses in the hero. The phone number is in the range set aside for made-up
+# numbers and has no real area code, the email is at the address reserved for examples, and no
+# town is named.
+SAMPLE = {
+    "name": "Rosa Bell",
+    "business": "Rosa's Cleaning",
+    "trade": "Cleaning",
+    "town": "",
+    "phone": "(555) 555-0142",
+    "email": "rosa@example.com",
+}
 
 # The marks that tell a visitor what exists and what is planned. (key: the words on the page)
 #   now   it exists and can be used today
@@ -34,7 +52,7 @@ MARKS = {
 NETWORK = [
     ("A page in the member directory", "Where customers and other members can find your business.", "soon"),
     ("Referrals between members", "Real customers sent to you by members nearby, and yours sent to them.", "soon"),
-    ("A statement each month", "What the network sent you, with how we know for every line.", "soon"),
+    ("A statement each month", "What the network sent you, and what backs up every line.", "soon"),
     ("Other owners to work with", "People in other trades to share what works with and to team up with on jobs.", "soon"),
 ]
 
@@ -64,41 +82,50 @@ LEVELS = [
      "No price yet", "dev"),
 ]
 
-# How a referral gets counted: three steps in order. (title, detail)
-COUNT_STEPS = [
-    ("A customer reaches you through the network",
-     "By your directory page, a neighbor's referral, a tracked link or number, or a promo code."),
-    ("You do the job and get paid",
-     "Tell us when it's done, or let your payment link mark it paid."),
-    ("It lands on your statement",
-     "Once a month you see what the network brought in."),
+# What gets counted. Four different things, each with its own proof. They are listed apart on the
+# statement and never added together. (key, name, what it means)
+PROOF = [
+    ("lead", "Confirmed lead",
+     "A customer reached you through the network: by your directory page, a neighbor's referral, a tracked "
+     "link or number, or a promo code. It shows that someone got in touch, and nothing more."),
+    ("job", "Completed job",
+     "You did the work and told us it was done."),
+    ("paid", "Verified payment",
+     "A payment record, such as a payment link marked paid, shows what the customer paid."),
+    ("said", "Self-reported revenue",
+     "You tell us what you were paid, and there is no record behind it. It is labeled as your word and kept "
+     "apart from verified payments."),
 ]
+
+# What can show a lead. A call log is on this list and on no other: it shows a contact, never a job or a payment.
+LEAD_PROOF = ["call log", "tracked link", "promo code", "the member who sent them"]
 
 # The rules that keep the count fair. (title, detail)
 RULES = [
+    ("A call log is not a paid job",
+     "A call log shows that someone called. On its own it counts as a confirmed lead and nothing more."),
     ("Your customers stay yours", "Anyone already on your list when you join is never counted as ours."),
     ("You own your number and your list", "Leave the network and both go with you."),
-    ("Every line says how we know", "A call log, a payment record or your word. We label which."),
 ]
 
-# The ways a statement line can be backed up.
-KNOW = ["call log", "payment", "your word"]
-
 # The example statement. Invented, and labeled as an example on the page.
-# paid: what the member paid the network that month. jobs: (how the customer reached you, the job,
-# dollars the customer paid the member, how we know)
+# paid: what the member paid the network that month.
+# lines: (what it was, how the customer reached you as the statement words it, what shows the lead
+#         (one of LEAD_PROOF), was the job completed, dollars, how the dollars are known: "paid" for a
+#         payment record, "said" for the member's word, "" when there are none)
+# Dollars need a completed job. The line that rests on a call log alone is a lead with no job and no dollars.
 STATEMENT = {
     "level": "found",
     "paid": 0,
-    "jobs": [
-        ("A neighbor's referral", "Move-out clean", 240, "payment"),
-        ("Your directory page", "First weekly clean", 120, "call log"),
-        ("Promo code", "Deep clean", 180, "your word"),
+    "lines": [
+        ("Move-out clean", "A neighbor sent them and confirmed it", "the member who sent them", True, 240, "paid"),
+        ("First weekly clean", "Used your promo code", "promo code", True, 120, "said"),
+        ("Call about a deep clean", "Called from your directory page, in the call log", "call log", False, 0, ""),
     ],
 }
 
 # How the network stays free. (title, detail, mark or "" for a standing promise)
-# No figures: the shares are proposals in the design document until the partners approve them.
+# No figures: no share is approved, so none is shown.
 STAYS_FREE = [
     ("Membership costs nothing",
      "You never need a paid level to be a member, to get referrals or to use the guides.", ""),
@@ -111,12 +138,12 @@ STAYS_FREE = [
 ]
 
 # Newcomer assistance, in three facts. (title, detail)
-# The partners' position is a preference: productive business infrastructure before cash. The fund's rules are
-# not approved, so the page states the preference and does not turn it into a rule.
+# The first fact is the owners' wording of the program: services and productive infrastructure, not
+# cash distributions. Do not soften it or add to it.
 FUND_FACTS = [
-    ("Help comes as work",
-     "A website, a first set of tools or another approved service from Impact Business Solutions. "
-     "We would rather give a new business the tools to work than cash."),
+    ("Services and tools, not cash",
+     "The first program provides services and the basics a business runs on: a website, a first set of tools "
+     "or another approved service from Impact Business Solutions. It does not give out cash."),
     ("Separate from the levels", "Help does not depend on buying Growing or Run."),
     ("Totals in the open", "What comes in and what it pays for will be published here."),
 ]
