@@ -70,6 +70,9 @@ label{font-size:.875rem;font-weight:700}
 .dir .contact{margin:.6rem 0;font-weight:600}
 .refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.share .inp{flex:1 1 16rem}
+.code{font-size:1.5rem;letter-spacing:.04em;color:var(--paper)}
+.codefind{margin-top:1rem;align-items:end}.codefind .field{flex:0 1 14rem}
 </style>
 </head>
 <body>
@@ -79,6 +82,7 @@ label{font-size:.875rem;font-weight:700}
   <h1 class="d">Member directory</h1>
   <p class="lede">Businesses in the Impact Business Network. Every listing was asked for by its owner and checked by a partner. <a href="account.html">List your business</a>.</p>
   <div class="field search"><label for="q">Search by trade, town or name</label><input class="inp" id="q" type="search" autocomplete="off"></div>
+  <form class="row codefind" id="codefind" novalidate><div class="field"><label for="code">Have a member's code?</label><input class="inp" id="code" maxlength="12" autocapitalize="characters" autocomplete="off"></div><button class="btn quiet" type="submit">Find them</button></form>
   <p class="lede" id="d-msg" role="status"></p>
   <ul class="dir" id="dir"></ul>
 </section>
@@ -100,6 +104,7 @@ function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=s
     .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
 function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+var SOURCE={directory:'from the directory',link:'from your link',code:'gave your code'};
 
 var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
   stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
@@ -110,7 +115,8 @@ var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:
           {at:'2026-12-02T16:00:00Z',text:'First month billed'},{at:'2026-12-03T11:00:00Z',text:'Done: Missed-call text set up'},
           {at:'2026-12-04T09:00:00Z',text:'Version 1 of Booking page is ready for your review'}]};
 
-var ALL=[],ME=null;
+var ALL=[],ME=null,ONLY='',SRC='directory',PAR=new URLSearchParams(location.search);
+if(/^M-[A-Z0-9]{6}$/.test(PAR.get('m')||'')){ONLY=PAR.get('m');SRC='link';}
 function referForm(m,kind){
   var f=el('form','refer');f.noValidate=true;
   var teamup=kind==='teamup';
@@ -125,7 +131,7 @@ function referForm(m,kind){
   var err=el('p','err');err.setAttribute('role','alert');err.hidden=true;f.appendChild(err);
   var go=el('button','btn',teamup?'Send':'Send to '+m.business);go.type='submit';f.appendChild(go);
   f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
-    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim()};
+    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim(),source:SRC};
     if(!teamup){body.name=got.name.value.trim();body.contact=got.contact.value.trim();
       if(!body.name||!body.contact){err.textContent='Add your name and an email or phone number.';err.hidden=false;return;}}
     if(!body.consent){err.textContent='Tick the box so we can pass your details on.';err.hidden=false;return;}
@@ -151,11 +157,19 @@ function cardFor(m){
   li.appendChild(row);li.appendChild(slot);return li;
 }
 function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textContent='';
+  if(ONLY){var one=ALL.filter(function(m){return m.id===ONLY;});
+    if(one.length){$('d-msg').textContent='';var c=cardFor(one[0]);ul.appendChild(c);c.querySelector('.btn').click();
+      var all=el('a',null,'See every business in the directory');all.href='directory.html';$('d-msg').appendChild(all);return;}
+    ONLY='';SRC='directory';}
   var hits=ALL.filter(function(m){return !q||[m.business,m.trade,m.area,m.about].join(' ').toLowerCase().indexOf(q)>=0;});
   $('d-msg').textContent=!ALL.length?'No businesses are listed yet. Be the first: sign in on your account page and fill in your profile.':
     (hits.length?hits.length+' of '+ALL.length+' businesses':'Nothing matches that. Try another word.');
   hits.forEach(function(m){ul.appendChild(cardFor(m));});}
-$('q').addEventListener('input',draw);
+$('q').addEventListener('input',function(){ONLY='';SRC='directory';draw();});
+$('codefind').addEventListener('submit',function(e){e.preventDefault();var c=$('code').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  if(!c){return;}if(PREVIEW){$('d-msg').textContent='This is a made-up example.';return;}
+  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=r.b.error||'No member has that code.';return;}
+    ONLY=r.b.member.id;SRC='directory';draw();$('d-msg').insertBefore(document.createTextNode('Code '+c+' belongs to '+r.b.member.business+'. '),$('d-msg').firstChild);});});
 if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',email:'rosa@example.com'},
   {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Heating and air',area:'Example Town',about:'Repairs and tune-ups.',phone:'555-555-0102'}];
   $('d-msg').textContent='';draw();$('d-msg').textContent='Made-up example. These businesses are not real.';}

@@ -19,7 +19,7 @@ class Academy(unittest.TestCase):
         self.assertIn('href="../"', strip)
 
     def test_no_wording_meant_only_for_the_team_is_left(self):
-        for words in ("Prototype", "Private and not published", "prototype</title>"):
+        for words in ("Prototype", "Private and not published", "prototype</title>", "Academy: prototype"):
             self.assertNotIn(words, PAGE)
 
     def test_the_homepage_links_to_it(self):

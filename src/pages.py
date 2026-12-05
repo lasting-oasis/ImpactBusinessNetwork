@@ -88,6 +88,19 @@ ACCOUNT_BODY = """<section id="closed" hidden>
       <ul class="list" id="got"></ul>
       <p class="err" id="got-err" role="alert" hidden></p>
     </div>
+    <div class="card" id="share-box" hidden>
+      <h2 class="d">Your link and your code</h2>
+      <p>Share your link anywhere: a text, your social pages, a flyer. A customer who opens it lands on your listing, and anything they send you through it is marked as from your link.</p>
+      <div class="row share"><input class="inp" id="my-link" readonly aria-label="Your personal link"><button class="btn" id="copy-link" type="button">Copy link</button></div>
+      <p style="margin-top:1rem">Your code is <b class="code d" id="my-code"></b>. Put it on cards, flyers and your truck. When a customer tells you the code, log them here so it counts.</p>
+      <form id="code-log" class="grid2" novalidate style="margin-top:.8rem">
+        <div class="field"><label for="c-name">Customer's name</label><input class="inp" id="c-name" maxlength="80"></div>
+        <div class="field"><label for="c-contact">Their email or phone <span class="hint">(optional)</span></label><input class="inp" id="c-contact" maxlength="254"></div>
+        <div class="field" style="grid-column:1/-1"><label for="c-job">The job <span class="hint">(optional)</span></label><input class="inp" id="c-job" maxlength="1000"></div>
+        <p class="err" id="c-err" role="alert" hidden style="grid-column:1/-1"></p>
+        <div class="row" style="grid-column:1/-1"><button class="btn" id="c-go" type="submit">Log a customer who gave my code</button><span class="hint" id="c-done" role="status"></span></div>
+      </form>
+    </div>
     <div class="card" id="sent-box" hidden>
       <h2 class="d">Sent by you</h2>
       <ul class="list" id="sent"></ul>
@@ -96,7 +109,8 @@ ACCOUNT_BODY = """<section id="closed" hidden>
       <h2 class="d">Your statement</h2>
       <div class="row"><label for="month">Month</label><input class="inp month" id="month" type="month"></div>
       <ul class="tally" id="tally"></ul>
-      <p class="hint">A confirmed lead is a customer the network sent you who you confirmed got in touch. Nothing is counted in money. Every line below is one record, by its number.</p>
+      <p class="hint" id="by-source"></p>
+      <p class="hint">A confirmed lead is a customer the network sent you who you confirmed got in touch: from the directory, from your link, or one you logged who gave your code. Nothing is counted in money. Every line below is one record, by its number.</p>
       <ul class="list" id="lines"></ul>
     </div>
   </div>
@@ -106,6 +120,7 @@ DIRECTORY_BODY = """<section>
   <h1 class="d">Member directory</h1>
   <p class="lede">Businesses in the Impact Business Network. Every listing was asked for by its owner and checked by a partner. <a href="account.html">List your business</a>.</p>
   <div class="field search"><label for="q">Search by trade, town or name</label><input class="inp" id="q" type="search" autocomplete="off"></div>
+  <form class="row codefind" id="codefind" novalidate><div class="field"><label for="code">Have a member's code?</label><input class="inp" id="code" maxlength="12" autocapitalize="characters" autocomplete="off"></div><button class="btn quiet" type="submit">Find them</button></form>
   <p class="lede" id="d-msg" role="status"></p>
   <ul class="dir" id="dir"></ul>
 </section>"""
@@ -126,6 +141,7 @@ function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=s
     .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
 function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+var SOURCE={directory:'from the directory',link:'from your link',code:'gave your code'};
 
 var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
   stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
@@ -220,11 +236,14 @@ function fillProfile(m){
 }
 function drawNet(b){
   $('net').hidden=false;fillProfile(b.member);
+  var m=b.member;$('share-box').hidden=!m;
+  if(m){$('my-link').value=new URL(m.link,location.href).href;$('my-code').textContent=m.code;
+    $('my-link').title=m.status==='approved'&&m.listed?'':'Your link works once a partner has approved your listing.';}
   var got=$('got');got.textContent='';$('got-none').hidden=!!b.received.length;
   b.received.forEach(function(r){var li=el('li');
     li.appendChild(el('b',null,(r.kind==='teamup'?'Team-up from ':'Customer: ')+r.from));
-    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+STATUS[r.status]));
-    li.appendChild(el('p',null,r.job||''));li.appendChild(el('p',null,'Reach them: '+r.contact));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+(r.kind==='customer'&&SOURCE[r.source]?SOURCE[r.source]+' · ':'')+STATUS[r.status]));
+    li.appendChild(el('p',null,r.job||''));if(r.contact){li.appendChild(el('p',null,'Reach them: '+r.contact));}
     if(r.status==='waiting'){var row=el('div','row'),y=el('button','btn',r.kind==='teamup'?'We talked':'They got in touch'),n=el('button','btn quiet','Not a lead');
       y.type=n.type='button';y.onclick=function(){answer(r.id,'confirmed');};n.onclick=function(){answer(r.id,'declined');};row.appendChild(y);row.appendChild(n);li.appendChild(row);}
     got.appendChild(li);});
@@ -235,15 +254,25 @@ function drawNet(b){
   $('month').value=st.month;var t=$('tally');t.textContent='';
   [['leads','Confirmed leads'],['waiting','Waiting for your answer'],['declined','Not leads'],['teamups','Team-up offers'],['sent','Sent by you']].forEach(function(x){
     var li=el('li');li.appendChild(el('b','d',String(st.counts[x[0]])));li.appendChild(el('span',null,x[1]));t.appendChild(li);});
+  var src=st.counts.sources||{};$('by-source').textContent='Confirmed leads by how they came: '+(src.directory||0)+' from the directory, '+(src.link||0)+' from your link, '+(src.code||0)+' gave your code.';
   var ul=$('lines');ul.textContent='';
   if(!st.lines.length){ul.appendChild(el('li','hint','Nothing was sent to you this month.'));}
   st.lines.forEach(function(x){var li=el('li');li.appendChild(el('b',null,x.id+' · '+(x.kind==='teamup'?'Team-up':'Customer')+' from '+x.from));
-    li.appendChild(el('span','when','Sent '+day(x.at)+(x.answered?' · answered '+day(x.answered):'')+' · '+STATUS[x.status]));ul.appendChild(li);});
+    li.appendChild(el('span','when',(x.source==='code'?'Logged ':'Sent ')+day(x.at)+(x.answered&&x.source!=='code'?' · answered '+day(x.answered):'')+(SOURCE[x.source]?' · '+SOURCE[x.source]:'')+' · '+STATUS[x.status]));ul.appendChild(li);});
 }
 function loadNet(month){api('/api/network'+(month?'?month='+encodeURIComponent(month):'')).then(function(r){if(r.b.ok){drawNet(r.b);}}).catch(function(){});}
 function answer(id,a){if(PREVIEW){$('got-err').textContent='This is a made-up example: nothing was sent.';$('got-err').hidden=false;return;}
   api('/api/referral/'+encodeURIComponent(id),{method:'POST',body:{answer:a}}).then(function(r){if(r.b.ok){loadNet($('month').value);}
     else{$('got-err').textContent=r.b.error||'That did not go through.';$('got-err').hidden=false;}});}
+$('copy-link').addEventListener('click',function(){var i=$('my-link');i.select();
+  (navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){$('copy-link').textContent='Copied';},function(){document.execCommand('copy');$('copy-link').textContent='Copied';});});
+$('code-log').addEventListener('submit',function(e){e.preventDefault();var err=$('c-err'),b=$('c-go');err.hidden=true;$('c-done').textContent='';
+  var body={name:$('c-name').value.trim(),contact:$('c-contact').value.trim(),job:$('c-job').value.trim()};
+  if(!body.name){err.textContent="Add the customer's name.";err.hidden=false;return;}
+  if(PREVIEW){err.textContent='This is a made-up example: nothing was saved.';err.hidden=false;return;}
+  b.disabled=true;api('/api/code',{method:'POST',body:body}).then(function(r){b.disabled=false;
+    if(r.b.ok){['c-name','c-contact','c-job'].forEach(function(k){$(k).value='';});$('c-done').textContent='Logged as '+r.b.id+'.';loadNet($('month').value);}
+    else{err.textContent=r.b.error||'That did not save.';err.hidden=false;}}).catch(function(){b.disabled=false;err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('month').addEventListener('change',function(){if(!PREVIEW){loadNet(this.value);}});
 $('p-listed').addEventListener('change',function(){if(!this.checked){$('p-ok').checked=false;}});
 $('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('prof-err'),b=$('prof-go');err.hidden=true;
@@ -254,7 +283,7 @@ $('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('pr
   if(body.listed&&!body.consent){err.textContent='Tick the box to agree to your details being shown in the directory.';err.hidden=false;return;}
   if(PREVIEW){err.textContent='This is a made-up example: nothing was saved.';err.hidden=false;return;}
   busy(b,true);api('/api/profile',{method:'POST',body:body}).then(function(r){busy(b,false,'Save my profile');
-    if(r.b.ok){fillProfile(r.b.member);}else{err.textContent=r.b.error||'That did not save. Try again.';err.hidden=false;}})
+    if(r.b.ok){fillProfile(r.b.member);loadNet($('month').value);}else{err.textContent=r.b.error||'That did not save. Try again.';err.hidden=false;}})
   .catch(function(){busy(b,false,'Save my profile');err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('again').addEventListener('click',function(){$('code-form').hidden=true;$('ask').hidden=false;$('email').focus();});
 $('out').addEventListener('click',function(){if(PREVIEW){location.href='account.html';return;}api('/auth/logout',{method:'POST'}).then(function(){},function(){});setSess(null);show('signin');});
@@ -268,9 +297,9 @@ if(PREVIEW){list('rosa@example.com','Rosa Bell',[{kind:'growing',business:"Rosa'
   {kind:'join',business:"Rosa's Cleaning",stage:2,status:'accepted',stages:['Request received','Being reviewed','Welcome to the Network'],
   last:'Welcome to the Network. A partner will be in touch about next steps.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);
   drawNet({member:{id:'M-SAMPLE',name:'Rosa Bell',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',
-    phone:'555-555-0101',site:'',showEmail:true,showPhone:false,listed:true,status:'approved',live:true},
+    phone:'555-555-0101',site:'',showEmail:true,showPhone:false,listed:true,status:'approved',live:true,code:'IBNSAMPLE',link:'directory.html?m=M-SAMPLE'},
     received:[{id:'R-SAMPLE',kind:'customer',at:'2026-12-03T15:00:00Z',from:'Pat Example',contact:'pat@example.com',job:'Move-out clean',status:'waiting',answered:''}],
-    sent:[],statement:{month:'2026-12',counts:{leads:1,waiting:1,declined:0,teamups:0,sent:0},
+    sent:[],statement:{month:'2026-12',counts:{leads:1,waiting:1,declined:0,teamups:0,sent:0,sources:{directory:1,link:0,code:0}},
     lines:[{id:'R-SAMPLE',at:'2026-12-03T15:00:00Z',kind:'customer',from:'Pat Example',status:'waiting',answered:''},
            {id:'R-SAMPL2',at:'2026-12-01T10:00:00Z',kind:'customer',from:'Sam Example',status:'confirmed',answered:'2026-12-02T09:00:00Z'}]}});}
 else if(!RELAY){show('closed');}
@@ -279,7 +308,8 @@ else{show('signin');google();}
 """
 
 DIRECTORY_SCRIPT = COMMON + r"""
-var ALL=[],ME=null;
+var ALL=[],ME=null,ONLY='',SRC='directory',PAR=new URLSearchParams(location.search);
+if(/^M-[A-Z0-9]{6}$/.test(PAR.get('m')||'')){ONLY=PAR.get('m');SRC='link';}
 function referForm(m,kind){
   var f=el('form','refer');f.noValidate=true;
   var teamup=kind==='teamup';
@@ -294,7 +324,7 @@ function referForm(m,kind){
   var err=el('p','err');err.setAttribute('role','alert');err.hidden=true;f.appendChild(err);
   var go=el('button','btn',teamup?'Send':'Send to '+m.business);go.type='submit';f.appendChild(go);
   f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
-    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim()};
+    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim(),source:SRC};
     if(!teamup){body.name=got.name.value.trim();body.contact=got.contact.value.trim();
       if(!body.name||!body.contact){err.textContent='Add your name and an email or phone number.';err.hidden=false;return;}}
     if(!body.consent){err.textContent='Tick the box so we can pass your details on.';err.hidden=false;return;}
@@ -320,11 +350,19 @@ function cardFor(m){
   li.appendChild(row);li.appendChild(slot);return li;
 }
 function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textContent='';
+  if(ONLY){var one=ALL.filter(function(m){return m.id===ONLY;});
+    if(one.length){$('d-msg').textContent='';var c=cardFor(one[0]);ul.appendChild(c);c.querySelector('.btn').click();
+      var all=el('a',null,'See every business in the directory');all.href='directory.html';$('d-msg').appendChild(all);return;}
+    ONLY='';SRC='directory';}
   var hits=ALL.filter(function(m){return !q||[m.business,m.trade,m.area,m.about].join(' ').toLowerCase().indexOf(q)>=0;});
   $('d-msg').textContent=!ALL.length?'No businesses are listed yet. Be the first: sign in on your account page and fill in your profile.':
     (hits.length?hits.length+' of '+ALL.length+' businesses':'Nothing matches that. Try another word.');
   hits.forEach(function(m){ul.appendChild(cardFor(m));});}
-$('q').addEventListener('input',draw);
+$('q').addEventListener('input',function(){ONLY='';SRC='directory';draw();});
+$('codefind').addEventListener('submit',function(e){e.preventDefault();var c=$('code').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  if(!c){return;}if(PREVIEW){$('d-msg').textContent='This is a made-up example.';return;}
+  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=r.b.error||'No member has that code.';return;}
+    ONLY=r.b.member.id;SRC='directory';draw();$('d-msg').insertBefore(document.createTextNode('Code '+c+' belongs to '+r.b.member.business+'. '),$('d-msg').firstChild);});});
 if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',email:'rosa@example.com'},
   {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Heating and air',area:'Example Town',about:'Repairs and tune-ups.',phone:'555-555-0102'}];
   $('d-msg').textContent='';draw();$('d-msg').textContent='Made-up example. These businesses are not real.';}

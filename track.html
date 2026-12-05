@@ -70,6 +70,9 @@ label{font-size:.875rem;font-weight:700}
 .dir .contact{margin:.6rem 0;font-weight:600}
 .refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.share .inp{flex:1 1 16rem}
+.code{font-size:1.5rem;letter-spacing:.04em;color:var(--paper)}
+.codefind{margin-top:1rem;align-items:end}.codefind .field{flex:0 1 14rem}
 </style>
 </head>
 <body>
@@ -116,6 +119,7 @@ function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=s
     .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
 function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+var SOURCE={directory:'from the directory',link:'from your link',code:'gave your code'};
 
 var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
   stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],

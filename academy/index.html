@@ -6260,7 +6260,7 @@ more than half an hour, it needs someone to look after it. Impact Business Solut
     var want=location.hash.replace('#',''),open=slugs.indexOf(want)>-1;
     home.hidden=open;
     all('.guide').forEach(function(g){g.hidden=g.getAttribute('data-slug')!==want;});
-    document.title=(open?document.querySelector('#g-'+want+' h1').textContent+' · ':'')+'Impact Business Network Academy: prototype';
+    document.title=(open?document.querySelector('#g-'+want+' h1').textContent+' · ':'')+'Impact Business Network Academy (draft guides)';
     /* Move focus to what just opened, so a keyboard or screen-reader user starts there. */
     if(open){window.scrollTo(0,0);document.querySelector('#g-'+want+' h1').focus();}
     else if(wasOpen&&(want==='guides'||want==='')){document.getElementById('all-guides').focus();}
