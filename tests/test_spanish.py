@@ -60,6 +60,8 @@ class SpanishPages(unittest.TestCase):
     def test_the_academy_link_leaves_the_spanish_folder_and_says_it_is_in_english(self):
         self.assertIn('href="../academy/"', self.pages["index"])
         self.assertNotRegex(self.pages["index"], r'href="academy/')
+        self.assertIn('href="../blueprints/"', self.pages["index"])
+        self.assertNotRegex(self.pages["index"], r'href="blueprints/')
         self.assertIn("(en inglés)", self.pages["index"])
 
     def test_messages_from_the_website_connection_are_translated_only_in_spanish(self):

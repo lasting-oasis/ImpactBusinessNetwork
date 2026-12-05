@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>BP01 Customer management system (draft) | Impact Business Network</title>
+<link rel="stylesheet" href="assets/blueprints.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip" role="region" aria-label="Draft notice"><div class="wrap"><b>Draft blueprints.</b> Every blueprint here is a draft that has not been tested on Impact or on any real business. Every business, person and amount is made up. Nothing on these pages sends a message, connects an account or saves what you type.</div></div>
+<header class="head"><div class="wrap">
+<a class="brand" href="index.html">Impact Business Network<small>Draft blueprints</small></a>
+<nav class="nav" aria-label="Blueprints"><a href="../index.html">Home</a><a href="index.html">Blueprints</a><a href="customer-management.html" aria-current="page">Customer management</a><a href="appointments-and-communication.html">Appointments and messages</a><a href="financial.html">Financial</a></nav>
+</div></header>
+<main id="main">
+<section class="band paper"><div class="wrap">
+<h1>BP01 Customer management system</h1>
+<p class="lede">Every enquiry lands in one place, every customer has one row with what they agreed to hear, every quote is followed up
+at most three times, and a &ldquo;stop&rdquo; reaches every list the same day.</p>
+<p><span class="mark solid" data-mark="draft">Draft blueprint, not yet tested on Impact</span></p>
+</div></section>
+
+<section class="wrap" aria-labelledby="state">
+<div class="statusbox" data-status="BP01"><strong>Draft blueprint, not yet tested on Impact.</strong> The linked lessons are Drafted and none is validated.
+This blueprint has passed a synthetic walkthrough on made-up records only (below). It has not been run by Impact, walked through on
+Google Forms and Google Sheets by a person, or reviewed by an attorney.</div>
+
+<h2 id="state">What goes in, what comes out, who is responsible</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Stages: in, out and who is responsible"><table data-io>
+<thead><tr><th scope="col">Stage</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Responsible</th><th scope="col">Lesson</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Enquiry</th><td>A person fills in the enquiry form</td><td>A row in the form's own tab, never edited</td><td>Nobody: the form writes it</td><td><a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small></td></tr>
+<tr><th scope="row">2. Working tab</th><td>That row</td><td>A key, a repeat-enquiry count and a STOP warning, read as prompts</td><td>The owner checks every new row once a day before any reply</td><td><a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small></td></tr>
+<tr><th scope="row">3. Contact list</th><td>Enquiries that passed all four daily checks</td><td>One row per customer, consent in its own columns</td><td>The owner, the day the enquiry is answered</td><td><a href="../academy/#customer-contact-list">A simple contact list of every customer</a> <small>GR2</small></td></tr>
+<tr><th scope="row">4. Quote</th><td>A customer who asked for a price</td><td>A numbered quote and a line on the open-quotes list</td><td>The owner, the day they see the job</td><td><a href="../academy/#quote-template">A quote template</a> <small>OP2</small></td></tr>
+<tr><th scope="row">5. Follow-up</th><td>The open-quotes list</td><td>At most three messages, then an ending written down</td><td>The owner, twice a week</td><td><a href="../academy/#follow-up-quotes">Follow up on open quotes</a> <small>GR1</small></td></tr>
+<tr><th scope="row">6. Opt-outs flow back</th><td>Any &ldquo;stop&rdquo;, in any words</td><td>A Do not contact line and Marketing set to no</td><td>The owner, the same day</td><td><a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small>, <a href="../academy/#customer-contact-list">A simple contact list of every customer</a> <small>GR2</small></td></tr>
+</tbody></table></div>
+<p>The <strong>key</strong> is what joins the stages: the phone number or email written the same way every time (the rule is in
+<a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small>). The contact list and the open-quotes list each carry the key, so a stop recorded anywhere can be found everywhere.
+The key is never enough on its own. It cannot match a phone number to an email, so the owner also searches the Do not contact tab by
+name; and two people who share a number keep separate rows, because the same key with a different name is not the same customer.</p>
+</section>
+
+<section class="wrap" aria-labelledby="diagram">
+<h2 id="diagram">Workflow diagram</h2>
+<figure class="flow" data-flow="BP01"><svg viewBox="0 0 320 554" role="img" aria-labelledby="BP01-flow-title BP01-flow-desc" focusable="false"><title id="BP01-flow-title">Workflow diagram for BP01</title><desc id="BP01-flow-desc">1. Enquiry form (AI5): Answers land in Form Responses 1, untouched; 2. Working tab (AI5): Key, repeat flag, STOP flag; owner reads each; 3. Contact list (GR2): One row per customer; consent in its own columns; 4. Quote (OP2): Numbered, priced, with a hold-until date; 5. Follow-ups (GR1): At most three; stop on any no or stop; 6. Opt-outs flow back (AI5, GR2): Do not contact tab and Marketing column</desc><rect class="box" x="4" y="4" width="312" height="66" rx="8"/><text class="t" x="16" y="26">1. Enquiry form <tspan class="s">(AI5)</tspan></text><text class="s" x="16" y="46">Answers land in Form Responses 1, untouched</text><path class="arrow" d="M160 72V91"/><path class="tip" d="M153 89L167 89L160 98Z"/><rect class="box" x="4" y="100" width="312" height="66" rx="8"/><text class="t" x="16" y="122">2. Working tab <tspan class="s">(AI5)</tspan></text><text class="s" x="16" y="142">Key, repeat flag, STOP flag; owner reads each</text><path class="arrow" d="M160 168V187"/><path class="tip" d="M153 185L167 185L160 194Z"/><rect class="box" x="4" y="196" width="312" height="66" rx="8"/><text class="t" x="16" y="218">3. Contact list <tspan class="s">(GR2)</tspan></text><text class="s" x="16" y="238">One row per customer; consent in its own</text><text class="s" x="16" y="252">columns</text><path class="arrow" d="M160 264V283"/><path class="tip" d="M153 281L167 281L160 290Z"/><rect class="box" x="4" y="292" width="312" height="66" rx="8"/><text class="t" x="16" y="314">4. Quote <tspan class="s">(OP2)</tspan></text><text class="s" x="16" y="334">Numbered, priced, with a hold-until date</text><path class="arrow" d="M160 360V379"/><path class="tip" d="M153 377L167 377L160 386Z"/><rect class="box" x="4" y="388" width="312" height="66" rx="8"/><text class="t" x="16" y="410">5. Follow-ups <tspan class="s">(GR1)</tspan></text><text class="s" x="16" y="430">At most three; stop on any no or stop</text><path class="arrow" d="M160 456V475"/><path class="tip" d="M153 473L167 473L160 482Z"/><rect class="box" x="4" y="484" width="312" height="66" rx="8"/><text class="t" x="16" y="506">6. Opt-outs flow back <tspan class="s">(AI5, GR2)</tspan></text><text class="s" x="16" y="526">Do not contact tab and Marketing column</text></svg><figcaption>The same flow in words:</figcaption><ol class="small"><li><strong>Enquiry form</strong> (AI5): Answers land in Form Responses 1, untouched.</li><li><strong>Working tab</strong> (AI5): Key, repeat flag, STOP flag; owner reads each.</li><li><strong>Contact list</strong> (GR2): One row per customer; consent in its own columns.</li><li><strong>Quote</strong> (OP2): Numbered, priced, with a hold-until date.</li><li><strong>Follow-ups</strong> (GR1): At most three; stop on any no or stop.</li><li><strong>Opt-outs flow back</strong> (AI5, GR2): Do not contact tab and Marketing column.</li></ol></figure>
+</section>
+
+<section class="wrap" aria-labelledby="tools">
+<h2 id="tools">Tools, free first, and the manual alternative</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Tools and manual alternatives"><table data-tools>
+<thead><tr><th scope="col">Stage</th><th scope="col">Free tool</th><th scope="col">Conditions</th><th scope="col">Manual alternative</th></tr></thead>
+<tbody>
+<tr><th scope="row">Enquiry and Working tab</th><td>Google Forms linked to Google Sheets</td><td>Free with a Google account. The Working-tab formulas were checked in LibreOffice, not yet in Google Sheets</td><td>A paper enquiry book with the same five questions and two consent boxes, ticked by the person</td></tr>
+<tr><th scope="row">Contact list and Do not contact</th><td>A spreadsheet: Google Sheets or LibreOffice Calc</td><td>On an account the business owns, with two-step verification on</td><td>A ruled notebook with the same columns, kept in one place and never copied</td></tr>
+<tr><th scope="row">Quote</th><td>A word processor or a phone note, saved as a PDF</td><td>None</td><td>A carbon-copy quote pad with the template's lines</td></tr>
+<tr><th scope="row">Follow-ups</th><td>Your phone's calendar for two reminders a week; messages sent by hand</td><td>No automatic sending in this blueprint</td><td>A wall calendar and the open-quotes page of the notebook</td></tr>
+</tbody></table></div>
+<p class="small">No paid plan, connector or customer system is needed. If you later want the form to feed a customer system or an email
+tool, two apps are being connected; read the &ldquo;What this does not do&rdquo; part of <a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small> first.</p>
+</section>
+
+<section class="wrap" aria-labelledby="setup">
+<h2 id="setup">Setup, stage by stage</h2>
+<p>About three hours once, then about fifteen minutes a day. Each step points to the lesson that teaches it; the lesson has the detail.</p>
+<ol class="steps">
+<li><strong>Decide where the lists live and who may open them.</strong> One business-owned account, two-step verification on, the owner
+only. See &ldquo;Before you start&rdquo; in <a href="../academy/#customer-contact-list">A simple contact list of every customer</a> <small>GR2</small>.</li>
+<li><strong>Build the form on a test copy first,</strong> with made-up answers only: five questions, the two consent boxes, linked to a
+new sheet. Follow steps 1 to 7 of <a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small>. Add the <em>Do not contact</em> and <em>Working</em> tabs from the templates below.</li>
+<li><strong>Run the test in AI5 step 9,</strong> then delete the test form and its sheet, and build the real ones the same way.</li>
+<li><strong>Add a Contact list tab</strong> with the columns in the template, which are <a href="../academy/#customer-contact-list">A simple contact list of every customer</a> <small>GR2</small>'s columns with the key added in front.
+Copy the key from the Working tab when you add a customer; never type it fresh.</li>
+<li><strong>Add an Open quotes tab</strong> with the template's columns: <a href="../academy/#quote-template">A quote template</a> <small>OP2</small>'s open-quotes list and <a href="../academy/#follow-up-quotes">Follow up on open quotes</a> <small>GR1</small>'s follow-up
+columns joined into one, with the key in front.</li>
+<li><strong>Write your three follow-up messages</strong> from <a href="../academy/#follow-up-quotes">Follow up on open quotes</a> <small>GR1</small>, and put two fixed follow-up times a week in your calendar.</li>
+<li><strong>Write the one-line opt-out rule</strong> at the top of the Do not contact tab: &ldquo;Any stop, in any words, is recorded here,
+with the key and the name, and a line for every other phone or email we know the person uses; Marketing is set to no and every open quote
+for that person is closed, the same day. A line is never removed because the person writes in again.&rdquo;</li>
+<li><strong>Run the testing procedure below on made-up records</strong> before the first real enquiry.</li>
+</ol>
+<h3 id="daily">The daily and twice-weekly routine</h3>
+<ul>
+<li><strong>Daily, fifteen minutes:</strong> open the Working tab and, for every new row, make AI5's four checks before any reply:
+(1) all four formulas are in the row; (2) the row has a key that is a phone number or an email; (3) the consent box was ticked; (4) no
+STOP, and no match when you search the Do not contact tab for the key <em>and</em> the name. If any check fails, or you are unsure, hold
+the row and sort it out by hand; a blank STOP cell is never proof you may reply. Only then reply yourself, on the channel they gave, and
+add them to the Contact list with the key, as a new row unless the same key <em>and</em> the same name are already there.</li>
+<li><strong>Twice a week, ten minutes:</strong> deal with replies first, then, on the Open quotes tab, send the follow-ups due that day,
+never after the price stops holding. Search the Do not contact tab for the key and name again just before each one. Write the ending of
+any quote that is over.</li>
+<li><strong>The same day, always:</strong> any stop goes on the Do not contact tab with the key and name, sets Marketing to no, and closes
+<em>every</em> open quote for that person, not only the one they replied to.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="templates">
+<h2 id="templates">Templates</h2>
+<p>Headings only, as CSV files to open in any spreadsheet and paste as tabs. The made-up rows used in the walkthrough are in
+<code>fixtures/</code> if you want to see them filled in.</p>
+<ul>
+<li><a href="templates/bp01-working-tab.csv" download>Working tab</a> (the formulas are in <a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small>; paste them into row 2)</li>
+<li><a href="templates/bp01-do-not-contact.csv" download>Do not contact</a>, AI5's columns including <em>Name</em>, with <em>Key</em> kept in column A</li>
+<li><a href="templates/bp01-contact-list.csv" download>Contact list</a>, GR2's columns with the key in front</li>
+<li><a href="templates/bp01-open-quotes.csv" download>Open quotes with follow-ups</a>, OP2's and GR1's lists joined</li>
+</ul>
+<p>The form's questions, the three follow-up messages and the quote itself are in the lessons and are not repeated here.</p>
+</section>
+
+<section class="wrap" aria-labelledby="consent">
+<h2 id="consent">Permission and consent checks</h2>
+<ul>
+<li>Contact about the enquiry and news or offers are two separate boxes, both ticked by the person; the second is optional and starts unticked.</li>
+<li>Marketing goes only to Contact list rows marked yes, with the date and how they said it. Unknown counts as no.</li>
+<li>A quote goes only to an enquiry that passed the four daily checks and asked for a price. Follow-ups go on the channel they used.</li>
+<li>A stop in any words ends follow-ups and sets Marketing to no. If you are unsure what the person meant, treat it as stop for all contact.</li>
+<li>A row showing STOP, or matching a Do not contact line by name, is never answered automatically. The owner decides by hand and
+writes the decision in the row.</li>
+<li>No STOP is not consent. A missing formula, a missing key or an unticked box each mean hold.</li>
+<li>Before every follow-up, search the Do not contact tab again: someone may have opted out on another quote since the last one.</li>
+<li>Only the people who answer enquiries are form editors or on the sheet's sharing list. Check both lists when someone leaves.</li>
+<li>The lists are never attached to an email, pasted into an AI tool, shared with a partner or sold.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="off">
+<h2 id="off">Off switch and manual fallback</h2>
+<ul>
+<li><strong>Stop new enquiries:</strong> turn off <em>Accepting responses</em> in Google Forms. To keep the form but stop the sheet filling,
+unlink the form. Both are described in <a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small>; try one once on purpose and write the date.</li>
+<li><strong>If the form or sheet stops working:</strong> nothing retries on its own. Take enquiries by phone into the paper enquiry book, with the
+same consent questions asked out loud and the answers written down, until it is fixed.</li>
+<li><strong>Nothing in this blueprint sends a message by itself,</strong> so there is no sending to switch off.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="testing">
+<h2 id="testing">Testing procedure, before the first real enquiry</h2>
+<p>Use made-up records only, on the test form and a copy of the sheet. Every check must pass; if one fails, fix it and run all of them again.</p>
+<ol class="steps">
+<li>Put the line in <code>fixtures/bp01-do-not-contact.csv</code> on your Do not contact tab, then enter the eleven made-up enquiries in
+<code>fixtures/bp01-form-responses.csv</code>, one day at a time. Clear the Do not contact formula (column D) on row 11, as
+<code>fixtures/bp01-working-tab-state.csv</code> says.</li>
+<li>Make the four daily checks on every row. <strong>Check:</strong> six rows may be answered; row 5 is held for STOP, row 7 for a name match
+(Ana again, now by email, so no STOP shows), row 9 because &ldquo;call me after 5&rdquo; is not a key, row 10 because the consent box is empty,
+and row 11 because its formula is missing, although Sam opted out two days earlier.</li>
+<li>Add customers to the Contact list. <strong>Check:</strong> five rows. Dana's second enquiry (row 4) adds no row; Chris (row 8) shares
+Dana's number but gets his own row, flagged, not merged.</li>
+<li>Enter the seven quotes in <code>fixtures/bp01-quotes.csv</code> and the replies in <code>fixtures/bp01-replies.csv</code>, day by day, replies
+first. <strong>Check:</strong> Sam's &ldquo;please stop&rdquo; on 4 November closes quote 0014 before its first follow-up; Priya's &ldquo;please
+stop&rdquo; on quote 0017 also closes her other open quote, 0015, so its 12 November follow-up is never sent.</li>
+<li><strong>Check:</strong> eight follow-ups in all, none more than three on one quote, each on the channel the customer used, and the dates
+match the walkthrough table below.</li>
+<li><strong>Check:</strong> the Do not contact tab has three lines, each with a name; Marketing is no for Sam and Priya; the monthly email list
+is Dana only.</li>
+<li>Turn off <em>Accepting responses</em>, try to submit, turn it back on. Write the date.</li>
+<li>Delete the test form and its sheet. <strong>Check:</strong> no made-up row is in the real sheet.</li>
+</ol>
+</section>
+
+<section class="wrap" aria-labelledby="walk">
+<h2 id="walk">Synthetic walkthrough: expected and actual</h2>
+<p>Rosa's Cleaning is made up. Eleven enquiries arrive over five days. They include a repeat from the same customer, a household sharing a
+number, a person already on the Do not contact list who writes in again by email, an answer that is not a phone number or email, an
+unticked consent box and a row with a missing formula. Seven quotes go out, and two customers reply &ldquo;please stop&rdquo;, one of them while
+she has two quotes open. The walkthrough makes the owner's decisions day by day, replies first, in the order they happen.</p>
+<p data-walk-result="BP01"><strong>16 of 16 checks give the expected value.</strong> Expected values were written by hand from the lessons before the walkthrough was run; actual values are computed by <code>walkthrough.py</code> from the made-up records in <code>fixtures/</code> when this page is built.</p><div class="scroll" role="region" tabindex="0" aria-label="Synthetic walkthrough, expected and actual"><table data-walk="BP01"><caption>Synthetic walkthrough, BP01</caption><thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Result</th></tr></thead><tbody><tr data-check="keys"><th scope="row">keys</th><td>5555550101; lee@example.com; 5555550108; 5555550101; 5555550112; priya@example.com; ana@example.com; 5555550101; llmeafter5; 5555550120; 5555550108</td><td>5555550101; lee@example.com; 5555550108; 5555550101; 5555550112; priya@example.com; ana@example.com; 5555550101; llmeafter5; 5555550120; 5555550108</td><td><span class="pass">Same</span></td></tr><tr data-check="earlier_enquiries"><th scope="row">earlier enquiries</th><td>0; 0; 0; 1; 0; 0; 0; 2; 0; 0; 1</td><td>0; 0; 0; 1; 0; 0; 0; 2; 0; 0; 1</td><td><span class="pass">Same</span></td></tr><tr data-check="decisions"><th scope="row">decisions</th><td>1 Dana K: reply; 2 Lee M: reply; 3 Sam R: reply; 4 Dana K: reply; 5 Ana T: hold: STOP; 6 Priya S: reply; 7 Ana T: hold: name on Do not contact; 8 Chris K: reply; 9 Jo P: hold: no valid key; 10 Kim L: hold: consent not ticked; 11 Sam R: hold: formulas missing (D)</td><td>1 Dana K: reply; 2 Lee M: reply; 3 Sam R: reply; 4 Dana K: reply; 5 Ana T: hold: STOP; 6 Priya S: reply; 7 Ana T: hold: name on Do not contact; 8 Chris K: reply; 9 Jo P: hold: no valid key; 10 Kim L: hold: consent not ticked; 11 Sam R: hold: formulas missing (D)</td><td><span class="pass">Same</span></td></tr><tr data-check="flags"><th scope="row">flags</th><td>4 Dana K: repeat enquiry from the same name: kept as its own enquiry; 8 Chris K: shares a key with Dana K: not merged</td><td>4 Dana K: repeat enquiry from the same name: kept as its own enquiry; 8 Chris K: shares a key with Dana K: not merged</td><td><span class="pass">Same</span></td></tr><tr data-check="stop_column_at_end"><th scope="row">stop column at end</th><td>3 Sam R; 5 Ana T; 6 Priya S</td><td>3 Sam R; 5 Ana T; 6 Priya S</td><td><span class="pass">Same</span></td></tr><tr data-check="contact_list"><th scope="row">contact list</th><td>Dana K; Lee M; Sam R; Priya S; Chris K</td><td>Dana K; Lee M; Sam R; Priya S; Chris K</td><td><span class="pass">Same</span></td></tr><tr data-check="every_quote_was_asked_for"><th scope="row">every quote was asked for</th><td>yes</td><td>yes</td><td><span class="pass">Same</span></td></tr><tr data-check="follow_ups"><th scope="row">follow ups</th><td>0012: 2026-11-04; 0013: 2026-11-05; 2026-11-10; 2026-11-17; 0014: none; 0015: 2026-11-09; 0016: none; 0017: none; 0018: 2026-11-10; 2026-11-13; 2026-11-20</td><td>0012: 2026-11-04; 0013: 2026-11-05; 2026-11-10; 2026-11-17; 0014: none; 0015: 2026-11-09; 0016: none; 0017: none; 0018: 2026-11-10; 2026-11-13; 2026-11-20</td><td><span class="pass">Same</span></td></tr><tr data-check="follow_up_channels"><th scope="row">follow up channels</th><td>0012: text; 0013: email; 0015: email; 0018: text</td><td>0012: text; 0013: email; 0015: email; 0018: text</td><td><span class="pass">Same</span></td></tr><tr data-check="endings"><th scope="row">endings</th><td>0012: accepted 2026-11-05; 0013: no reply after three; 0014: stopped 2026-11-04; 0015: stopped 2026-11-10 (opt-out on 0017); 0016: accepted 2026-11-06; 0017: stopped 2026-11-10; 0018: no reply after three</td><td>0014: stopped 2026-11-04; 0012: accepted 2026-11-05; 0016: accepted 2026-11-06; 0015: stopped 2026-11-10 (opt-out on 0017); 0017: stopped 2026-11-10; 0013: no reply after three; 0018: no reply after three</td><td><span class="pass">Same</span></td></tr><tr data-check="follow_ups_sent"><th scope="row">follow ups sent</th><td>8</td><td>8</td><td><span class="pass">Same</span></td></tr><tr data-check="most_follow_ups_on_one_quote"><th scope="row">most follow ups on one quote</th><td>3</td><td>3</td><td><span class="pass">Same</span></td></tr><tr data-check="follow_ups_blocked_at_sending"><th scope="row">follow ups blocked at sending</th><td>0</td><td>0</td><td><span class="pass">Same</span></td></tr><tr data-check="do_not_contact"><th scope="row">do not contact</th><td>5555550112 all 2026-10-20 Ana T; 5555550108 all 2026-11-04 Sam R; priya@example.com all 2026-11-10 Priya S</td><td>5555550112 all 2026-10-20 Ana T; 5555550108 all 2026-11-04 Sam R; priya@example.com all 2026-11-10 Priya S</td><td><span class="pass">Same</span></td></tr><tr data-check="marketing"><th scope="row">marketing</th><td>Dana K: yes; Lee M: unknown; Sam R: no; Priya S: no; Chris K: unknown</td><td>Dana K: yes; Lee M: unknown; Sam R: no; Priya S: no; Chris K: unknown</td><td><span class="pass">Same</span></td></tr><tr data-check="monthly_email_goes_to"><th scope="row">monthly email goes to</th><td>Dana K</td><td>Dana K</td><td><span class="pass">Same</span></td></tr></tbody></table></div>
+<p class="small">What this shows: AI5's four daily checks, GR2's one-row-per-customer rule without merging on the key alone, GR1's
+follow-up timing and the stop rule hand on correctly from stage to stage, including an opt-out that reaches a second open quote. What it does not show: that Google Forms and Google Sheets behave the same way, or that an owner keeps the daily routine.</p>
+</section>
+
+<section class="wrap" aria-labelledby="limits">
+<h2 id="limits">Limitations, and what must happen before it may be called tested</h2>
+<ul>
+<li>The key cannot tell that a phone number and an email belong to the same person, or that a household shares a number. The owner reads both rows.</li>
+<li>The follow-up rule counts working days as Monday to Friday and ignores public holidays.</li>
+<li>Whether a reply means stop is a person's judgement. The walkthrough recognises a few words only, and treats anything unclear as stop; the owner must read every reply.</li>
+<li>A name search finds only names typed the same way. A nickname or a misspelling needs the owner's eye.</li>
+<li>Rules on consent and on notifying people after a leak differ by state. This is not legal advice.</li>
+</ul>
+<p><strong>Still required:</strong> a person's walk-through of every step on Google Forms and Google Sheets; Impact running it on its own enquiries for
+the trial period the partners set, with the weekly record kept; an attorney's read of the consent wording and the quote wording; and the
+owner's approval of that revision. Until then it stays Draft blueprint, not yet tested on Impact.</p>
+</section>
+
+<section class="wrap" aria-labelledby="lessons">
+<h2 id="lessons">Linked Academy resources</h2>
+<ul class="lessons"><li data-lesson="AI5"><a href="../academy/#form-to-contact-list">Connect a form to your contact list</a> <small>AI5</small>. <span class="small">Drafted.</span></li><li data-lesson="GR2"><a href="../academy/#customer-contact-list">A simple contact list of every customer</a> <small>GR2</small>. <span class="small">Drafted 2026-12-04; revised after ChatGPT review and AI-simulated professional and owner reviews, which are not human or professional validation.</span></li><li data-lesson="OP2"><a href="../academy/#quote-template">A quote template</a> <small>OP2</small>. <span class="small">Drafted.</span></li><li data-lesson="GR1"><a href="../academy/#follow-up-quotes">Follow up on open quotes</a> <small>GR1</small>. <span class="small">Drafted 2026-12-04; revised after ChatGPT review and AI-simulated professional and owner reviews, which are not human or professional validation.</span></li><li data-lesson="AI2"><a href="../academy/#what-to-automate-first">Decide what to automate first</a> <small>AI2</small>. <span class="small">Drafted.</span></li><li data-lesson="AI6"><a href="../academy/#monitor-automations">Check what an automation is doing</a> <small>AI6</small>. <span class="small">Drafted.</span></li></ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Not an offer and not advice. Blueprints are counted separately from the Academy guides. Built from made-up records on December 4, 2026.</p>
+</div></footer>
+</body>
+</html>

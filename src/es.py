@@ -75,6 +75,7 @@ TEXT = {
     ": none has been checked by a professional or tested by a business owner yet, so they are not legal, tax or financial advice. Each guide says what has been checked.":
         ": ningún profesional las ha revisado ni ningún dueño de negocio las ha probado todavía, así que no son asesoría legal, fiscal ni financiera. Cada guía dice qué se ha revisado. Por ahora las guías están solo en inglés.",
     "Open the Academy": "Abrir la Academia (en inglés)",
+    "See the draft Blueprints": "Ver los Planos en borrador (en inglés)",
     "Step-by-step guides to everyday business tasks.": "Guías paso a paso para las tareas diarias de un negocio.",
     "Prompts": "Instrucciones para IA",
     "Prompts for writing, replying and planning with AI tools.": "Instrucciones para escribir, responder y planear con herramientas de IA.",

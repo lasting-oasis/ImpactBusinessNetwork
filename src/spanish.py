@@ -112,7 +112,7 @@ def _swap_tag(tag, page):
         k = _key(htmllib.unescape(value))
         if (name in ATTRS or (name == "content" and 'name="description"' in tag)) and k in es.TEXT:
             return f' {name}="{htmllib.escape(es.TEXT[k], quote=True)}"'
-        if name == "href" and not re.match(r"(#|[a-z]+:|//|\.\./)", value) and value.startswith("academy/"):
+        if name == "href" and not re.match(r"(#|[a-z]+:|//|\.\./)", value) and value.startswith(("academy/", "blueprints/")):
             return f' href="../{value}"'
         return m.group(0)
     if tag.lower().startswith("<html"):
