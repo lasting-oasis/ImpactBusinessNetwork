@@ -26,6 +26,8 @@ button,input,textarea{font:inherit;color:inherit}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
 .brand{font-size:1.375rem;text-decoration:none}
 .head a.back{font-weight:600;font-size:.9375rem}
+.head .tools{display:flex;gap:1.25rem;align-items:center}
+.head a.lang{font-weight:700;font-size:.9375rem}
 main{padding-block:2rem 4rem}
 h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
 .lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
@@ -76,7 +78,7 @@ label{font-size:.875rem;font-weight:700}
 </style>
 </head>
 <body>
-<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><a class="back" href="./">Back to the site</a></div></header>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><span class="tools"><a class="lang" data-lang-switch href="es/directory.html" hreflang="es" lang="es">Español</a><a class="back" href="./">Back to the site</a></span></div></header>
 <main class="wrap" id="app" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" data-google="" data-page="directory">
 <section>
   <h1 class="d">Member directory</h1>
@@ -94,6 +96,7 @@ var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||''
 function $(i){return document.getElementById(i);}
 function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
 function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+var L10N={};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
 var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
 var KEY='ibn-session';
@@ -138,7 +141,7 @@ function referForm(m,kind){
     go.disabled=true;go.textContent='Sending…';
     api('/refer',{method:'POST',body:body}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}
       f.textContent='';f.appendChild(el('p',null,'Sent ('+r.b.id+'). '+m.business+' has your details and will get in touch.'));})
-    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});});
+    .catch(function(x){err.textContent=TL(x&&x.message)||'That did not go through. Try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});});
   return f;
 }
 function cardFor(m){
@@ -168,7 +171,7 @@ function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textConte
 $('q').addEventListener('input',function(){ONLY='';SRC='directory';draw();});
 $('codefind').addEventListener('submit',function(e){e.preventDefault();var c=$('code').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
   if(!c){return;}if(PREVIEW){$('d-msg').textContent='This is a made-up example.';return;}
-  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=r.b.error||'No member has that code.';return;}
+  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=TL(r.b.error)||'No member has that code.';return;}
     ONLY=r.b.member.id;SRC='directory';draw();$('d-msg').insertBefore(document.createTextNode('Code '+c+' belongs to '+r.b.member.business+'. '),$('d-msg').firstChild);});});
 if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',email:'rosa@example.com'},
   {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Heating and air',area:'Example Town',about:'Repairs and tune-ups.',phone:'555-555-0102'}];
@@ -176,8 +179,9 @@ if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area
 else if(!RELAY){$('d-msg').textContent='The directory opens with the Network.';}
 else{(sess()?api('/api/profile').then(function(r){ME=r.b&&r.b.member;},function(){}):Promise.resolve()).then(function(){
   return api('/api/directory');}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}ALL=r.b.members;draw();})
-  .catch(function(x){$('d-msg').textContent=(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
+  .catch(function(x){$('d-msg').textContent=TL(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
 
+document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});
 </script>
 </body>
 </html>

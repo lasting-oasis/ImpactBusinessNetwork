@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Directorio de miembros · Impact Business Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#FFF;--mist:#DCE3F8;--pop:#FFDB1F;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:52rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-size:1.375rem;text-decoration:none}
+.head a.back{font-weight:600;font-size:.9375rem}
+.head .tools{display:flex;gap:1.25rem;align-items:center}
+.head a.lang{font-weight:700;font-size:.9375rem}
+main{padding-block:2rem 4rem}
+h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
+.lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
+.card{margin-top:1.75rem;padding:1.5rem 1.25rem;background:var(--sheet);color:var(--ink);border:3px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink)}
+.card h2{font-size:1.75rem;line-height:1;margin-bottom:.75rem}
+.now b{display:block;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95;color:var(--paper)}
+.now span{font-weight:600;color:var(--ink-soft)}
+.stops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.3rem;margin-top:1.25rem}
+.stops li{font-size:.8125rem;font-weight:700;line-height:1.15;padding-top:.6rem;border-top:.45rem solid var(--mist);color:var(--ink-soft)}
+.stops li.done{border-top-color:var(--ink);color:var(--ink)}
+.stops li.cur{border-top-color:var(--paper);color:var(--paper)}
+@media(max-width:34rem){.stops{grid-template-columns:1fr}.stops li{padding:.35rem 0 .35rem .7rem;border-top:0;border-left:.45rem solid var(--mist)}
+  .stops li.done{border-left-color:var(--ink)}.stops li.cur{border-left-color:var(--paper)}}
+.list li{padding:.55rem 0;border-top:1px solid var(--mist)}
+.list li:first-child{border-top:0}
+.when{display:block;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.step.ok::before{content:"\2713  ";font-weight:800}
+.step::before{content:"\25CB  "}
+.proof{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--mist)}
+.proof:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:3px solid var(--ink);background:var(--pop);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.quiet{background:var(--sheet)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.inp{width:100%;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
+label{font-size:.875rem;font-weight:700}
+.field{display:grid;gap:.35rem}
+.err{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
+.hint{font-size:.9375rem;color:var(--ink-soft)}
+.foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+.net-h{margin-top:3rem;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95}
+.grid2{display:grid;gap:.8rem}@media(min-width:40rem){.grid2{grid-template-columns:1fr 1fr}}
+.checks{display:grid;gap:.45rem;margin-top:1rem}.checks label,.tick{font-weight:600;font-size:.9375rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:1rem 0}
+.tally li{display:grid;border-top:.45rem solid var(--ink);padding-top:.4rem;font-weight:700;font-size:.875rem}
+.tally b{font-size:2.5rem;line-height:1;color:var(--paper)}
+.month{width:auto}
+.search{margin-top:1.5rem;max-width:30rem}
+.dir{display:grid;gap:0}
+.dir .meta{font-weight:700;color:var(--paper);margin-bottom:.5rem}
+.dir .contact{margin:.6rem 0;font-weight:600}
+.refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.share .inp{flex:1 1 16rem}
+.code{font-size:1.5rem;letter-spacing:.04em;color:var(--paper)}
+.codefind{margin-top:1rem;align-items:end}.codefind .field{flex:0 1 14rem}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><span class="tools"><a class="lang" data-lang-switch href="../directory.html" hreflang="en" lang="en">English</a><a class="back" href="./">Volver al sitio</a></span></div></header>
+<main class="wrap" id="app" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" data-google="" data-page="directory">
+<section>
+  <h1 class="d">Directorio de miembros</h1>
+  <p class="lede">Negocios de Impact Business Network. Cada anuncio lo pidió su dueño y lo revisó un socio. <a href="account.html">Anuncie su negocio</a>.</p>
+  <div class="field search"><label for="q">Buscar por oficio, ciudad o nombre</label><input class="inp" id="q" type="search" autocomplete="off"></div>
+  <form class="row codefind" id="codefind" novalidate><div class="field"><label for="code">¿Tiene el código de un miembro?</label><input class="inp" id="code" maxlength="12" autocapitalize="characters" autocomplete="off"></div><button class="btn quiet" type="submit">Encontrarlo</button></form>
+  <p class="lede" id="d-msg" role="status"></p>
+  <ul class="dir" id="dir"></ul>
+</section>
+</main>
+<script>
+
+var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||'').replace(/\/$/,''),
+    GOOGLE=app.getAttribute('data-google')||'',PREVIEW=/[?&]preview\b/.test(location.search);
+function $(i){return document.getElementById(i);}
+function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('es-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+var L10N={"exact": {"Request received": "Solicitud recibida", "Being reviewed": "En revisión", "Welcome to the Network": "Bienvenido a la Red", "Quote sent": "Cotización enviada", "First month billed": "Primer mes cobrado", "Setting up": "Configurando", "Your review": "Su revisión", "Live": "Activo", "A partner is looking at your request": "Un socio está revisando su solicitud", "Welcome to the Network. A partner will be in touch about next steps.": "Bienvenido a la Red. Un socio se comunicará con usted sobre los siguientes pasos.", "We're not able to accept this request right now. Thank you for your interest in the Network.": "En este momento no podemos aceptar esta solicitud. Gracias por su interés en la Red.", "Your service is live. The work now happens every month.": "Su servicio está activo. El trabajo ahora se hace cada mes.", "A website must start with https://": "Un sitio web debe empezar con https://", "Add an email or a phone number so we can reply.": "Agregue un correo electrónico o un número de teléfono para que podamos responderle.", "Add the customer's name.": "Agregue el nombre del cliente.", "Add your name and an email or phone number so they can reach you.": "Agregue su nombre y un correo electrónico o teléfono para que puedan contactarlo.", "Add your name and your business's name.": "Agregue su nombre y el nombre de su negocio.", "Add your name.": "Agregue su nombre.", "Check the email address, such as name@example.com.": "Revise el correo electrónico, como nombre@example.com.", "Check the email address.": "Revise el correo electrónico.", "Choose Growing or Run.": "Elija Growing o Run.", "Choose whether this is a question or a call request.": "Elija si es una pregunta o una solicitud de llamada.", "Email sign-in isn't switched on yet. Use Google, or try again later.": "La entrada por correo todavía no está activada. Use Google, o inténtelo más tarde.", "Enter an email address, such as name@example.com.": "Escriba un correo electrónico, como nombre@example.com.", "Google sign-in didn't go through. Try again.": "La entrada con Google no se pudo completar. Inténtelo de nuevo.", "Google sign-in isn't available.": "La entrada con Google no está disponible.", "No member has that code.": "Ningún miembro tiene ese código.", "Please tick the box to agree that we keep these details to answer your request.": "Marque la casilla para aceptar que guardemos estos datos para responder a su solicitud.", "Save your profile first.": "Primero guarde su perfil.", "Sign in as a listed member to suggest working together.": "Entre como miembro del directorio para proponer trabajar juntos.", "Sign in first.": "Primero entre a su cuenta.", "Something went wrong. Try again in a minute.": "Algo salió mal. Inténtelo de nuevo en un minuto.", "Tell us what should change.": "Díganos qué debe cambiar.", "That code has expired. Ask for a new one.": "Ese código venció. Pida uno nuevo.", "That code isn't right. Check the email and try again.": "Ese código no es correcto. Revise el correo e inténtelo de nuevo.", "That member isn't in the directory.": "Ese miembro no está en el directorio.", "That referral isn't yours.": "Ese referido no es suyo.", "That tracker link isn't valid.": "Ese enlace de seguimiento no es válido.", "That version isn't on this request.": "Esa versión no está en esta solicitud.", "There's a newer version. Please look at that one.": "Hay una versión más nueva. Revise esa, por favor.", "This is not open yet. Thank you for your interest: please check back soon.": "Esto todavía no está abierto. Gracias por su interés: vuelva pronto.", "Tick the box to agree that we pass your details to this business.": "Marque la casilla para aceptar que pasemos sus datos a este negocio.", "Tick the box to agree to your profile being shown in the directory.": "Marque la casilla para aceptar que su perfil se muestre en el directorio.", "Too many at once. Try again in an hour.": "Demasiados a la vez. Inténtelo de nuevo en una hora.", "Too many changes. Try again in an hour.": "Demasiados cambios. Inténtelo de nuevo en una hora.", "Too many codes asked for. Wait a while, or sign in with Google.": "Se pidieron demasiados códigos. Espere un rato, o entre con Google.", "Too many from here. Try again in an hour.": "Demasiados desde aquí. Inténtelo de nuevo en una hora.", "Too many messages from here. Try again in an hour.": "Demasiados mensajes desde aquí. Inténtelo de nuevo en una hora.", "Too many requests from here. Try again in an hour.": "Demasiadas solicitudes desde aquí. Inténtelo de nuevo en una hora.", "Too many tries. Ask for a new code.": "Demasiados intentos. Pida un código nuevo.", "We already have your answer on this version.": "Ya tenemos su respuesta sobre esta versión.", "We couldn't send the code just now. Try again in a minute, or use Google.": "No pudimos enviar el código en este momento. Inténtelo en un minuto, o use Google.", "You can't send this to yourself.": "No puede enviarse esto a sí mismo.", "Bad request.": "Solicitud no válida."}, "patterns": [["^Done: (.+)$", "Hecho: {1}"], ["^Version (\\d+) of (.+) is ready for your review$", "La versión {1} de {2} está lista para su revisión"], ["^You approved version (\\d+) of (.+)$", "Usted aprobó la versión {1} de {2}"], ["^You asked for changes to version (\\d+) of (.+)$", "Usted pidió cambios a la versión {1} de {2}"]]};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
+var KIND={join:'Unirse a la Red',growing:'Growing',run:'Run'};
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('es-US',{month:'short',day:'numeric',year:'numeric'});}
+var STATUS={waiting:'Esperando su respuesta',confirmed:'Confirmado',declined:'No es un cliente'};
+var SOURCE={directory:'desde el directorio',link:'desde su enlace',code:'dio su código'};
+
+var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
+  stages:['Solicitud recibida','Cotización enviada','Primer mes cobrado','Configurando','Su revisión','Activo'],
+  quote:{text:'Como acordamos en la llamada.'},
+  steps:[{label:'Mensaje para llamadas perdidas configurado',done:true},{label:'Página de reservas',done:false}],
+  proofs:[{step:'s2',v:1,label:'Página de reservas',status:'waiting',latest:true,file:''}],delivery:[],
+  events:[{at:'2026-12-01T15:00:00Z',text:'Solicitud recibida'},{at:'2026-12-02T10:00:00Z',text:'Cotización enviada'},
+          {at:'2026-12-02T16:00:00Z',text:'Primer mes cobrado'},{at:'2026-12-03T11:00:00Z',text:'Hecho: mensaje para llamadas perdidas configurado'},
+          {at:'2026-12-04T09:00:00Z',text:'La versión 1 de la página de reservas está lista para su revisión'}]};
+
+var ALL=[],ME=null,ONLY='',SRC='directory',PAR=new URLSearchParams(location.search);
+if(/^M-[A-Z0-9]{6}$/.test(PAR.get('m')||'')){ONLY=PAR.get('m');SRC='link';}
+function referForm(m,kind){
+  var f=el('form','refer');f.noValidate=true;
+  var teamup=kind==='teamup';
+  f.appendChild(el('p','hint',teamup?'Proponga un trabajo o una idea para hacer juntos. Verán el nombre de su negocio y su correo electrónico.':
+    'Cuéntele a '+m.business+' sobre un trabajo. Le pasamos su nombre y su contacto solo a ese negocio, para que se comunique con usted.'));
+  var fields=teamup?[['job','Lo que tiene en mente','textarea']]:[['name','Su nombre','input'],['contact','Su correo electrónico o teléfono','input'],['job','Qué necesita que se haga','textarea']];
+  var got={};fields.forEach(function(x){var d=el('div','field'),l=el('label',null,x[1]),i=el(x[2],'inp');i.id='r-'+x[0]+'-'+m.id;l.htmlFor=i.id;i.maxLength=x[0]==='job'?1000:254;
+    if(x[2]==='textarea'){i.rows=3;}d.appendChild(l);d.appendChild(i);f.appendChild(d);got[x[0]]=i;});
+  var ok=el('input');ok.type='checkbox';ok.id='r-ok-'+m.id;var lab=el('label','tick');lab.htmlFor=ok.id;lab.appendChild(ok);
+  lab.appendChild(document.createTextNode(teamup?' Acepto que la Red le pase el nombre de mi negocio y mi correo electrónico.':' Acepto que la Red le pase mi nombre y mi contacto a este negocio.'));f.appendChild(lab);
+  var hp=el('input');hp.type='text';hp.tabIndex=-1;hp.autocomplete='off';hp.className='hp';hp.setAttribute('aria-hidden','true');f.appendChild(hp);
+  var err=el('p','err');err.setAttribute('role','alert');err.hidden=true;f.appendChild(err);
+  var go=el('button','btn',teamup?'Enviar':'Enviar a '+m.business);go.type='submit';f.appendChild(go);
+  f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
+    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim(),source:SRC};
+    if(!teamup){body.name=got.name.value.trim();body.contact=got.contact.value.trim();
+      if(!body.name||!body.contact){err.textContent='Agregue su nombre y un correo electrónico o número de teléfono.';err.hidden=false;return;}}
+    if(!body.consent){err.textContent='Marque la casilla para que podamos pasar sus datos.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Enviando…';
+    api('/refer',{method:'POST',body:body}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}
+      f.textContent='';f.appendChild(el('p',null,'Enviado ('+r.b.id+'). '+m.business+' tiene sus datos y se comunicará con usted.'));})
+    .catch(function(x){err.textContent=TL(x&&x.message)||'Eso no se pudo completar. Inténtelo de nuevo.';err.hidden=false;go.disabled=false;go.textContent='Enviar';});});
+  return f;
+}
+function cardFor(m){
+  var li=el('li','card');li.appendChild(el('h2','d',m.business));
+  li.appendChild(el('p','meta',[m.trade,m.area].filter(Boolean).join(', ')));
+  if(m.about){li.appendChild(el('p',null,m.about));}
+  var c=el('p','contact');
+  if(m.email){var a=el('a',null,m.email);a.href='mailto:'+m.email;c.appendChild(a);}
+  if(m.phone){if(c.childNodes.length){c.appendChild(document.createTextNode('  ·  '));}var t=el('a',null,m.phone);t.href='tel:'+m.phone.replace(/[^\d+]/g,'');c.appendChild(t);}
+  if(/^https:\/\//.test(m.site||'')){if(c.childNodes.length){c.appendChild(document.createTextNode('  ·  '));}var w=el('a',null,'Sitio web');w.href=m.site;w.rel='noopener nofollow';c.appendChild(w);}
+  if(c.childNodes.length){li.appendChild(c);}
+  var row=el('div','row'),slot=el('div');
+  var b1=el('button','btn','Envíele un trabajo');b1.type='button';b1.onclick=function(){slot.textContent='';slot.appendChild(referForm(m,'customer'));};row.appendChild(b1);
+  if(ME&&ME.live&&ME.id!==m.id){var b2=el('button','btn quiet','Proponer trabajar juntos');b2.type='button';
+    b2.onclick=function(){slot.textContent='';slot.appendChild(referForm(m,'teamup'));};row.appendChild(b2);}
+  li.appendChild(row);li.appendChild(slot);return li;
+}
+function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textContent='';
+  if(ONLY){var one=ALL.filter(function(m){return m.id===ONLY;});
+    if(one.length){$('d-msg').textContent='';var c=cardFor(one[0]);ul.appendChild(c);c.querySelector('.btn').click();
+      var all=el('a',null,'Ver todos los negocios del directorio');all.href='directory.html';$('d-msg').appendChild(all);return;}
+    ONLY='';SRC='directory';}
+  var hits=ALL.filter(function(m){return !q||[m.business,m.trade,m.area,m.about].join(' ').toLowerCase().indexOf(q)>=0;});
+  $('d-msg').textContent=!ALL.length?'Todavía no hay negocios en el directorio. Sea el primero: entre en la página de su cuenta y llene su perfil.':
+    (hits.length?hits.length+' de '+ALL.length+' negocios':'Nada coincide. Pruebe con otra palabra.');
+  hits.forEach(function(m){ul.appendChild(cardFor(m));});}
+$('q').addEventListener('input',function(){ONLY='';SRC='directory';draw();});
+$('codefind').addEventListener('submit',function(e){e.preventDefault();var c=$('code').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  if(!c){return;}if(PREVIEW){$('d-msg').textContent='Este es un ejemplo inventado.';return;}
+  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=TL(r.b.error)||'Ningún miembro tiene ese código.';return;}
+    ONLY=r.b.member.id;SRC='directory';draw();$('d-msg').insertBefore(document.createTextNode('El código '+c+' es de '+r.b.member.business+'. '),$('d-msg').firstChild);});});
+if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Limpieza',area:'Pueblo Ejemplo',about:'Casas y oficinas pequeñas.',email:'rosa@example.com'},
+  {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Calefacción y aire acondicionado',area:'Pueblo Ejemplo',about:'Reparaciones y mantenimiento.',phone:'555-555-0102'}];
+  $('d-msg').textContent='';draw();$('d-msg').textContent='Ejemplo inventado. Estos negocios no son reales.';}
+else if(!RELAY){$('d-msg').textContent='El directorio abre con la Red.';}
+else{(sess()?api('/api/profile').then(function(r){ME=r.b&&r.b.member;},function(){}):Promise.resolve()).then(function(){
+  return api('/api/directory');}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}ALL=r.b.members;draw();})
+  .catch(function(x){$('d-msg').textContent=TL(x&&x.message)||'No pudimos comunicarnos con la Red en este momento. Inténtelo de nuevo en un minuto.';});}
+
+document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});
+</script>
+</body>
+</html>

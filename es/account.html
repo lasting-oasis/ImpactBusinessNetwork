@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Su cuenta · Impact Business Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#FFF;--mist:#DCE3F8;--pop:#FFDB1F;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:52rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-size:1.375rem;text-decoration:none}
+.head a.back{font-weight:600;font-size:.9375rem}
+.head .tools{display:flex;gap:1.25rem;align-items:center}
+.head a.lang{font-weight:700;font-size:.9375rem}
+main{padding-block:2rem 4rem}
+h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
+.lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
+.card{margin-top:1.75rem;padding:1.5rem 1.25rem;background:var(--sheet);color:var(--ink);border:3px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink)}
+.card h2{font-size:1.75rem;line-height:1;margin-bottom:.75rem}
+.now b{display:block;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95;color:var(--paper)}
+.now span{font-weight:600;color:var(--ink-soft)}
+.stops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.3rem;margin-top:1.25rem}
+.stops li{font-size:.8125rem;font-weight:700;line-height:1.15;padding-top:.6rem;border-top:.45rem solid var(--mist);color:var(--ink-soft)}
+.stops li.done{border-top-color:var(--ink);color:var(--ink)}
+.stops li.cur{border-top-color:var(--paper);color:var(--paper)}
+@media(max-width:34rem){.stops{grid-template-columns:1fr}.stops li{padding:.35rem 0 .35rem .7rem;border-top:0;border-left:.45rem solid var(--mist)}
+  .stops li.done{border-left-color:var(--ink)}.stops li.cur{border-left-color:var(--paper)}}
+.list li{padding:.55rem 0;border-top:1px solid var(--mist)}
+.list li:first-child{border-top:0}
+.when{display:block;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.step.ok::before{content:"\2713  ";font-weight:800}
+.step::before{content:"\25CB  "}
+.proof{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--mist)}
+.proof:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:3px solid var(--ink);background:var(--pop);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.quiet{background:var(--sheet)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.inp{width:100%;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
+label{font-size:.875rem;font-weight:700}
+.field{display:grid;gap:.35rem}
+.err{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
+.hint{font-size:.9375rem;color:var(--ink-soft)}
+.foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+.net-h{margin-top:3rem;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95}
+.grid2{display:grid;gap:.8rem}@media(min-width:40rem){.grid2{grid-template-columns:1fr 1fr}}
+.checks{display:grid;gap:.45rem;margin-top:1rem}.checks label,.tick{font-weight:600;font-size:.9375rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:1rem 0}
+.tally li{display:grid;border-top:.45rem solid var(--ink);padding-top:.4rem;font-weight:700;font-size:.875rem}
+.tally b{font-size:2.5rem;line-height:1;color:var(--paper)}
+.month{width:auto}
+.search{margin-top:1.5rem;max-width:30rem}
+.dir{display:grid;gap:0}
+.dir .meta{font-weight:700;color:var(--paper);margin-bottom:.5rem}
+.dir .contact{margin:.6rem 0;font-weight:600}
+.refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.share .inp{flex:1 1 16rem}
+.code{font-size:1.5rem;letter-spacing:.04em;color:var(--paper)}
+.codefind{margin-top:1rem;align-items:end}.codefind .field{flex:0 1 14rem}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><span class="tools"><a class="lang" data-lang-switch href="../account.html" hreflang="en" lang="en">English</a><a class="back" href="./">Volver al sitio</a></span></div></header>
+<main class="wrap" id="app" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" data-google="" data-page="account">
+<section id="closed" hidden>
+  <h1 class="d">Su cuenta todavía no está abierta</h1>
+  <p class="lede">Cuando la Red abra, usted entra aquí con su correo electrónico para seguir cada solicitud que haya enviado. <a href="account.html?preview">Ver un ejemplo inventado</a>.</p>
+</section>
+<section id="signin" hidden>
+  <h1 class="d">Entrar</h1>
+  <p class="lede">Use el correo electrónico que nos dio. Le enviamos un código de seis dígitos (en inglés): no hay contraseña que recordar.</p>
+  <form class="card" id="ask" novalidate>
+    <div class="field"><label for="email">Correo electrónico</label>
+    <input class="inp" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></div>
+    <p class="err" id="ask-err" role="alert" hidden></p>
+    <div class="row" style="margin-top:1rem"><button class="btn" id="ask-go" type="submit">Envíenme un código</button><span id="google"></span></div>
+  </form>
+  <form class="card" id="code-form" hidden novalidate>
+    <p>Enviamos un código a <b id="to"></b>. Sirve una sola vez, durante 10 minutos.</p>
+    <div class="field" style="margin-top:.8rem"><label for="code">Código de seis dígitos</label>
+    <input class="inp" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+    <p class="err" id="code-err" role="alert" hidden></p>
+    <div class="row" style="margin-top:1rem"><button class="btn" id="code-go" type="submit">Entrar</button><button class="btn quiet" id="again" type="button">Usar otro correo electrónico</button></div>
+  </form>
+</section>
+<section id="mine" hidden>
+  <p class="tag" id="sample" hidden>Ejemplo inventado. Nada aquí es una cuenta real.</p>
+  <h1 class="d" id="hi"></h1>
+  <p class="lede"><span id="who"></span> <button class="btn quiet" id="out" type="button">Salir</button></p>
+  <ul id="list"></ul>
+  <p class="lede" id="none" hidden>Todavía no se ha enviado nada con este correo electrónico.</p>
+  <div id="net" hidden>
+    <h2 class="d net-h">Su lugar en la red</h2>
+    <form class="card" id="prof" novalidate>
+      <h2 class="d">Su perfil en el directorio</h2>
+      <p class="hint" id="prof-state"></p>
+      <div class="grid2">
+        <div class="field"><label for="p-name">Su nombre</label><input class="inp" id="p-name" maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="p-biz">Nombre del negocio</label><input class="inp" id="p-biz" maxlength="120" autocomplete="organization"></div>
+        <div class="field"><label for="p-trade">Oficio</label><input class="inp" id="p-trade" maxlength="60"></div>
+        <div class="field"><label for="p-area">Ciudad o zona que atiende</label><input class="inp" id="p-area" maxlength="80"></div>
+        <div class="field"><label for="p-phone">Teléfono <span class="hint">(opcional)</span></label><input class="inp" id="p-phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="field"><label for="p-site">Sitio web <span class="hint">(opcional, https://)</span></label><input class="inp" id="p-site" type="url" maxlength="200"></div>
+      </div>
+      <div class="field" style="margin-top:.8rem"><label for="p-about">Lo que hace, en una o dos frases</label><textarea class="inp" id="p-about" rows="3" maxlength="500"></textarea></div>
+      <div class="checks">
+        <label><input type="checkbox" id="p-se"> Mostrar mi correo electrónico en el directorio</label>
+        <label><input type="checkbox" id="p-sp"> Mostrar mi número de teléfono en el directorio</label>
+        <label><input type="checkbox" id="p-listed"> Anunciar mi negocio en el directorio público</label>
+        <label><input type="checkbox" id="p-ok"> Acepto que estos datos se muestren públicamente en el directorio. Puedo quitarlos aquí en cualquier momento.</label>
+      </div>
+      <p class="err" id="prof-err" role="alert" hidden></p>
+      <div class="row" style="margin-top:1rem"><button class="btn" id="prof-go" type="submit">Guardar mi perfil</button><a class="btn quiet" href="directory.html">Ver el directorio</a></div>
+    </form>
+    <div class="card" id="got-box">
+      <h2 class="d">Enviado a usted</h2>
+      <p class="hint" id="got-none">Nada todavía. Los clientes y los miembros lo contactan desde su anuncio en el directorio.</p>
+      <ul class="list" id="got"></ul>
+      <p class="err" id="got-err" role="alert" hidden></p>
+    </div>
+    <div class="card" id="share-box" hidden>
+      <h2 class="d">Su enlace y su código</h2>
+      <p>Comparta su enlace donde sea: un mensaje de texto, sus redes sociales, un volante. Un cliente que lo abre llega a su anuncio, y lo que le envíe por ahí se marca como de su enlace.</p>
+      <div class="row share"><input class="inp" id="my-link" readonly aria-label="Su enlace personal"><button class="btn" id="copy-link" type="button">Copiar enlace</button></div>
+      <p style="margin-top:1rem">Su código es <b class="code d" id="my-code"></b>. Póngalo en tarjetas, volantes y en su camioneta. Cuando un cliente le diga el código, anótelo aquí para que cuente.</p>
+      <form id="code-log" class="grid2" novalidate style="margin-top:.8rem">
+        <div class="field"><label for="c-name">Nombre del cliente</label><input class="inp" id="c-name" maxlength="80"></div>
+        <div class="field"><label for="c-contact">Su correo electrónico o teléfono <span class="hint">(opcional)</span></label><input class="inp" id="c-contact" maxlength="254"></div>
+        <div class="field" style="grid-column:1/-1"><label for="c-job">El trabajo <span class="hint">(opcional)</span></label><input class="inp" id="c-job" maxlength="1000"></div>
+        <p class="err" id="c-err" role="alert" hidden style="grid-column:1/-1"></p>
+        <div class="row" style="grid-column:1/-1"><button class="btn" id="c-go" type="submit">Anotar un cliente que dio mi código</button><span class="hint" id="c-done" role="status"></span></div>
+      </form>
+    </div>
+    <div class="card" id="sent-box" hidden>
+      <h2 class="d">Enviado por usted</h2>
+      <ul class="list" id="sent"></ul>
+    </div>
+    <div class="card" id="stmt-box">
+      <h2 class="d">Su estado de cuenta</h2>
+      <div class="row"><label for="month">Mes</label><input class="inp month" id="month" type="month"></div>
+      <ul class="tally" id="tally"></ul>
+      <p class="hint" id="by-source"></p>
+      <p class="hint">Un cliente potencial confirmado es un cliente que la red le envió y que usted confirmó que se comunicó: desde el directorio, desde su enlace, o uno que usted anotó porque dio su código. Nada se cuenta en dinero. Cada línea de abajo es un registro, con su número.</p>
+      <ul class="list" id="lines"></ul>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+
+var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||'').replace(/\/$/,''),
+    GOOGLE=app.getAttribute('data-google')||'',PREVIEW=/[?&]preview\b/.test(location.search);
+function $(i){return document.getElementById(i);}
+function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('es-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+var L10N={"exact": {"Request received": "Solicitud recibida", "Being reviewed": "En revisión", "Welcome to the Network": "Bienvenido a la Red", "Quote sent": "Cotización enviada", "First month billed": "Primer mes cobrado", "Setting up": "Configurando", "Your review": "Su revisión", "Live": "Activo", "A partner is looking at your request": "Un socio está revisando su solicitud", "Welcome to the Network. A partner will be in touch about next steps.": "Bienvenido a la Red. Un socio se comunicará con usted sobre los siguientes pasos.", "We're not able to accept this request right now. Thank you for your interest in the Network.": "En este momento no podemos aceptar esta solicitud. Gracias por su interés en la Red.", "Your service is live. The work now happens every month.": "Su servicio está activo. El trabajo ahora se hace cada mes.", "A website must start with https://": "Un sitio web debe empezar con https://", "Add an email or a phone number so we can reply.": "Agregue un correo electrónico o un número de teléfono para que podamos responderle.", "Add the customer's name.": "Agregue el nombre del cliente.", "Add your name and an email or phone number so they can reach you.": "Agregue su nombre y un correo electrónico o teléfono para que puedan contactarlo.", "Add your name and your business's name.": "Agregue su nombre y el nombre de su negocio.", "Add your name.": "Agregue su nombre.", "Check the email address, such as name@example.com.": "Revise el correo electrónico, como nombre@example.com.", "Check the email address.": "Revise el correo electrónico.", "Choose Growing or Run.": "Elija Growing o Run.", "Choose whether this is a question or a call request.": "Elija si es una pregunta o una solicitud de llamada.", "Email sign-in isn't switched on yet. Use Google, or try again later.": "La entrada por correo todavía no está activada. Use Google, o inténtelo más tarde.", "Enter an email address, such as name@example.com.": "Escriba un correo electrónico, como nombre@example.com.", "Google sign-in didn't go through. Try again.": "La entrada con Google no se pudo completar. Inténtelo de nuevo.", "Google sign-in isn't available.": "La entrada con Google no está disponible.", "No member has that code.": "Ningún miembro tiene ese código.", "Please tick the box to agree that we keep these details to answer your request.": "Marque la casilla para aceptar que guardemos estos datos para responder a su solicitud.", "Save your profile first.": "Primero guarde su perfil.", "Sign in as a listed member to suggest working together.": "Entre como miembro del directorio para proponer trabajar juntos.", "Sign in first.": "Primero entre a su cuenta.", "Something went wrong. Try again in a minute.": "Algo salió mal. Inténtelo de nuevo en un minuto.", "Tell us what should change.": "Díganos qué debe cambiar.", "That code has expired. Ask for a new one.": "Ese código venció. Pida uno nuevo.", "That code isn't right. Check the email and try again.": "Ese código no es correcto. Revise el correo e inténtelo de nuevo.", "That member isn't in the directory.": "Ese miembro no está en el directorio.", "That referral isn't yours.": "Ese referido no es suyo.", "That tracker link isn't valid.": "Ese enlace de seguimiento no es válido.", "That version isn't on this request.": "Esa versión no está en esta solicitud.", "There's a newer version. Please look at that one.": "Hay una versión más nueva. Revise esa, por favor.", "This is not open yet. Thank you for your interest: please check back soon.": "Esto todavía no está abierto. Gracias por su interés: vuelva pronto.", "Tick the box to agree that we pass your details to this business.": "Marque la casilla para aceptar que pasemos sus datos a este negocio.", "Tick the box to agree to your profile being shown in the directory.": "Marque la casilla para aceptar que su perfil se muestre en el directorio.", "Too many at once. Try again in an hour.": "Demasiados a la vez. Inténtelo de nuevo en una hora.", "Too many changes. Try again in an hour.": "Demasiados cambios. Inténtelo de nuevo en una hora.", "Too many codes asked for. Wait a while, or sign in with Google.": "Se pidieron demasiados códigos. Espere un rato, o entre con Google.", "Too many from here. Try again in an hour.": "Demasiados desde aquí. Inténtelo de nuevo en una hora.", "Too many messages from here. Try again in an hour.": "Demasiados mensajes desde aquí. Inténtelo de nuevo en una hora.", "Too many requests from here. Try again in an hour.": "Demasiadas solicitudes desde aquí. Inténtelo de nuevo en una hora.", "Too many tries. Ask for a new code.": "Demasiados intentos. Pida un código nuevo.", "We already have your answer on this version.": "Ya tenemos su respuesta sobre esta versión.", "We couldn't send the code just now. Try again in a minute, or use Google.": "No pudimos enviar el código en este momento. Inténtelo en un minuto, o use Google.", "You can't send this to yourself.": "No puede enviarse esto a sí mismo.", "Bad request.": "Solicitud no válida."}, "patterns": [["^Done: (.+)$", "Hecho: {1}"], ["^Version (\\d+) of (.+) is ready for your review$", "La versión {1} de {2} está lista para su revisión"], ["^You approved version (\\d+) of (.+)$", "Usted aprobó la versión {1} de {2}"], ["^You asked for changes to version (\\d+) of (.+)$", "Usted pidió cambios a la versión {1} de {2}"]]};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
+var KIND={join:'Unirse a la Red',growing:'Growing',run:'Run'};
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('es-US',{month:'short',day:'numeric',year:'numeric'});}
+var STATUS={waiting:'Esperando su respuesta',confirmed:'Confirmado',declined:'No es un cliente'};
+var SOURCE={directory:'desde el directorio',link:'desde su enlace',code:'dio su código'};
+
+var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
+  stages:['Solicitud recibida','Cotización enviada','Primer mes cobrado','Configurando','Su revisión','Activo'],
+  quote:{text:'Como acordamos en la llamada.'},
+  steps:[{label:'Mensaje para llamadas perdidas configurado',done:true},{label:'Página de reservas',done:false}],
+  proofs:[{step:'s2',v:1,label:'Página de reservas',status:'waiting',latest:true,file:''}],delivery:[],
+  events:[{at:'2026-12-01T15:00:00Z',text:'Solicitud recibida'},{at:'2026-12-02T10:00:00Z',text:'Cotización enviada'},
+          {at:'2026-12-02T16:00:00Z',text:'Primer mes cobrado'},{at:'2026-12-03T11:00:00Z',text:'Hecho: mensaje para llamadas perdidas configurado'},
+          {at:'2026-12-04T09:00:00Z',text:'La versión 1 de la página de reservas está lista para su revisión'}]};
+
+function list(email,name,cases,sample){
+  show('mine');$('sample').hidden=!sample;$('hi').textContent=name?'Hola, '+name.split(' ')[0]:'Sus solicitudes';
+  $('who').textContent='Entró como '+email+'.';
+  var ul=$('list');ul.textContent='';$('none').hidden=!!cases.length;
+  cases.forEach(function(c){var li=el('li','card');li.appendChild(el('h2','d',(KIND[c.kind]||'Solicitud')+(c.business?' para '+c.business:'')));
+    li.appendChild(el('p',null,c.status==='declined'?'No aceptada':TL(c.stages[c.stage])));
+    li.appendChild(el('p','hint',TL(c.last)+' ('+when(c.lastAt)+')'));
+    if(c.review){li.appendChild(el('p',null,'Hay algo esperando su revisión.'));}
+    var a=el('a','btn','Abrir el seguimiento');a.href=sample?'track.html?preview':c.track;li.appendChild(a);ul.appendChild(li);});
+}
+function load(){api('/api/me').then(function(r){if(r.status===200&&r.b.ok){list(r.b.email,r.b.name,r.b.cases,false);loadNet();}else{setSess(null);show('signin');}})
+  .catch(function(){show('signin');$('ask-err').textContent='No pudimos comunicarnos con la Red en este momento. Inténtelo de nuevo en un minuto.';$('ask-err').hidden=false;});}
+function busy(b,on,label){b.disabled=on;b.textContent=on?'Enviando…':label;}
+$('ask').addEventListener('submit',function(e){e.preventDefault();var addr=$('email').value.trim(),err=$('ask-err'),b=$('ask-go');err.hidden=true;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){err.textContent='Escriba un correo electrónico, como nombre@example.com.';err.hidden=false;return;}
+  busy(b,true);api('/auth/email/start',{method:'POST',body:{email:addr}}).then(function(r){busy(b,false,'Envíenme un código');
+    if(r.b.ok){$('to').textContent=addr.toLowerCase();$('ask').hidden=true;$('code-form').hidden=false;$('code').focus();}
+    else{err.textContent=TL(r.b.error)||'Eso no se pudo completar. Inténtelo de nuevo.';err.hidden=false;}})
+  .catch(function(){busy(b,false,'Envíenme un código');err.textContent='No pudimos comunicarnos con la Red en este momento.';err.hidden=false;});});
+$('code-form').addEventListener('submit',function(e){e.preventDefault();var code=$('code').value.replace(/\D/g,''),err=$('code-err'),b=$('code-go');err.hidden=true;
+  if(code.length!==6){err.textContent='Escriba los seis dígitos del correo.';err.hidden=false;return;}
+  busy(b,true);api('/auth/email/verify',{method:'POST',body:{email:$('to').textContent,code:code}}).then(function(r){busy(b,false,'Entrar');
+    if(r.b.ok){setSess({token:r.b.token});load();}else{err.textContent=TL(r.b.error)||'Ese código no funcionó.';err.hidden=false;}});});
+
+function fillProfile(m){
+  var f={'p-name':'name','p-biz':'business','p-trade':'trade','p-area':'area','p-phone':'phone','p-site':'site','p-about':'about'};
+  Object.keys(f).forEach(function(k){$(k).value=(m&&m[f[k]])||'';});
+  $('p-se').checked=!!(m&&m.showEmail);$('p-sp').checked=!!(m&&m.showPhone);$('p-listed').checked=!!(m&&m.listed);$('p-ok').checked=!!(m&&m.listed);
+  $('prof-state').textContent=!m?'Todavía no tiene perfil. Llene esto para entrar al directorio.':
+    (m.status==='hidden'?'Un socio quitó su anuncio. Pregúntenos si cree que es un error.':
+    (m.status==='pending'?(m.live?'Sus cambios esperan que un socio los revise. Su anuncio anterior se sigue mostrando.':'Esperando que un socio lo revise.'):
+    (m.listed?'Aparece en el directorio.':'Guardado. No aparece en el directorio.')))+(m?' Número de miembro '+m.id+'.':'');
+}
+function drawNet(b){
+  $('net').hidden=false;fillProfile(b.member);
+  var m=b.member;$('share-box').hidden=!m;
+  if(m){$('my-link').value=new URL(m.link,location.href).href;$('my-code').textContent=m.code;
+    $('my-link').title=m.status==='approved'&&m.listed?'':'Su enlace funciona cuando un socio haya aprobado su anuncio.';}
+  var got=$('got');got.textContent='';$('got-none').hidden=!!b.received.length;
+  b.received.forEach(function(r){var li=el('li');
+    li.appendChild(el('b',null,(r.kind==='teamup'?'Propuesta de trabajo en equipo de ':'Cliente: ')+r.from));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+(r.kind==='customer'&&SOURCE[r.source]?SOURCE[r.source]+' · ':'')+STATUS[r.status]));
+    li.appendChild(el('p',null,r.job||''));if(r.contact){li.appendChild(el('p',null,'Contáctelo: '+r.contact));}
+    if(r.status==='waiting'){var row=el('div','row'),y=el('button','btn',r.kind==='teamup'?'Ya hablamos':'Se comunicó'),n=el('button','btn quiet','No es un cliente');
+      y.type=n.type='button';y.onclick=function(){answer(r.id,'confirmed');};n.onclick=function(){answer(r.id,'declined');};row.appendChild(y);row.appendChild(n);li.appendChild(row);}
+    got.appendChild(li);});
+  var sent=$('sent');sent.textContent='';$('sent-box').hidden=!b.sent.length;
+  b.sent.forEach(function(r){var li=el('li');li.appendChild(el('b',null,(r.kind==='teamup'?'Trabajo en equipo con ':'Referido a ')+r.to));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+STATUS[r.status]));sent.appendChild(li);});
+  var st=b.statement;$('stmt-box').hidden=!st;if(!st){return;}
+  $('month').value=st.month;var t=$('tally');t.textContent='';
+  [['leads','Clientes potenciales confirmados'],['waiting','Esperando su respuesta'],['declined','No son clientes'],['teamups','Propuestas de trabajo en equipo'],['sent','Enviados por usted']].forEach(function(x){
+    var li=el('li');li.appendChild(el('b','d',String(st.counts[x[0]])));li.appendChild(el('span',null,x[1]));t.appendChild(li);});
+  var src=st.counts.sources||{};$('by-source').textContent='Clientes potenciales confirmados según cómo llegaron: '+(src.directory||0)+' desde el directorio, '+(src.link||0)+' desde su enlace, '+(src.code||0)+' dieron su código.';
+  var ul=$('lines');ul.textContent='';
+  if(!st.lines.length){ul.appendChild(el('li','hint','No se le envió nada este mes.'));}
+  st.lines.forEach(function(x){var li=el('li');li.appendChild(el('b',null,x.id+' · '+(x.kind==='teamup'?'Trabajo en equipo':'Cliente')+' de '+x.from));
+    li.appendChild(el('span','when',(x.source==='code'?'Anotado ':'Enviado ')+day(x.at)+(x.answered&&x.source!=='code'?' · respondido '+day(x.answered):'')+(SOURCE[x.source]?' · '+SOURCE[x.source]:'')+' · '+STATUS[x.status]));ul.appendChild(li);});
+}
+function loadNet(month){api('/api/network'+(month?'?month='+encodeURIComponent(month):'')).then(function(r){if(r.b.ok){drawNet(r.b);}}).catch(function(){});}
+function answer(id,a){if(PREVIEW){$('got-err').textContent='Este es un ejemplo inventado: no se envió nada.';$('got-err').hidden=false;return;}
+  api('/api/referral/'+encodeURIComponent(id),{method:'POST',body:{answer:a}}).then(function(r){if(r.b.ok){loadNet($('month').value);}
+    else{$('got-err').textContent=TL(r.b.error)||'Eso no se pudo completar.';$('got-err').hidden=false;}});}
+$('copy-link').addEventListener('click',function(){var i=$('my-link');i.select();
+  (navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){$('copy-link').textContent='Copiado';},function(){document.execCommand('copy');$('copy-link').textContent='Copiado';});});
+$('code-log').addEventListener('submit',function(e){e.preventDefault();var err=$('c-err'),b=$('c-go');err.hidden=true;$('c-done').textContent='';
+  var body={name:$('c-name').value.trim(),contact:$('c-contact').value.trim(),job:$('c-job').value.trim()};
+  if(!body.name){err.textContent="Agregue el nombre del cliente.";err.hidden=false;return;}
+  if(PREVIEW){err.textContent='Este es un ejemplo inventado: no se guardó nada.';err.hidden=false;return;}
+  b.disabled=true;api('/api/code',{method:'POST',body:body}).then(function(r){b.disabled=false;
+    if(r.b.ok){['c-name','c-contact','c-job'].forEach(function(k){$(k).value='';});$('c-done').textContent='Anotado como '+r.b.id+'.';loadNet($('month').value);}
+    else{err.textContent=TL(r.b.error)||'No se guardó.';err.hidden=false;}}).catch(function(){b.disabled=false;err.textContent='No pudimos comunicarnos con la Red en este momento.';err.hidden=false;});});
+$('month').addEventListener('change',function(){if(!PREVIEW){loadNet(this.value);}});
+$('p-listed').addEventListener('change',function(){if(!this.checked){$('p-ok').checked=false;}});
+$('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('prof-err'),b=$('prof-go');err.hidden=true;
+  var body={name:$('p-name').value.trim(),business:$('p-biz').value.trim(),trade:$('p-trade').value.trim(),area:$('p-area').value.trim(),
+    phone:$('p-phone').value.trim(),site:$('p-site').value.trim(),about:$('p-about').value.trim(),showEmail:$('p-se').checked,
+    showPhone:$('p-sp').checked,listed:$('p-listed').checked,consent:$('p-ok').checked};
+  if(!body.name||!body.business){err.textContent='Agregue su nombre y el nombre de su negocio.';err.hidden=false;return;}
+  if(body.listed&&!body.consent){err.textContent='Marque la casilla para aceptar que sus datos se muestren en el directorio.';err.hidden=false;return;}
+  if(PREVIEW){err.textContent='Este es un ejemplo inventado: no se guardó nada.';err.hidden=false;return;}
+  busy(b,true);api('/api/profile',{method:'POST',body:body}).then(function(r){busy(b,false,'Guardar mi perfil');
+    if(r.b.ok){fillProfile(r.b.member);loadNet($('month').value);}else{err.textContent=TL(r.b.error)||'No se guardó. Inténtelo de nuevo.';err.hidden=false;}})
+  .catch(function(){busy(b,false,'Guardar mi perfil');err.textContent='No pudimos comunicarnos con la Red en este momento.';err.hidden=false;});});
+$('again').addEventListener('click',function(){$('code-form').hidden=true;$('ask').hidden=false;$('email').focus();});
+$('out').addEventListener('click',function(){if(PREVIEW){location.href='account.html';return;}api('/auth/logout',{method:'POST'}).then(function(){},function(){});setSess(null);show('signin');});
+function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+  s.onload=function(){try{window.google.accounts.id.initialize({client_id:GOOGLE,callback:function(resp){
+    api('/auth/google',{method:'POST',body:{credential:resp.credential}}).then(function(r){if(r.b.ok){setSess({token:r.b.token});load();}
+      else{$('ask-err').textContent=TL(r.b.error)||'La entrada con Google no se pudo completar.';$('ask-err').hidden=false;}});}});
+    window.google.accounts.id.renderButton($('google'),{theme:'outline',size:'large',text:'signin_with'});}catch(x){}};document.head.appendChild(s);}
+if(PREVIEW){list('rosa@example.com','Rosa Bell',[{kind:'growing',business:"Rosa's Cleaning",stage:4,status:'open',stages:SAMPLE.stages,
+  last:'La versión 1 de la página de reservas está lista para su revisión',lastAt:'2026-12-04T09:00:00Z',review:true,track:''},
+  {kind:'join',business:"Rosa's Cleaning",stage:2,status:'accepted',stages:['Solicitud recibida','En revisión','Bienvenido a la Red'],
+  last:'Bienvenido a la Red. Un socio se comunicará con usted sobre los siguientes pasos.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);
+  drawNet({member:{id:'M-SAMPLE',name:'Rosa Bell',business:"Rosa's Cleaning",trade:'Limpieza',area:'Pueblo Ejemplo',about:'Casas y oficinas pequeñas.',
+    phone:'555-555-0101',site:'',showEmail:true,showPhone:false,listed:true,status:'approved',live:true,code:'IBNSAMPLE',link:'directory.html?m=M-SAMPLE'},
+    received:[{id:'R-SAMPLE',kind:'customer',at:'2026-12-03T15:00:00Z',from:'Pat Example',contact:'pat@example.com',job:'Limpieza de mudanza',status:'waiting',answered:''}],
+    sent:[],statement:{month:'2026-12',counts:{leads:1,waiting:1,declined:0,teamups:0,sent:0,sources:{directory:1,link:0,code:0}},
+    lines:[{id:'R-SAMPLE',at:'2026-12-03T15:00:00Z',kind:'customer',from:'Pat Example',status:'waiting',answered:''},
+           {id:'R-SAMPL2',at:'2026-12-01T10:00:00Z',kind:'customer',from:'Sam Example',status:'confirmed',answered:'2026-12-02T09:00:00Z'}]}});}
+else if(!RELAY){show('closed');}
+else if(sess()){load();google();}
+else{show('signin');google();}
+
+document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});
+</script>
+</body>
+</html>

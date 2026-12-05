@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Impact Business Network</title>
+<meta name="description" content="Impact Business Network está en construcción: una red gratuita de negocios locales que se envían trabajo entre sí, con guías gratuitas para cualquiera que esté empezando un negocio.">
+<link rel="canonical" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Impact Business Network">
+<meta property="og:description" content="Impact Business Network is being built: a free network of local businesses that send each other work, with free guides for anyone starting a business.">
+<meta property="og:url" content="https://lasting-oasis.github.io/ImpactBusinessNetwork/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231838B4'/%3E%3Ccircle cx='12.5' cy='19' r='7.6' fill='none' stroke='%23FFDB1F' stroke-width='2.8'/%3E%3Ccircle cx='12.5' cy='19' r='3.2' fill='%23FFDB1F'/%3E%3Ccircle cx='25.2' cy='7.4' r='3.5' fill='%23FFF'/%3E%3C/svg%3E">
+<script>
+var L10N={"exact": {"Request received": "Solicitud recibida", "Being reviewed": "En revisión", "Welcome to the Network": "Bienvenido a la Red", "Quote sent": "Cotización enviada", "First month billed": "Primer mes cobrado", "Setting up": "Configurando", "Your review": "Su revisión", "Live": "Activo", "A partner is looking at your request": "Un socio está revisando su solicitud", "Welcome to the Network. A partner will be in touch about next steps.": "Bienvenido a la Red. Un socio se comunicará con usted sobre los siguientes pasos.", "We're not able to accept this request right now. Thank you for your interest in the Network.": "En este momento no podemos aceptar esta solicitud. Gracias por su interés en la Red.", "Your service is live. The work now happens every month.": "Su servicio está activo. El trabajo ahora se hace cada mes.", "A website must start with https://": "Un sitio web debe empezar con https://", "Add an email or a phone number so we can reply.": "Agregue un correo electrónico o un número de teléfono para que podamos responderle.", "Add the customer's name.": "Agregue el nombre del cliente.", "Add your name and an email or phone number so they can reach you.": "Agregue su nombre y un correo electrónico o teléfono para que puedan contactarlo.", "Add your name and your business's name.": "Agregue su nombre y el nombre de su negocio.", "Add your name.": "Agregue su nombre.", "Check the email address, such as name@example.com.": "Revise el correo electrónico, como nombre@example.com.", "Check the email address.": "Revise el correo electrónico.", "Choose Growing or Run.": "Elija Growing o Run.", "Choose whether this is a question or a call request.": "Elija si es una pregunta o una solicitud de llamada.", "Email sign-in isn't switched on yet. Use Google, or try again later.": "La entrada por correo todavía no está activada. Use Google, o inténtelo más tarde.", "Enter an email address, such as name@example.com.": "Escriba un correo electrónico, como nombre@example.com.", "Google sign-in didn't go through. Try again.": "La entrada con Google no se pudo completar. Inténtelo de nuevo.", "Google sign-in isn't available.": "La entrada con Google no está disponible.", "No member has that code.": "Ningún miembro tiene ese código.", "Please tick the box to agree that we keep these details to answer your request.": "Marque la casilla para aceptar que guardemos estos datos para responder a su solicitud.", "Save your profile first.": "Primero guarde su perfil.", "Sign in as a listed member to suggest working together.": "Entre como miembro del directorio para proponer trabajar juntos.", "Sign in first.": "Primero entre a su cuenta.", "Something went wrong. Try again in a minute.": "Algo salió mal. Inténtelo de nuevo en un minuto.", "Tell us what should change.": "Díganos qué debe cambiar.", "That code has expired. Ask for a new one.": "Ese código venció. Pida uno nuevo.", "That code isn't right. Check the email and try again.": "Ese código no es correcto. Revise el correo e inténtelo de nuevo.", "That member isn't in the directory.": "Ese miembro no está en el directorio.", "That referral isn't yours.": "Ese referido no es suyo.", "That tracker link isn't valid.": "Ese enlace de seguimiento no es válido.", "That version isn't on this request.": "Esa versión no está en esta solicitud.", "There's a newer version. Please look at that one.": "Hay una versión más nueva. Revise esa, por favor.", "This is not open yet. Thank you for your interest: please check back soon.": "Esto todavía no está abierto. Gracias por su interés: vuelva pronto.", "Tick the box to agree that we pass your details to this business.": "Marque la casilla para aceptar que pasemos sus datos a este negocio.", "Tick the box to agree to your profile being shown in the directory.": "Marque la casilla para aceptar que su perfil se muestre en el directorio.", "Too many at once. Try again in an hour.": "Demasiados a la vez. Inténtelo de nuevo en una hora.", "Too many changes. Try again in an hour.": "Demasiados cambios. Inténtelo de nuevo en una hora.", "Too many codes asked for. Wait a while, or sign in with Google.": "Se pidieron demasiados códigos. Espere un rato, o entre con Google.", "Too many from here. Try again in an hour.": "Demasiados desde aquí. Inténtelo de nuevo en una hora.", "Too many messages from here. Try again in an hour.": "Demasiados mensajes desde aquí. Inténtelo de nuevo en una hora.", "Too many requests from here. Try again in an hour.": "Demasiadas solicitudes desde aquí. Inténtelo de nuevo en una hora.", "Too many tries. Ask for a new code.": "Demasiados intentos. Pida un código nuevo.", "We already have your answer on this version.": "Ya tenemos su respuesta sobre esta versión.", "We couldn't send the code just now. Try again in a minute, or use Google.": "No pudimos enviar el código en este momento. Inténtelo en un minuto, o use Google.", "You can't send this to yourself.": "No puede enviarse esto a sí mismo.", "Bad request.": "Solicitud no válida."}, "patterns": [["^Done: (.+)$", "Hecho: {1}"], ["^Version (\\d+) of (.+) is ready for your review$", "La versión {1} de {2} está lista para su revisión"], ["^You approved version (\\d+) of (.+)$", "Usted aprobó la versión {1} de {2}"], ["^You asked for changes to version (\\d+) of (.+)$", "Usted pidió cambios a la versión {1} de {2}"]]};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
+document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+/* Until the real typeface arrives, headlines borrow a bold face the visitor already has, shrunk a little so
+   a wider face still keeps to the headline's column. */
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* Sister of Impact Business Solutions: the same four inks with two roles swapped.
+     There, yellow is the paper and ballpoint blue is the pen. Here, that blue is the paper and yellow is
+     the signal: it marks work arriving. Black ink, white boxed ads, heavy condensed headlines and the
+     halftone dots belong to the family and stay as they are.
+     The Network's own move is that the dots connect. Its hero is the Solutions dot field with a
+     neighborhood standing in it, and the Solutions ball is a job passed from business to business.
+     Layout: full-bleed bands in blue, white, black and yellow; left aligned; one sticky header.
+     The page says what is being built. A dashed pill marks anything planned; a solid one, what exists. */
+  --paper:#1838B4;
+  --paper-deep:#102A8F;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --sheet:#FFFFFF;
+  --mist:#DCE3F8;
+  --pop:#FFDB1F;
+  --pop-shade:#F1C900;
+  --bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --gutter:1.25rem;
+  --stick:4.5rem;
+  --tagc:var(--pop);   /* the color of a "Draft" tag: set by whatever it sits on */
+  color-scheme:light;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);font-size:1rem;line-height:1.45;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+section[id]{scroll-margin-top:var(--stick)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons. Black with yellow words on white and yellow; yellow on blue and black; a white outline on blue. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--paper);border-color:var(--paper);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);border-color:var(--ink);color:var(--pop)}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* Header: the same black bar as Solutions. */
+.head{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--pop)}
+.head-in{display:flex;align-items:center;gap:.75rem;min-height:3.5rem}
+.brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;text-decoration:none}
+.logo{width:2.5rem;height:2rem;flex:none}
+.brand-name{display:grid}
+.brand-name b{font-size:1.5rem;line-height:.85}
+.brand-name span{font-size:.6875rem;font-weight:600;line-height:1.25;white-space:nowrap}
+.nav{display:none}
+.nav a{padding:.45rem .75rem;border-radius:.5rem;font-size:.9375rem;font-weight:600;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.2)}
+.head .btn{min-height:2.25rem;padding:.35rem .8rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(max-width:24.4rem){.head-in{gap:.5rem}.head .btn{padding-inline:.6rem;font-size:.875rem}}
+@media(max-width:21.9rem){.head .btn{display:none}}
+a.lang{color:var(--pop);font-weight:700;font-size:.9375rem;padding:.5rem .25rem;text-decoration:none}a.lang:hover{text-decoration:underline}
+.menu-btn{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid var(--pop);border-radius:.5rem;background:transparent;color:var(--pop);cursor:pointer}
+.menu-btn .ico{width:1.25rem;height:1.25rem}
+.menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-shut{display:none}
+.menu{position:absolute;inset:100% 0 auto;display:grid;max-height:calc(100vh - 3.5rem);overflow-y:auto;padding:.25rem var(--gutter) 1rem;border-top:2px solid rgba(255,219,31,.3);background:var(--ink);box-shadow:0 1rem 1.5rem rgba(0,0,0,.3)}
+.menu a{padding:.62rem 0;border-bottom:2px dotted rgba(255,219,31,.45);font-size:1.5rem;line-height:1;text-decoration:none}
+@media(min-width:68rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
+html:not(.js) .menu-btn{display:none}
+
+/* What exists and what is planned. A notice under the header says whether the network has opened. Every
+   planned item carries a dashed pill, and the one thing available today carries a solid one. */
+.notice{background:var(--sheet);color:var(--ink);border-bottom:3px dashed var(--ink);font-size:.9375rem}
+.notice .wrap{padding-block:.6rem}
+.notice a{font-weight:700}
+.mark{display:inline-block;justify-self:start;padding:.12rem .55rem .16rem;border:2px dashed var(--tagc);border-radius:99rem;color:var(--tagc);font-family:var(--text);font-stretch:100%;font-size:.75rem;font-style:normal;font-weight:700;line-height:1.2;letter-spacing:0;white-space:nowrap}
+.mark.now{border-style:solid;background:var(--tagc);color:var(--sheet)}
+
+/* Bands: blue by default, then white, black and yellow. */
+.band{padding-block:3rem}
+.band-head{display:grid;gap:.6rem;max-width:44rem;margin-bottom:1.75rem}
+.band-head h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.92;letter-spacing:-.018em;color:var(--pop);text-wrap:balance}
+.band-head p{font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.band.sheet{background:var(--sheet);color:var(--ink);--tagc:var(--paper)}
+.band.ink{background:var(--ink);color:var(--pop)}
+.band.pop{background:var(--pop);color:var(--ink);--tagc:var(--ink)}
+.band.sheet .band-head h2,.band.pop .band-head h2{color:var(--ink)}
+.band.sheet :focus-visible{outline-color:var(--paper)}
+.band.pop :focus-visible{outline-color:var(--ink)}
+.band.pop .band-head a{font-weight:700}
+@media(min-width:48rem){.band{padding-block:4rem}}
+
+/* Hero. The scene is the Solutions dot field with a neighborhood standing in it. On a wide screen it fills
+   the whole hero and the words sit on top at the left, where the scene keeps its dots clear of them.
+   On a narrower one the scene follows the words. */
+.hero{position:relative;overflow:hidden;isolation:isolate;--h1:clamp(3.25rem,15.5vw,6rem)}
+.hero-in{position:relative;z-index:2;padding-block:2rem .25rem;pointer-events:none}
+.hero-copy{width:fit-content;max-width:100%;pointer-events:auto}
+.hero h1{font-size:var(--h1);line-height:.86;letter-spacing:-.022em;color:var(--pop)}
+.hero h1 span{display:block}
+.lede{max-width:34rem;margin-top:1.25rem;font-size:1.125rem;line-height:1.38;font-weight:450}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.net{position:relative}
+.net-view{position:relative;height:clamp(25rem,118vw,31rem)}
+.net-view canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Until the 3D scene is running, or if it cannot run: the Solutions dot pattern along the bottom, a flat
+   drawing of the links, and the labels placed by the stylesheet. */
+.net-view::before{content:"";position:absolute;inset:auto 0 0;height:42%;background:radial-gradient(circle,var(--ink) 0 26%,transparent 28%) 0 0/1.75rem 1.75rem;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 80%);mask-image:linear-gradient(to bottom,transparent 0,#000 80%)}
+.net.is-live .net-view::before{display:none}
+.net-stage{position:absolute;inset:calc(8.25rem + 5%) 9% 13% 9%;pointer-events:none}
+.net-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--sheet);stroke-linecap:round}
+.net-links line{stroke-width:4;stroke-dasharray:.01 10}
+.net-links .nd-a{stroke-width:30}
+.net-links .nd-b{stroke:var(--paper);stroke-width:20}
+.net-links .nd-c{stroke-width:9}
+.net.is-live .net-links{display:none}
+/* A business's label: a boxed ad, shrunk. It is a button once the scene is running. */
+.tag{position:absolute;left:calc(var(--u)*100% + var(--dx)*1.2rem);top:calc((1 - var(--v))*100% + var(--dy)*1.2rem);transform:translate(calc((var(--dx) - 1)*50%),calc((var(--dy) - 1)*50%));display:inline-flex;align-items:center;gap:.35rem;margin:0;padding:.16rem .45rem .2rem;border:2px solid var(--ink);border-radius:0;background:var(--sheet);color:var(--ink);box-shadow:.19rem .19rem 0 var(--ink);font-size:.75rem;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tag::after{content:"";position:absolute;inset:-.5rem}
+.tag:disabled{color:var(--ink);cursor:default}
+.tag:not(:disabled):hover,.tag.is-hit{background:var(--pop)}
+.net.is-live .tag{left:0;top:0}
+/* How many jobs a business has been sent. An empty count is an outline; it fills in with the first job. */
+.tag-n{display:inline-grid;place-items:center;min-width:1.15rem;height:1.15rem;padding:0 .28rem;border-radius:99rem;background:var(--ink);color:var(--pop);font-size:.6875rem;font-style:normal;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tag-n[data-none]{background:transparent;color:var(--ink-soft);box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
+@media(prefers-reduced-motion:no-preference){.tag{transition:background-color .5s}.tag.is-hit{transition:none}.tag-n{transition:transform .35s}.tag.is-hit .tag-n{transform:scale(1.35);transition:none}}
+/* On a small screen a label shows only the trade. The owner's part stays for screen readers. */
+@media(max-width:47.99rem){.tag-first{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(min-width:48rem){.tag{font-size:.8125rem}}
+/* What the scene writes down, in a boxed ad of its own, above the neighborhood where the dots have thinned out. */
+.net-cap{position:absolute;left:var(--gutter);right:var(--gutter);top:1.25rem;z-index:1;display:grid;gap:.15rem;max-width:27rem;padding:.5rem .7rem .55rem;border:3px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:.3rem .3rem 0 var(--ink);font-size:.8125rem;line-height:1.3}
+.net-cap b{font-size:.9375rem;line-height:1.25}
+.net:not(.is-live) .net-how{display:none}
+@media(min-width:77rem){
+  /* --sl is where the neighborhood starts: just right of the words, wherever the page puts them. */
+  .hero{--h1:clamp(4.75rem,7vw,6.25rem);--sl:calc(max(0px,(100% - 74rem)/2) + var(--gutter) + 40.5rem)}
+  .hero-in{padding-block:2.75rem clamp(8.5rem,19vh,11.5rem)}
+  .net{position:absolute;inset:0;z-index:1}
+  .net-view{position:absolute;inset:0;height:auto}
+  .net-view::before{height:clamp(7rem,17vh,10rem)}
+  .net-stage{inset:31% auto 17% var(--sl);width:min(calc(100% - var(--sl) - 3.5rem),38rem)}
+  .net-cap{left:auto;right:max(var(--gutter),calc((100% - 74rem)/2 + var(--gutter)));top:1.5rem;width:min(24rem,36%)}
+}
+
+/* How a job gets counted: three steps and the rules, beside a till slip. */
+.count{display:grid;gap:2.5rem}
+.count-l{display:contents}
+.count .flow{order:1}
+.count .slip{order:2}
+.count .facts{order:3;margin-top:.5rem}
+@media(min-width:56rem){
+  .count{grid-template-columns:minmax(0,1fr) minmax(0,24rem);column-gap:4rem;align-items:start}
+  .count-l{display:grid;gap:2.75rem}
+  .count .facts{grid-template-columns:minmax(0,1fr);gap:1.1rem;margin-top:0}
+}
+.flow{position:relative;display:grid;gap:1.75rem;counter-reset:step}
+.flow::before{content:"";position:absolute;top:1.75rem;bottom:1.75rem;left:calc(1.75rem - 2px);border-left:4px dotted var(--ink)}
+.flow li{counter-increment:step;position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.9rem;row-gap:.25rem;align-items:start}
+.flow-ico{grid-row:1/span 2;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--paper);color:var(--pop)}
+.flow-ico .ico{width:1.75rem;height:1.75rem}
+.flow h3{padding-top:.3rem;font-size:1.25rem;font-weight:700;line-height:1.2}
+.flow h3::before{content:counter(step) ". ";color:var(--paper)}
+.flow p{grid-column:2;max-width:30rem;line-height:1.4;color:var(--ink-soft)}
+/* Kinds of entry, not steps: no numbers and no line joining them. The one that rests on the member's word is drawn dashed. */
+.flow.kinds::before{content:none}
+.flow.kinds h3::before{content:none}
+.flow.kinds [data-kind="said"] .flow-ico{background:var(--sheet);color:var(--paper);border:3px dashed var(--paper)}
+
+.slip{position:relative;padding:1.25rem 1.15rem 1.6rem;background:var(--sheet);color:var(--ink);--tagc:var(--paper);
+  filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(.4rem .4rem 0 var(--ink))}
+.slip::after{content:"";position:absolute;left:0;right:0;top:100%;height:.6rem;
+  background:conic-gradient(from -45deg at 50% 100%,var(--sheet) 90deg,transparent 0) 0 0/1.2rem 100% repeat-x}
+.slip-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.25rem .75rem;padding-bottom:.8rem;border-bottom:3px dashed var(--ink)}
+.slip-head h3{font-size:2.5rem;line-height:.88;letter-spacing:-.015em}
+.slip-sub{grid-column:1/-1;font-size:.875rem;font-weight:700;color:var(--paper)}
+.saved{align-self:center;padding:.2rem .6rem;border-radius:99rem;background:var(--paper);color:var(--sheet);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.rows li{display:grid;align-items:center;gap:.25rem .6rem;padding:.65rem 0;border-bottom:2px dotted var(--ink)}
+.rows .nm{font-weight:700;line-height:1.2}
+.rows .nm small{display:block;margin-top:.15rem;font-size:.8125rem;font-weight:500;color:var(--ink-soft)}
+.rows .pr{min-width:3.4rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.375rem;line-height:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-rows li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm pr" "how how"}
+.st-rows .nm{grid-area:nm}
+.st-rows .pr{grid-area:pr}
+.st-rows .how{grid-area:how;justify-self:start}
+.rows .pr.none{min-width:0;font-family:var(--text);font-stretch:100%;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+/* How far a line got. Solid for a payment a record shows, dashed for the member's word, plain for a lead and no more. */
+.how{padding:.16rem .6rem .2rem;border:2px solid var(--paper);border-radius:99rem;color:var(--paper);font-size:.75rem;font-weight:700;line-height:1.2;white-space:nowrap}
+[data-kind="paid"] .how{background:var(--paper);color:var(--sheet)}
+[data-kind="said"] .how{border-style:dashed}
+[data-kind="lead"] .how{border-color:var(--ink-soft);color:var(--ink-soft)}
+.slip-tot{display:grid;gap:.55rem;margin-top:1rem}
+.slip-tot div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem}
+.slip-tot dt{font-weight:600}
+.slip-tot dd{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2.375rem;line-height:1;font-variant-numeric:tabular-nums}
+.slip-tot .lesser dd{font-size:1.375rem}
+.slip-tot .lesser,.slip-tot .ver{padding-top:.5rem;border-top:2px dotted var(--ink)}
+.slip-tot .lesser+.lesser{padding-top:0;border-top:0}
+/* Yellow means work arriving, so only money a record shows gets the highlighter. The member's word is underlined in dashes. */
+.slip-tot .ver dd{padding-inline:.2rem;background:linear-gradient(transparent 14%,var(--pop) 14% 92%,transparent 92%)}
+.slip-tot .said dd{font-size:1.75rem;border-bottom:3px dashed var(--paper)}
+.small{font-size:.8125rem;color:var(--ink-soft)}
+.slip .small{margin-top:.85rem}
+.slip .small+.small{margin-top:.4rem}
+
+/* Short facts in a row: what members get, the counting rules, how the network stays free. */
+.facts{display:grid;gap:1rem;margin-top:2.75rem}
+@media(min-width:44rem){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}}
+.facts li{display:grid;align-content:start;justify-items:start;gap:.4rem;padding-top:.75rem;border-top:2px dotted var(--ink)}
+.facts b{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:.95;letter-spacing:-.01em}
+.facts span{font-size:.9375rem;font-weight:500;text-wrap:pretty}
+.facts .mark{margin-top:.2rem}
+.facts.flat{margin-top:0}
+@media(min-width:44rem){.facts.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:68rem){.facts.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts.dark li{border-top-color:rgba(255,219,31,.65)}
+.facts.onblue li{border-top-color:rgba(255,255,255,.6)}
+.facts.onblue b{color:var(--pop)}
+.after{max-width:44rem;margin-top:1.75rem;font-size:.9375rem;font-weight:500;text-wrap:pretty}
+
+/* The three levels: boxed ads on black. Found, which opens first, is the solid one. Growing and Run are
+   drawn in outline, because they are not built yet. */
+.tiers{display:grid;gap:.875rem}
+@media(min-width:56rem){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tier{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:1.1rem 1rem 1.15rem;border:3px solid var(--sheet);background:var(--sheet);color:var(--ink);--tagc:var(--paper)}
+.tier.later{border-color:var(--pop);border-style:dashed;background:transparent;color:var(--pop);--tagc:var(--pop)}
+.tier h3{font-size:2.75rem;line-height:.86;letter-spacing:-.018em}
+.tier-for{font-size:1.125rem;font-weight:700;line-height:1.25}
+.tier-pr{font-size:2.25rem;line-height:.9}
+.tier-what{line-height:1.42;text-wrap:pretty}
+.tier.later .tier-what{color:var(--sheet)}
+.tier .mark{margin-top:auto}
+
+/* The resource center: one boxed ad per shelf. */
+.shelves{display:grid;gap:1rem}
+@media(min-width:36rem){.shelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:62rem){.shelves{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shelf{display:grid;align-content:start;gap:.5rem;padding:1rem 1rem 1.1rem;border:3px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:.3rem .3rem 0 var(--ink);--tagc:var(--paper)}
+.shelf h3{font-size:1.875rem;line-height:.95}
+.shelf p{font-weight:500;line-height:1.4;text-wrap:pretty}
+.shelf .mark{margin-top:.15rem}
+
+/* Newcomer assistance: the yellow band. The totals are published even while they are zero. */
+.fund{display:grid;gap:2.25rem}
+@media(min-width:56rem){.fund{grid-template-columns:minmax(0,1fr) minmax(0,23rem);column-gap:4.5rem;align-items:start}}
+.fund .band-head{margin-bottom:0}
+.fund .facts{margin-top:1.75rem}
+.fund-tot{display:flex;flex-wrap:wrap;gap:1.25rem 3.5rem;margin-top:2rem}
+.fund-tot dt{font-size:.9375rem;font-weight:600}
+.fund-tot dd{font-size:clamp(3.75rem,13vw,5.5rem);line-height:.9;font-variant-numeric:tabular-nums}
+.fund-asof{max-width:40rem;margin-top:1rem;font-size:.875rem;font-weight:500}
+/* A boxed ad: sponsoring a newcomer, and the sister site. */
+.box{display:grid;gap:.75rem;justify-items:start;padding:1.25rem;border:3px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:.4rem .4rem 0 var(--ink);--tagc:var(--paper)}
+.box h3{font-size:2rem;line-height:.95}
+.box p{font-weight:500;text-wrap:pretty}
+.box :focus-visible{outline-color:var(--paper)}
+
+/* Licensed professionals on the left, the sister site on the right. */
+.pair{display:grid;gap:2.25rem}
+@media(min-width:56rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,23rem);column-gap:4.5rem;align-items:start}}
+.pair-l{display:grid;gap:.9rem;justify-items:start}
+.pair-l h3{font-size:2rem;line-height:.95;color:var(--pop)}
+.pair-l p{max-width:38rem;font-weight:500;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{padding:.3rem .8rem .36rem;border:2px solid var(--sheet);border-radius:99rem;font-size:.9375rem;font-weight:700}
+
+/* Join */
+.join{display:grid;gap:1.5rem}
+@media(min-width:60rem){.join{grid-template-columns:minmax(0,21rem) minmax(0,1fr);column-gap:4.5rem;align-items:start}.join>div:first-child{position:sticky;top:calc(var(--stick) + .5rem)}}
+.join .band-head{margin-bottom:1rem}
+.demo{max-width:46rem;padding:.75rem .9rem;border:2px dashed var(--paper);border-radius:.5rem;background:var(--sheet);font-size:.9375rem}
+.demo+.demo{margin-top:.75rem}
+.panel{padding:1.1rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--sheet)}
+.inp{width:100%;min-width:0;min-height:3rem;padding:.55rem .8rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);color:var(--ink);font-size:1.0625rem;font-weight:500;-webkit-appearance:none;appearance:none}
+.inp::placeholder{color:var(--ink-soft);opacity:.75}
+.inp:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.inp[aria-invalid="true"]{border-color:var(--bad)}
+/* A field that holds the made-up member: dashed like everything planned, and plainly not for typing in. */
+.inp[readonly],select.inp:disabled{border-style:dashed;border-color:var(--paper);background-color:transparent;color:var(--ink);opacity:1;cursor:default}
+select.inp:disabled{background-image:none}
+.jn-h+.hint{margin:-.25rem 0 .8rem}
+textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
+select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 18l14 14 14-14'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:1.1rem}
+.jn-form{display:grid;gap:1.25rem}
+.jn-form label{font-size:.875rem;font-weight:700}
+.jn-f label span{font-weight:500;color:var(--ink-soft)}
+.wants{display:grid;gap:.5rem;min-width:0;padding:0;border:0}
+.wants legend,.jn-h{padding:0;margin-bottom:.6rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;letter-spacing:-.01em}
+.wants legend span{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--ink-soft)}
+.wants .hint{margin:-.25rem 0 .15rem}
+.want{display:flex;align-items:flex-start;gap:.7rem;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:.5rem;line-height:1.3;cursor:pointer}
+.jn-form .want{font-size:1rem}
+.want input{-webkit-appearance:none;appearance:none;width:1.3rem;height:1.3rem;flex:none;margin:0;border:3px solid var(--ink);border-radius:.25rem;background:var(--sheet);cursor:pointer}
+.want input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23FFDB1F' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 25l10 10 20-22'/%3E%3C/svg%3E") center/90% no-repeat}
+.want:has(input:checked){background:var(--pop);box-shadow:.3rem .3rem 0 var(--ink)}
+.jn-fields{display:grid;gap:.9rem 1rem}
+@media(min-width:40rem){.jn-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.jn-wide{grid-column:1/-1}}
+.jn-f{display:grid;gap:.35rem;align-content:start}
+.hint{font-size:.8125rem;font-weight:500;color:var(--ink-soft)}
+.err{font-size:.8125rem;font-weight:700;color:var(--bad)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.jn-form .btn{justify-self:start}
+.done{display:grid;gap:.9rem;justify-items:start;max-width:44rem;border-color:var(--paper);box-shadow:.45rem .45rem 0 var(--paper)}
+.done h3{font-size:clamp(2rem,7vw,3rem);line-height:.95}
+.done h3:focus{outline:0}
+.done .when{font-size:1.25rem;font-weight:700;line-height:1.25}
+.done dl{display:grid;gap:.5rem;width:100%;padding-block:.9rem;border-block:2px dotted var(--ink)}
+.done dt{font-size:.75rem;font-weight:700;color:var(--ink-soft)}
+.done dd{font-weight:500;overflow-wrap:anywhere}
+
+/* Footer: black, as on Solutions. */
+.foot{background:var(--ink);color:var(--pop)}
+.foot .wrap{display:grid;gap:1.75rem;padding-block:2.75rem 2rem}
+@media(min-width:48rem){.foot .wrap{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));column-gap:2.5rem}.foot .wrap.has-contact{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}.fine{grid-column:1/-1}}
+.foot h2{font-size:1.375rem;line-height:1}
+.foot ul{display:grid;gap:.45rem;margin-top:.7rem;font-weight:500}
+.foot p{max-width:24rem;margin-top:.7rem;font-size:.9375rem}
+.foot dl{display:grid;gap:.8rem;margin-top:.7rem}
+.foot dt{font-size:.8125rem;font-weight:600}
+.foot dd{margin-top:.3rem}
+.fine{max-width:none!important;margin-top:0!important;padding-top:1rem;border-top:2px dotted var(--pop);font-size:.8125rem!important}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-reach" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H23l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M14 18h20M14 25h12"/></symbol>
+  <symbol id="i-done" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 24.5l6.5 6.5L34 18"/></symbol>
+  <symbol id="i-said" viewBox="0 0 48 48"><path d="M9 39l3-11L32 8l8 8-20 20-11 3z"/><path d="M27 13l8 8"/></symbol>
+  <symbol id="i-slip" viewBox="0 0 48 48"><path d="M12 5h17l9 9v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path d="M28 5v10h10M16 24h16M16 31h16M16 37h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 48 48"><path d="M7 13h34M7 24h34M7 35h34"/></symbol>
+  <symbol id="i-close" viewBox="0 0 48 48"><path d="M10 10l28 28M38 10L10 38"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Ir a la página</a>
+
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Impact Business Network, inicio de la página">
+      <svg class="logo" viewBox="0 0 40 32" aria-hidden="true"><circle cx="13" cy="18" r="10.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="13" cy="18" r="4.6" fill="currentColor"/><circle cx="25.2" cy="10.7" r="1.15" fill="currentColor"/><circle cx="27.6" cy="9.3" r="1.15" fill="currentColor"/><circle cx="33.6" cy="5.8" r="4" fill="currentColor"/></svg>
+      <span class="brand-name"><b class="d">Impact</b><span>Business Network</span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#network">La red</a>
+      <a href="#learn">Guías</a>
+      <a href="#levels">Niveles</a>
+      <a href="#count">Referidos</a>
+      <a href="#fund">Nuevos negocios</a>
+      <a href="https://lasting-oasis.github.io/impact-business-solutions/">Soluciones</a>
+    </nav>
+    <a class="lang" data-lang-switch href="../" hreflang="en" lang="en">English</a>
+    <a class="btn y" id="head-join" href="#join">Únase gratis</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
+      <span class="vh">Menú</span>
+    </button>
+  </div>
+  <nav class="menu d" id="menu" aria-label="Menú" hidden>
+    <a href="#network">La red</a>
+    <a href="#learn">Guías gratuitas</a>
+    <a href="#levels">Los tres niveles</a>
+    <a href="#count">Cómo se cuentan los referidos</a>
+    <a href="#free">Cómo sigue siendo gratis</a>
+    <a href="#fund">Ayuda para nuevos negocios</a>
+    <a href="#partners">Profesionales</a>
+    <a href="#join">Únase gratis</a>
+    <a href="https://lasting-oasis.github.io/impact-business-solutions/">Soluciones</a>
+    <a data-lang-switch href="../" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+<div class="notice" id="notice"><p class="wrap"><b>La inscripción está abierta.</b> Todo lo marcado como Próximamente, En desarrollo o Aún no activo está planeado y no está disponible. Disponible hoy: unirse a la red, el <a href="directory.html">directorio de miembros</a> y los referidos, las <a href="../academy/">guías en borrador de la Academia (en inglés)</a>, las solicitudes de Growing y Run, e <a href="https://lasting-oasis.github.io/impact-business-solutions/">Impact Business Solutions</a>.</p></div>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy" id="hero-copy">
+      <h1 class="d"><span>Una red gratuita</span> <span>para empezar, operar</span> <span>y hacer crecer</span> <span>un negocio.</span></h1>
+      <p class="lede">Nuestra misión es que a cualquiera le sea más fácil empezar, operar y hacer crecer un negocio. Lo hacemos con una red gratuita de negocios locales que se envían clientes entre sí, y con guías gratuitas para todos.</p>
+      <p class="cta"><a class="btn y" href="#join">Únase gratis</a><a class="btn w" href="#network">Lo que reciben los miembros</a></p>
+    </div>
+  </div>
+  <figure class="net" id="net">
+    <div class="net-view" id="net-view">
+      <div class="net-stage" id="net-stage">
+        <svg class="net-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="12" y1="74" x2="54" y2="46" vector-effect="non-scaling-stroke"/><line x1="12" y1="74" x2="10" y2="16" vector-effect="non-scaling-stroke"/><line x1="12" y1="74" x2="50" y2="90" vector-effect="non-scaling-stroke"/><line x1="54" y1="46" x2="50" y2="90" vector-effect="non-scaling-stroke"/><line x1="54" y1="46" x2="56" y2="8" vector-effect="non-scaling-stroke"/><line x1="54" y1="46" x2="90" y2="38" vector-effect="non-scaling-stroke"/><line x1="54" y1="46" x2="88" y2="80" vector-effect="non-scaling-stroke"/><line x1="10" y1="16" x2="56" y2="8" vector-effect="non-scaling-stroke"/><line x1="56" y1="8" x2="90" y2="38" vector-effect="non-scaling-stroke"/><line x1="50" y1="90" x2="88" y2="80" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M12 74h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M12 74h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M12 74h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M54 46h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M54 46h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M54 46h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M50 90h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M50 90h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M50 90h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M10 16h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M10 16h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M10 16h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M56 8h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M56 8h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M56 8h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M90 38h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M90 38h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M90 38h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-a" d="M88 80h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-b" d="M88 80h.001" vector-effect="non-scaling-stroke"/><path class="nd nd-c" d="M88 80h.001" vector-effect="non-scaling-stroke"/></svg>
+        <button class="tag" type="button" data-node="rosa" style="--u:0.12;--v:0.26;--dx:0;--dy:1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Rosa’s</span> Limpieza</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+        <button class="tag" type="button" data-node="dre" style="--u:0.54;--v:0.54;--dx:-1;--dy:-1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Dre’s</span> Heat &amp; Air</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+        <button class="tag" type="button" data-node="otis" style="--u:0.5;--v:0.1;--dx:0;--dy:1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Otis</span> Auto Repair</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+        <button class="tag" type="button" data-node="lin" style="--u:0.1;--v:0.84;--dx:0;--dy:-1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Lin’s</span> Electric</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+        <button class="tag" type="button" data-node="ada" style="--u:0.56;--v:0.92;--dx:0;--dy:-1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Ada’s</span> Pintura</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+        <button class="tag" type="button" data-node="pops" style="--u:0.9;--v:0.62;--dx:0;--dy:1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Pop’s</span> Plomería</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+        <button class="tag" type="button" data-node="greenrow" style="--u:0.88;--v:0.2;--dx:0;--dy:1" aria-describedby="net-how" disabled><span class="tag-name"><span class="tag-first">Green Row</span> Lawns</span><i class="tag-n" aria-hidden="true" hidden>0</i></button>
+      </div>
+    </div>
+    <p class="vh" id="net-status" role="status"></p>
+    <script type="application/json" id="net-data">{"members":[{"id":"rosa","name":"Rosa’s Cleaning","u":0.12,"v":0.26,"side":[0,1],"next":["dre","lin","otis"],"loop":["dre","otis"]},{"id":"dre","name":"Dre’s Heat & Air","u":0.54,"v":0.54,"side":[-1,-1],"next":["rosa","otis","ada","pops","greenrow"],"loop":["rosa","otis"]},{"id":"otis","name":"Otis Auto Repair","u":0.5,"v":0.1,"side":[0,1],"next":["rosa","dre","greenrow"],"loop":["rosa","dre"]},{"id":"lin","name":"Lin’s Electric","u":0.1,"v":0.84,"side":[0,-1],"next":["rosa","ada"],"loop":["rosa","dre","ada"]},{"id":"ada","name":"Ada’s Painting","u":0.56,"v":0.92,"side":[0,-1],"next":["dre","lin","pops"],"loop":["dre","pops"]},{"id":"pops","name":"Pop’s Plumbing","u":0.9,"v":0.62,"side":[0,1],"next":["dre","ada"],"loop":["dre","ada"]},{"id":"greenrow","name":"Green Row Lawns","u":0.88,"v":0.2,"side":[0,1],"next":["dre","otis"],"loop":["dre","otis"]}],"links":[["rosa","dre"],["rosa","lin"],["rosa","otis"],["dre","otis"],["dre","ada"],["dre","pops"],["dre","greenrow"],["lin","ada"],["ada","pops"],["otis","greenrow"]],"story":["rosa","dre"],"say":{"sent":"{from} le envió un trabajo a {to}.","found":"{to} encontró un cliente nuevo.","back":"{from} envió un trabajo y recibió otro de vuelta."}}</script>
+    <figcaption class="net-cap" id="net-cap"><b id="net-log">Rosa’s Cleaning le envió un trabajo a Dre’s Heat &amp; Air.</b> <span>Un vecindario inventado. <span class="net-how" id="net-how">Toque un negocio para enviarle trabajo a un vecino.</span></span></figcaption>
+  </figure>
+</section>
+
+<section class="band sheet" id="network">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Envíele trabajo a un vecino. Vea lo que regresa.</h2>
+      <p>Los miembros se envían clientes y trabajan juntos en proyectos. La membresía es gratis y seguirá siéndolo. Aquí un referido es un cliente real: los miembros no intercambian enlaces ni reseñas.</p>
+    </div>
+    <ul class="facts flat four" id="network-gets">
+      <li><b>Una página en el directorio de miembros</b><span>Donde los clientes y otros miembros pueden encontrar su negocio.</span><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li><b>Referidos entre miembros</b><span>Clientes reales que los miembros le envían a usted, y los suyos que usted les envía.</span><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li><b>Un estado de cuenta cada mes</b><span>Lo que la red le envió, y lo que respalda cada línea.</span><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li><b>Otros dueños con quienes trabajar</b><span>Personas de otros oficios con quienes compartir lo que funciona y unirse en trabajos.</span><i class="mark now" data-mark="now">Disponible hoy</i></li>
+    </ul>
+    <p><a class="btn" href="directory.html">Ver el directorio de miembros</a> <a class="btn" href="account.html">Anuncie su negocio</a></p>
+    <p class="after">Por ahora, miembros de cualquier lugar pueden anunciar su negocio y enviar referidos. Un socio revisa cada anuncio antes de que aparezca, y nada se cuenta en dinero. Las <a href="../academy/">guías</a> están abiertas a personas de cualquier lugar (en inglés).</p>
+  </div>
+</section>
+
+<section class="band" id="learn">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Guías y herramientas gratuitas, para cualquiera</h2>
+      <p>La Academia reúne lo que aprendemos, escrito para que usted lo pueda hacer por su cuenta. Es gratis y está abierta a personas de cualquier lugar. Las primeras 41 guías están publicadas como <b>borradores</b>: ningún profesional las ha revisado ni ningún dueño de negocio las ha probado todavía, así que no son asesoría legal, fiscal ni financiera. Cada guía dice qué se ha revisado. Por ahora las guías están solo en inglés.</p>
+      <p><a class="btn" href="../academy/">Abrir la Academia (en inglés)</a></p>
+    </div>
+    <ul class="shelves" id="shelves">
+      <li class="shelf"><h3 class="d">Guías</h3><p>Guías paso a paso para las tareas diarias de un negocio.</p><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li class="shelf"><h3 class="d">Instrucciones para IA</h3><p>Instrucciones para escribir, responder y planear con herramientas de IA.</p><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li class="shelf"><h3 class="d">Plantillas y listas de verificación</h3><p>Listas de verificación, calculadoras y procedimientos escritos para copiar.</p><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li class="shelf"><h3 class="d">Guías de automatización</h3><p>Cómo configurar sus propias automatizaciones y su propio asistente de IA.</p><i class="mark now" data-mark="now">Disponible hoy</i></li>
+      <li class="shelf"><h3 class="d">Configuración de software</h3><p>Qué herramientas le convienen a un negocio pequeño y cómo configurarlas.</p><i class="mark" data-mark="soon">Próximamente</i></li>
+      <li class="shelf"><h3 class="d">Planos</h3><p>Sistemas completos que Impact construyó y probó en sí mismo, escritos para que usted construya los suyos.</p><i class="mark" data-mark="soon">Próximamente</i></li>
+    </ul>
+    <p class="after">Las guías son gratis. Parte del software y del equipo que describen lo venden otras empresas y tiene su propio costo. Cada guía lo dirá.</p>
+  </div>
+</section>
+
+<section class="band ink" id="levels">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Tres niveles de ayuda</h2>
+      <p>Todo negocio es primero miembro de la red. Los niveles solo se diferencian en cuánto del trabajo quiere hacer usted mismo.</p>
+    </div>
+    <ul class="tiers">
+      <li class="tier later" id="level-found">
+        <h3 class="d">Found</h3>
+        <p class="tier-for">Aprenda por su cuenta.</p>
+        <p class="tier-pr d">Gratis</p>
+        <p class="tier-what">Membresía gratuita, contactos, educación, instrucciones para IA, plantillas, guías y recursos para construir y operar sus propios sistemas.</p>
+        <i class="mark now" data-mark="now">Disponible hoy</i>
+      </li>
+      <li class="tier later" id="level-growing">
+        <h3 class="d">Growing</h3>
+        <p class="tier-for">Obtenga los sistemas.</p>
+        <p class="tier-pr d">Precio a solicitud</p>
+        <p class="tier-what">Un conjunto de herramientas automatizadas, configurado y mantenido, que usted opera.</p>
+        <i class="mark now" data-mark="now">Disponible hoy</i>
+      </li>
+      <li class="tier later" id="level-run">
+        <h3 class="d">Run</h3>
+        <p class="tier-for">Enfóquese en su oficio.</p>
+        <p class="tier-pr d">Precio a solicitud</p>
+        <p class="tier-what">Flujos de trabajo automatizados y administrados que le permiten dedicar más tiempo a entregar sus productos o servicios y menos a administrar su negocio. En el futuro podrían incluirse opciones de IA local e híbrida.</p>
+        <i class="mark now" data-mark="now">Disponible hoy</i>
+      </li>
+    </ul>
+    <ul class="facts dark" id="level-rules">
+      <li><b>Cotizado para su negocio</b><span>Todavía no hay un precio fijo. Envíe una solicitud y un socio le responde con una cotización para su negocio antes de configurar o cobrar nada.</span></li>
+      <li><b>Ninguna promesa más allá de la cotización</b><span>Lo que está escrito aquí describe el objetivo. Lo que usted recibe es lo que dice su cotización.</span></li>
+      <li><b>Siga gratis todo el tiempo que quiera</b><span>Nunca necesita un nivel pagado para ser miembro.</span></li>
+    </ul>
+    <form class="panel jn-form" id="request-form" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" novalidate>
+      <div>
+        <h3 class="jn-h" id="request-h">Solicite Growing o Run</h3>
+        <p class="hint">Un socio le responde con una cotización para su negocio. No se configura ni se cobra nada hasta que usted esté de acuerdo.</p>
+      </div>
+      <div class="jn-fields">
+        <div class="jn-f"><label for="rq-level">Qué nivel</label>
+        <select class="inp" id="rq-level"><option value="growing">Growing: obtenga los sistemas</option><option value="run">Run: nosotros los operamos por usted</option></select></div>
+        <div class="jn-f"><label for="rq-name">Su nombre</label>
+        <input class="inp" id="rq-name" type="text" autocomplete="name" maxlength="80"></div>
+        <div class="jn-f"><label for="rq-biz">Nombre del negocio <span>(opcional)</span></label>
+        <input class="inp" id="rq-biz" type="text" autocomplete="organization" maxlength="120"></div>
+        <div class="jn-f"><label for="rq-email">Correo electrónico</label>
+        <input class="inp" id="rq-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></div>
+        <div class="jn-f"><label for="rq-phone">Teléfono <span>(opcional)</span></label>
+        <input class="inp" id="rq-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="jn-f jn-wide"><label for="rq-note">Qué le ayudaría más <span>(opcional)</span></label>
+        <textarea class="inp" id="rq-note" rows="3" maxlength="1500"></textarea></div>
+      </div>
+      <label class="want" for="rq-ok"><input type="checkbox" id="rq-ok"> Acepto que la Red guarde estos datos para responder a esta solicitud.</label>
+      <div class="hp" aria-hidden="true"><label for="rq-web">Deje esto vacío</label><input id="rq-web" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="rq-err" role="alert" hidden></p>
+      <button class="btn" id="rq-go" type="submit">Enviar la solicitud</button>
+      <p class="hint" id="rq-done" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="band sheet" id="count">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Cómo se cuentan y se verifican los referidos</h2>
+      <p>Solo se cuenta lo que la red realmente le envió. Se cuentan cuatro cosas distintas, cada una con su propia prueba, y nunca se suman entre sí. Así funcionará cuando la red abra.</p>
+      <i class="mark" data-mark="soon">Próximamente</i>
+    </div>
+    <div class="count">
+      <div class="count-l">
+        <ul class="flow kinds" id="proof-kinds">
+        <li data-kind="lead"><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-reach"/></svg></span><h3>Cliente potencial confirmado</h3><p>Un cliente lo contactó a través de la red: por su página en el directorio, el referido de un vecino, un enlace o número rastreado, o un código promocional. Muestra que alguien se comunicó, y nada más.</p></li>
+        <li data-kind="job"><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-done"/></svg></span><h3>Trabajo terminado</h3><p>Usted hizo el trabajo y nos dijo que lo terminó.</p></li>
+        <li data-kind="paid"><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-slip"/></svg></span><h3>Pago verificado</h3><p>Un registro de pago, como un enlace de pago marcado como pagado, muestra lo que pagó el cliente.</p></li>
+        <li data-kind="said"><span class="flow-ico"><svg class="ico" aria-hidden="true"><use href="#i-said"/></svg></span><h3>Ingresos declarados por usted</h3><p>Usted nos dice cuánto le pagaron, y no hay un registro que lo respalde. Se marca como su palabra y se mantiene aparte de los pagos verificados.</p></li>
+        </ul>
+        <ul class="facts" id="count-rules">
+      <li><b>Un registro de llamadas no es un trabajo pagado</b><span>Un registro de llamadas muestra que alguien llamó. Por sí solo cuenta como cliente potencial confirmado y nada más.</span></li>
+      <li><b>Sus clientes siguen siendo suyos</b><span>Nadie que ya esté en su lista cuando se une se cuenta nunca como nuestro.</span></li>
+      <li><b>Su número y su lista son suyos</b><span>Si deja la red, ambos se van con usted.</span></li>
+        </ul>
+      </div>
+      <div class="slip" id="statement">
+        <div class="slip-head">
+          <h3 class="d">Su mes</h3>
+          <span class="saved">Ejemplo</span>
+          <p class="slip-sub">En Found, el nivel gratuito</p>
+        </div>
+        <ul class="rows st-rows">
+          <li data-kind="paid"><span class="nm">Limpieza de mudanza<small>Un vecino lo envió y lo confirmó</small></span><span class="how">Pago verificado</span><b class="pr">$240</b></li>
+          <li data-kind="said"><span class="nm">Primera limpieza semanal<small>Usó su código promocional</small></span><span class="how">Declarado por usted</span><b class="pr">$120</b></li>
+          <li data-kind="lead"><span class="nm">Llamada sobre una limpieza profunda<small>Llamó desde su página del directorio, en el registro de llamadas</small></span><span class="how">Solo cliente potencial</span><span class="pr none">Todavía sin trabajo</span></li>
+        </ul>
+        <dl class="slip-tot">
+          <div><dt>Usted pagó</dt><dd id="st-fee">$0</dd></div>
+          <div class="lesser"><dt>Clientes potenciales confirmados</dt><dd id="st-leads">3</dd></div>
+          <div class="lesser"><dt>Trabajos terminados</dt><dd id="st-jobs">2</dd></div>
+          <div class="ver"><dt>Pagos verificados</dt><dd id="st-verified">$240</dd></div>
+          <div class="said"><dt>Ingresos declarados por usted</dt><dd id="st-said">$120</dd></div>
+        </dl>
+        <p class="small" id="st-apart">Los pagos verificados y los ingresos declarados por usted se muestran por separado y nunca se suman.</p>
+        <p class="small">Solo una ilustración. Este mes es inventado para mostrar cómo se ve un estado de cuenta. No es un resultado ni una promesa de resultados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="free">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Cómo la red sigue siendo gratis</h2>
+      <p>La membresía gratuita no es una prueba. Así es como pensamos pagarla, y lo que pensamos devolver.</p>
+    </div>
+    <ul class="facts flat onblue" id="stays-free">
+      <li><b>La membresía no cuesta nada</b><span>Nunca necesita un nivel pagado para ser miembro, recibir referidos o usar las guías.</span></li>
+      <li><b>Los niveles pagados son para cubrirla</b><span>Cuando Growing y Run abran, lo que ganen está pensado para cubrir el costo de operar la red.</span><i class="mark" data-mark="dev">En desarrollo</i></li>
+      <li><b>Parte regresa a los miembros</b><span>Parte de cada dólar pagado está pensada para recompensar a los miembros que se envían trabajo, y para el fondo de nuevos negocios. Las proporciones no están fijadas. Cuando se aprueben, se publicarán aquí junto con lo que entró y lo que salió.</span><i class="mark" data-mark="off">Aún no activo</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band pop" id="fund">
+  <div class="wrap fund">
+    <div>
+      <div class="band-head" id="fund-head">
+        <h2 class="d">Ayuda para nuevos negocios</h2>
+        <p>Un fondo para personas que empiezan un negocio y todavía no pueden pagar lo básico. Es aparte de los tres niveles.</p>
+        <i class="mark" data-mark="off">Aún no activo</i>
+      </div>
+      <ul class="facts" id="fund-facts">
+      <li><b>Servicios y herramientas, no dinero en efectivo</b><span>El primer programa ofrece servicios y lo básico con lo que funciona un negocio: un sitio web, un primer juego de herramientas u otro servicio aprobado de Impact Business Solutions. No entrega dinero en efectivo.</span></li>
+      <li><b>Aparte de los niveles</b><span>La ayuda no depende de comprar Growing o Run.</span></li>
+      <li><b>Totales a la vista</b><span>Lo que entra y lo que paga se publicará aquí.</span></li>
+      </ul>
+      <dl class="fund-tot">
+        <div><dt>En el fondo hasta ahora</dt><dd class="d" id="fund-in">$0</dd></div>
+        <div><dt>Negocios iniciados con el fondo</dt><dd class="d" id="fund-starts">0</dd></div>
+      </dl>
+      <p class="fund-asof">Al 3 de diciembre de 2026. El fondo no está activo, así que ambos están en cero. No recibe dinero ni otorga ayudas hasta que se aprueben sus reglas y sus acuerdos financieros.</p>
+    </div>
+    <div class="box" id="sponsor">
+      <h3 class="d">Patrocinar a un nuevo negocio</h3>
+      <p>Un patrocinador paga los servicios que recibe un negocio nuevo, y se le muestra en qué se usó el dinero. El patrocinio no está abierto y hoy no se recibe dinero.</p>
+      <i class="mark" data-mark="off">Aún no activo</i>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partners">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="d">Cuando necesita a un profesional</h2>
+      <p>La red enseña y conecta. Algunos trabajos todavía necesitan a una persona con la licencia o las habilidades adecuadas.</p>
+    </div>
+    <div class="pair">
+      <div class="pair-l" id="partner-list">
+        <h3 class="d">Profesionales con licencia</h3>
+        <p>Para el trabajo de abajo, la red dirigirá a los miembros a personas calificadas. No intentará reemplazarlas con software.</p>
+        <ul class="chips" id="partner-kinds">
+          <li>Bancos y prestamistas</li>
+          <li>Abogados</li>
+          <li>Contadores</li>
+          <li>Agentes de seguros</li>
+        </ul>
+        <i class="mark" data-mark="soon">Próximamente</i>
+        <p>Todavía no hay socios en la lista.</p>
+      </div>
+      <div class="box" id="solutions-box">
+        <h3 class="d">Impact Business Solutions</h3>
+        <i class="mark now" data-mark="now">Disponible hoy</i>
+        <p>Nuestro negocio hermano hace el trabajo por usted: sitios web, marca, contabilidad, automatización y proyectos a la medida. Cada servicio aparece con lo que incluye y un precio inicial (sitio en inglés).</p>
+        <a class="btn" href="https://lasting-oasis.github.io/impact-business-solutions/">Ver los servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sheet" id="join">
+  <div class="wrap join">
+    <div>
+      <div class="band-head" id="join-head">
+        <h2 class="d">Únase a la red</h2>
+        <p>Cuéntenos sobre su negocio. Nos comunicaremos con usted para confirmar su membresía.</p>
+      </div>
+      <noscript><p class="demo">Este formulario necesita JavaScript. Actívelo en su navegador y vuelva a cargar la página.</p></noscript>
+    </div>
+    <div>
+      <form class="panel jn-form" id="join-form" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" novalidate>
+        <div>
+          <p class="jn-h">Sobre usted</p>
+          <div class="jn-fields">
+            <div class="jn-f"><label for="jn-name">Su nombre</label>
+            <input class="inp" id="jn-name" type="text" autocomplete="name" maxlength="80" aria-describedby="jn-name-err">
+            <p class="err" id="jn-name-err" hidden>Escriba su nombre.</p></div>
+            <div class="jn-f"><label for="jn-biz">Nombre del negocio <span>(opcional)</span></label>
+            <input class="inp" id="jn-biz" type="text" autocomplete="organization" maxlength="120"></div>
+            <div class="jn-f"><label for="jn-trade">Oficio <span>(opcional)</span></label>
+            <select class="inp" id="jn-trade">
+              <option value="">Elija uno</option>
+              <option>Limpieza</option>
+              <option>Calefacción y aire acondicionado</option>
+              <option>Jardinería y paisajismo</option>
+              <option>Plomería</option>
+              <option>Electricidad</option>
+              <option>Pintura</option>
+              <option>Reparación de autos</option>
+              <option>Otro</option>
+            </select></div>
+            <div class="jn-f"><label for="jn-town">Ciudad o código postal <span>(opcional)</span></label>
+            <input class="inp" id="jn-town" type="text" autocomplete="address-level2" maxlength="80"></div>
+            <div class="jn-f"><label for="jn-phone">Teléfono</label>
+            <input class="inp" id="jn-phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="jn-reach-hint jn-reach-err jn-phone-err">
+            <p class="err" id="jn-phone-err" hidden>Escriba el número de teléfono completo, con su código de área.</p></div>
+            <div class="jn-f"><label for="jn-email">Correo electrónico</label>
+            <input class="inp" id="jn-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="jn-reach-hint jn-email-err">
+            <p class="err" id="jn-email-err" hidden>Escriba un correo electrónico, como nombre@example.com.</p></div>
+            <div class="jn-wide">
+              <p class="hint" id="jn-reach-hint">Dé un número de teléfono, un correo electrónico, o ambos.</p>
+              <p class="err" id="jn-reach-err" hidden>Escriba un número de teléfono o un correo electrónico.</p>
+            </div>
+          </div>
+        </div>
+        <fieldset class="wants" id="jn-consents">
+          <legend>Sus opciones</legend>
+          <p class="hint">Cada una es independiente, y ninguna es necesaria para unirse.</p>
+          <label class="want" for="ok-directory"><input type="checkbox" id="ok-directory" value="directory"><span>Anunciar mi negocio en el directorio público de miembros</span></label>
+          <label class="want" for="ok-referrals"><input type="checkbox" id="ok-referrals" value="referrals"><span>Incluirme en los referidos, para que los miembros me envíen clientes y yo les envíe los míos</span></label>
+        </fieldset>
+        <fieldset class="wants" id="jn-waits">
+          <legend>Listas de espera <span>(opcional)</span></legend>
+          <label class="want" for="wait-fund"><input type="checkbox" id="wait-fund" value="fund"><span>Avíseme cuando abra el fondo para nuevos negocios</span></label>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="jn-web">Deje esto vacío</label><input id="jn-web" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="err" id="jn-err" role="alert" hidden></p>
+        <p class="hint" id="jn-consent">Al enviar esto, nos pide que lo contactemos para unirse a la red. Usamos sus datos solo para eso y para las casillas que marcó.</p>
+        <button class="btn" id="jn-go" type="submit" aria-describedby="jn-consent">Únase gratis</button>
+      </form>
+      <div class="panel done" id="jn-done" hidden>
+        <span class="saved" id="jn-done-tag"></span>
+        <h3 class="d" id="jn-done-h" tabindex="-1"></h3>
+        <p class="when" id="jn-done-next"></p>
+        <dl>
+          <div><dt>Nombre</dt><dd id="jn-f-name"></dd></div>
+          <div id="jn-f-biz-row"><dt>Negocio</dt><dd id="jn-f-biz"></dd></div>
+          <div><dt id="jn-f-reach-dt"></dt><dd id="jn-f-reach"></dd></div>
+          <div><dt>Sus opciones</dt><dd id="jn-f-choices"></dd></div>
+        </dl>
+        <button class="btn alt" id="jn-back" type="button">Volver al formulario</button>
+      </div>
+    </div>
+    <form class="panel jn-form" id="ask-form" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" novalidate>
+      <div>
+        <h3 class="jn-h" id="ask-h">Haga una pregunta, o pida una llamada</h3>
+        <p class="hint">Un socio responde por correo electrónico o por teléfono.</p>
+      </div>
+      <div class="jn-fields">
+        <div class="jn-f"><label for="aq-kind">Lo que necesita</label>
+        <select class="inp" id="aq-kind"><option value="question">Una respuesta a una pregunta</option><option value="call">Que le devuelvan la llamada</option></select></div>
+        <div class="jn-f"><label for="aq-name">Su nombre <span>(opcional)</span></label>
+        <input class="inp" id="aq-name" type="text" autocomplete="name" maxlength="80"></div>
+        <div class="jn-f"><label for="aq-email">Correo electrónico</label>
+        <input class="inp" id="aq-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></div>
+        <div class="jn-f"><label for="aq-phone">Teléfono</label>
+        <input class="inp" id="aq-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="jn-f jn-wide"><label for="aq-msg">Su pregunta</label>
+        <textarea class="inp" id="aq-msg" rows="3" maxlength="1500"></textarea></div>
+        <div class="jn-f jn-wide"><label for="aq-times">Buenos horarios para llamarle <span>(para una llamada)</span></label>
+        <input class="inp" id="aq-times" type="text" maxlength="300"></div>
+      </div>
+      <p class="hint">Dé un correo electrónico o un número de teléfono, o ambos. Los usamos solo para responderle.</p>
+      <div class="hp" aria-hidden="true"><label for="aq-web">Deje esto vacío</label><input id="aq-web" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="aq-err" role="alert" hidden></p>
+      <button class="btn" id="aq-go" type="submit">Enviar</button>
+      <p class="hint" id="aq-done" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap has-contact">
+    <div>
+      <h2 class="d">Impact Business Network</h2>
+      <p>Una red gratuita para empezar, operar y hacer crecer un negocio.</p>
+    </div>
+    <div>
+      <h2 class="d">En esta página</h2>
+      <ul>
+        <li><a href="#network">La red gratuita</a></li>
+        <li><a href="directory.html">Directorio de miembros</a></li>
+        <li><a href="#learn">Guías y herramientas gratuitas</a></li>
+        <li><a href="../academy/">La Academia (guías en borrador, en inglés)</a></li>
+        <li><a href="#levels">Los tres niveles</a></li>
+        <li><a href="#count">Cómo se cuentan los referidos</a></li>
+        <li><a href="#free">Cómo sigue siendo gratis</a></li>
+        <li><a href="#fund">Ayuda para nuevos negocios</a></li>
+        <li><a href="#partners">Profesionales</a></li>
+        <li><a href="#join">Cómo unirse</a></li>
+        <li><a href="#ask-form">Haga una pregunta</a></li>
+        <li><a href="account.html">Su cuenta y sus solicitudes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="d">Sitio hermano</h2>
+      <ul>
+        <li><a href="https://lasting-oasis.github.io/impact-business-solutions/">Impact Business Solutions</a></li>
+      </ul>
+      <p>Cada servicio que ofrecemos, con lo que incluye y un precio inicial (en inglés).</p>
+    </div>
+    <div id="contact">
+      <h2 class="d">Contacto</h2>
+      <dl>
+        <div><dt>Correo electrónico</dt><dd><a href="mailto:impactbusinessnetwork07@gmail.com">impactbusinessnetwork07@gmail.com</a></dd></div>
+      </dl>
+    </div>
+    <p class="fine">Al 3 de diciembre de 2026. Nada en esta página es una oferta, un precio ni una promesa de resultados. Todo lo marcado como Próximamente, En desarrollo o Aún no activo es un plan. Esta versión en español fue traducida a máquina; si algo no queda claro, la versión en inglés es la que vale.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){return document.getElementById(id);}
+  function all(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+
+  /* ---------- Menu (phones) ---------- */
+  var menuBtn=$('menu-btn'),menu=$('menu');
+  function setMenu(open){menuBtn.setAttribute('aria-expanded',String(open));menu.hidden=!open;}
+  menuBtn.addEventListener('click',function(){setMenu(menuBtn.getAttribute('aria-expanded')!=='true');});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')){setMenu(false);}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menuBtn.getAttribute('aria-expanded')==='true'){setMenu(false);menuBtn.focus();}
+  });
+
+  /* ---------- Joining ----------
+     With no relay address there is no enrollment. The form is then a preview: it sends and saves nothing,
+     and what it shows afterwards says so before anything else. */
+  var form=$('join-form'),relay=(form.getAttribute('data-relay')||'').replace(/\/$/,'');
+  var go=$('jn-go'),goLabel=go.textContent,err=$('jn-err'),done=$('jn-done');
+  var boxes=all('input[type="checkbox"]',form);
+  var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var busy=false,sent=false;
+
+  function val(id){return $(id).value.trim();}
+  function digits(s){return s.replace(/\D/g,'').length;}
+  function mark(input,messageId,bad){input.setAttribute('aria-invalid',String(bad));$(messageId).hidden=!bad;return !bad;}
+  function named(prefix){return boxes.filter(function(b){return b.id.indexOf(prefix+'-')===0;});}
+  /* The choices in the visitor's own words: the label of each box they ticked. */
+  function choices(){
+    var said=boxes.filter(function(b){return b.checked;}).map(function(b){
+      return form.querySelector('label[for="'+b.id+'"]').textContent.trim();
+    });
+    return said.length?said.join('. ')+'.':'Ninguna marcada.';
+  }
+
+  function checkForm(){
+    var name=$('jn-name'),phone=$('jn-phone'),mail=$('jn-email');
+    var hasPhone=!!val('jn-phone'),hasMail=!!val('jn-email');
+    var okName=mark(name,'jn-name-err',!val('jn-name'));
+    var okPhone=mark(phone,'jn-phone-err',hasPhone&&digits(phone.value)<10);
+    var okMail=mark(mail,'jn-email-err',hasMail&&!EMAIL.test(val('jn-email')));
+    var okReach=hasPhone||hasMail;
+    $('jn-reach-err').hidden=okReach;
+    if(!okReach){phone.setAttribute('aria-invalid','true');}
+    var first=!okName?name:!okReach?phone:!okPhone?phone:!okMail?mail:null;
+    if(first){first.focus();}
+    return !first;
+  }
+  /* A message goes away as soon as its field is put right. */
+  $('jn-name').addEventListener('input',function(){
+    if(!$('jn-name-err').hidden&&val('jn-name')){mark(this,'jn-name-err',false);}
+  });
+  ['jn-phone','jn-email'].forEach(function(id){$(id).addEventListener('input',function(){
+    var phone=$('jn-phone'),mail=$('jn-email'),hasPhone=!!val('jn-phone'),hasMail=!!val('jn-email');
+    if(!$('jn-reach-err').hidden&&(hasPhone||hasMail)){$('jn-reach-err').hidden=true;phone.setAttribute('aria-invalid','false');}
+    if(!$('jn-phone-err').hidden&&(!hasPhone||digits(phone.value)>=10)){mark(phone,'jn-phone-err',false);}
+    if(!$('jn-email-err').hidden&&(!hasMail||EMAIL.test(val('jn-email')))){mark(mail,'jn-email-err',false);}
+  });});
+
+  /* Everything typed is put on the page with textContent, so it can only ever be text. */
+  function showDone(body,reply){
+    var live=!!reply,next;
+    if(live){
+      next='Nos comunicaremos con usted para confirmar su membresía.';
+      if(typeof reply.id==='string'&&reply.id){next+=' Su número de solicitud es '+reply.id+'.';}
+    }else{
+      next='La inscripción todavía no está abierta. Así se vería una solicitud. Los datos son inventados.';
+    }
+    $('jn-done-tag').textContent=live?'Solicitud enviada':'Solo vista previa';
+    $('jn-done-h').textContent=live?'Usted pidió unirse':'No se envió nada, y usted no es miembro';
+    $('jn-done-next').textContent=next;
+    $('jn-f-name').textContent=body.name;
+    $('jn-f-biz').textContent=body.business;
+    $('jn-f-biz-row').hidden=!body.business;
+    $('jn-f-reach-dt').textContent=live?'Lo contactaremos en':'Cómo se contactaría al miembro';
+    $('jn-f-reach').textContent=[body.phone,body.email].filter(Boolean).join(' o ');
+    $('jn-f-choices').textContent=choices();
+    sent=live;
+    form.hidden=true;
+    done.hidden=false;
+    try{$('jn-done-h').focus();}catch(x){}
+  }
+  function backToForm(){
+    if(sent){form.reset();sent=false;}
+    done.hidden=true;
+    form.hidden=false;
+  }
+  $('jn-back').addEventListener('click',function(){backToForm();try{$('jn-name').focus();}catch(x){}});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy||!checkForm()){return;}
+    var body={
+      name:val('jn-name'),business:val('jn-biz'),trade:$('jn-trade').value,town:val('jn-town'),
+      phone:val('jn-phone'),email:val('jn-email')
+    };
+    /* Each consent is sent as its own yes or no, exactly as ticked. */
+    named('ok').forEach(function(b){body[b.value]=b.checked;});
+    body.waitlist=named('wait').filter(function(b){return b.checked;}).map(function(b){return b.value;});
+    body.website=$('jn-web').value;
+    err.hidden=true;
+    if(!relay){showDone(body,null);return;}
+    busy=true;go.disabled=true;go.textContent='Enviando…';
+    var stop=window.AbortController?new AbortController():null;
+    var timer=stop?setTimeout(function(){stop.abort();},15000):0;
+    fetch(relay+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:stop?stop.signal:undefined})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b||{}};},function(){return {ok:false,b:{}};});})
+      .then(function(res){
+        if(!res.ok||!res.b.ok){
+          var refusal=new Error(typeof res.b.error==='string'?res.b.error:'');
+          refusal.fromRelay=true;
+          throw refusal;
+        }
+        showDone(body,res.b);
+      })
+      .catch(function(x){
+        err.textContent=(x&&x.fromRelay&&TL(x.message))||'No pudimos enviar su solicitud. Revise su conexión e inténtelo de nuevo.';
+        err.hidden=false;
+      })
+      .then(function(){clearTimeout(timer);busy=false;go.disabled=false;go.textContent=goLabel;});
+  });
+})();
+</script>
+<script>
+/* Growing and Run requests. Sends only when the relay is set; the person gets a private tracker link back. */
+(function(){
+  var f=document.getElementById('request-form');if(!f){return;}
+  var relay=(f.getAttribute('data-relay')||'').replace(/\/$/,''),err=document.getElementById('rq-err'),go=document.getElementById('rq-go'),done=document.getElementById('rq-done');
+  function v(id){return document.getElementById(id).value.trim();}
+  if(!relay){go.disabled=true;go.textContent='Las solicitudes abren pronto';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    if(!relay){return;}
+    var body={level:v('rq-level'),name:v('rq-name'),business:v('rq-biz'),email:v('rq-email'),phone:v('rq-phone'),note:v('rq-note'),
+              consent:document.getElementById('rq-ok').checked,website:v('rq-web')};
+    if(!body.name){err.textContent='Escriba su nombre.';err.hidden=false;return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)){err.textContent='Escriba un correo electrónico, como nombre@example.com. Es como sigue su solicitud.';err.hidden=false;return;}
+    if(!body.consent){err.textContent='Marque la casilla para aceptar que guardemos estos datos para responder a su solicitud.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Enviando\u2026';
+    fetch(relay+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json();})
+      .then(function(b){
+        if(!b||!b.ok){throw new Error(b&&b.error);}
+        f.querySelectorAll('.jn-fields,.want,#rq-go').forEach(function(x){x.hidden=true;});
+        done.textContent='';done.appendChild(document.createTextNode('Gracias. Su solicitud '+b.id+' fue recibida. Un socio le responderá con una cotización. '));
+        var a=document.createElement('a');a.href=b.track;a.textContent='Siga su solicitud';done.appendChild(a);
+        done.appendChild(document.createTextNode(' (no comparta este enlace), o entre en la página de su cuenta con el mismo correo electrónico.'));done.hidden=false;
+      })
+      .catch(function(x){err.textContent=TL(x&&x.message)||'No pudimos enviar su solicitud. Revise su conexión e inténtelo de nuevo.';err.hidden=false;go.disabled=false;go.textContent='Enviar la solicitud';});
+  });
+})();
+</script>
+<script>
+/* Questions and call requests. */
+(function(){
+  var f=document.getElementById('ask-form');if(!f){return;}
+  var relay=(f.getAttribute('data-relay')||'').replace(/\/$/,''),err=document.getElementById('aq-err'),go=document.getElementById('aq-go'),done=document.getElementById('aq-done');
+  function v(id){return document.getElementById(id).value.trim();}
+  if(!relay){go.disabled=true;go.textContent='Las preguntas abren pronto';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    if(!relay){return;}
+    var body={kind:v('aq-kind'),name:v('aq-name'),email:v('aq-email'),phone:v('aq-phone'),message:v('aq-msg'),times:v('aq-times'),website:v('aq-web')};
+    if(!body.email&&!body.phone){err.textContent='Agregue un correo electrónico o un número de teléfono para que podamos responderle.';err.hidden=false;return;}
+    if(body.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)){err.textContent='Revise el correo electrónico, como nombre@example.com.';err.hidden=false;return;}
+    if(body.kind==='question'&&!body.message){err.textContent='Escriba su pregunta.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Enviando\u2026';
+    fetch(relay+'/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json();})
+      .then(function(b){
+        if(!b||!b.ok){throw new Error(b&&b.error);}
+        f.querySelectorAll('.jn-fields,#aq-go').forEach(function(x){x.hidden=true;});
+        done.textContent='Gracias. Su mensaje '+b.id+' fue recibido, y un socio le responderá.';done.hidden=false;
+      })
+      .catch(function(x){err.textContent=TL(x&&x.message)||'No pudimos enviar su mensaje. Revise su conexión e inténtelo de nuevo.';err.hidden=false;go.disabled=false;go.textContent='Enviar';});
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* The hero scene: the Solutions dot field with a neighborhood standing in it.
+
+   Same camera, same halftone dots, same ripple and the same glossy ball as the sister site's hero, in the
+   Network's colors: black dots on blue that light up yellow where a wave crests. What is new here is that
+   the dots connect. A few made-up businesses stand in the field, joined by dotted links, and the ball is
+   a job passed from one to the next. Each time it lands, the receiver's count goes up and the line above
+   the scene says what happened.
+
+   Press a business (its label is a real button) and it sends a job to a neighbor; the job goes round and
+   one comes back. Tap the bare dots and a new customer drops in and finds the nearest business.
+
+   Needs three.js r128 on window.THREE. Without it, or without WebGL, this returns at once and the flat
+   drawing in the markup stays. Under reduced motion it draws one still frame and answers a press at once. */
+(function(){
+  'use strict';
+  var T=window.THREE;
+  var fig=document.getElementById('net'),holder=document.getElementById('net-view'),stage=document.getElementById('net-stage');
+  var dataEl=document.getElementById('net-data');
+  if(!T||!T.InstancedMesh||!fig||!holder||!stage||!dataEl){return;}
+  var data;
+  try{data=JSON.parse(dataEl.textContent);}catch(x){return;}
+  var copy=document.getElementById('hero-copy'),logEl=document.getElementById('net-log'),statusEl=document.getElementById('net-status');
+
+  /* The sister site's camera, dots and wave, to the number. `rig` grows the camera with the height of the
+     scene, so a taller scene shows more ground and not bigger dots. One thing differs: this scene is
+     taller, so its dots start thinning out sooner with distance, and the far businesses stand in clear air. */
+  var FOV=38,PITCH=24*Math.PI/180,CAM_Y=4.2,CAM_Z=9,G_NEAR=3.4,G_FADE=8,G_FAR=22,BASE_H=368,WAVE=5.2;
+  var TAN=Math.tan(FOV*Math.PI/360),COS=Math.cos(PITCH),SIN=Math.sin(PITCH);
+  var MAX_DOTS=9000,MAX_WIRE=1500,MAX_IMPACTS=10,MAX_SOFT=3,MAX_JOBS=3;
+  var PAD=28,RAMP=96;              /* pixels the dots keep clear of the words, then pixels over which they grow back */
+  var YG=219/255,YB=31/255;        /* the yellow, #FFDB1F, as red 1, green and blue */
+
+  var canvas=document.createElement('canvas'),renderer;
+  try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(x){return;}
+  canvas.setAttribute('aria-hidden','true');
+  var scene=new T.Scene(),camera=new T.PerspectiveCamera(FOV,1,0.1,600);
+  camera.rotation.x=-PITCH;
+  scene.add(new T.AmbientLight(0xffffff,0.7));
+  var sun=new T.DirectionalLight(0xffffff,0.95);
+  sun.position.set(-5,9,7);
+  scene.add(sun);
+
+  var W=0,H=0,aspect=1,rig=1,camY=CAM_Y,camZ=CAM_Z,shift=0,aim=0,sig='';
+  var clock=0,last=0,raf=0,live=false,seen=true,lost=false,pending=0;
+  var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null,calm=!!(mq&&mq.matches);
+
+  function clamp(v,a,b){return v<a?a:v>b?b:v;}
+  function smooth(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v);}
+
+  /* A point on the screen (pixels from the scene's top left) to the ground under it, and back. */
+  function ground(px,py,s){
+    var dx=(px/W*2-1)*TAN*aspect,dy=(1-py/H*2)*TAN,t=camY/(SIN-dy*COS);
+    return {x:s+t*dx,z:camZ-t*(dy*SIN+COS)};
+  }
+  function onScreen(x,y,z,s){
+    var ry=y-camY,rz=z-camZ,yc=ry*COS-rz*SIN,d=-(ry*SIN+rz*COS);
+    return {x:((x-s)/(d*TAN*aspect)+1)*W/2,y:(1-yc/(d*TAN))*H/2,d:d};
+  }
+  function ppu(x,z){return H/(2*TAN*onScreen(x,0,z,0).d);}   /* pixels to one unit of ground, at this spot */
+
+  /* ---------- The businesses and their links ---------- */
+  var byId={};
+  var nodes=data.members.map(function(m){
+    var tag=stage.querySelector('[data-node="'+m.id+'"]');
+    var n={id:m.id,name:m.name,u:m.u,v:m.v,sx:m.side[0],sy:m.side[1],x:0,z:0,r:1,pr:1,px:0,py:0,px0:0,py0:0,
+           got:0,pop:0,tag:tag,badge:tag?tag.querySelector('.tag-n'):null,timer:0,put:''};
+    byId[m.id]=n;
+    return n;
+  });
+  data.members.forEach(function(m){
+    byId[m.id].next=m.next.map(function(id){return byId[id];});
+    byId[m.id].loop=m.loop.map(function(id){return byId[id];});
+  });
+  var links=data.links.map(function(l){return {a:byId[l[0]],b:byId[l[1]],heat:0,at:-1};});
+  function linkOf(a,b){
+    for(var i=0;i<links.length;i++){
+      if((links[i].a===a&&links[i].b===b)||(links[i].a===b&&links[i].b===a)){return links[i];}
+    }
+    return null;
+  }
+  var Rnear=20,ppuNear=1;
+  /* How big a business standing at this spot is drawn, in ground units. Far ones are drawn a little
+     larger than perspective alone would make them, so they stay readable. */
+  function sizeAt(x,z){var p=ppu(x,z);return Rnear*Math.pow(p/ppuNear,0.45)/p;}
+
+  var ringGeo=new T.RingGeometry(0.7,1,56),coreGeo=new T.CircleGeometry(0.36,32);
+  nodes.forEach(function(n){
+    n.mat=new T.MeshBasicMaterial({color:0xffffff,depthTest:false,depthWrite:false});
+    n.ring=new T.Mesh(ringGeo,n.mat);
+    n.core=new T.Mesh(coreGeo,n.mat);
+    n.ring.rotation.x=n.core.rotation.x=-PITCH;
+    n.ring.renderOrder=n.core.renderOrder=2;
+    scene.add(n.ring);
+    scene.add(n.core);
+  });
+
+  function placeNodes(){
+    var sl=stage.offsetLeft,st=stage.offsetTop,sw=stage.offsetWidth,sh=stage.offsetHeight,near=0;
+    nodes.forEach(function(n){
+      n.px0=sl+n.u*sw;n.py0=st+(1-n.v)*sh;
+      var g=ground(n.px0,n.py0,0);
+      n.x=g.x;n.z=g.z;n.p=ppu(n.x,n.z);
+      if(n.p>near){near=n.p;}
+    });
+    Rnear=clamp(W*0.05,18,27);ppuNear=near;
+    nodes.forEach(function(n){n.pr=Rnear*Math.pow(n.p/near,0.45);n.r=n.pr/n.p;});
+  }
+
+  /* Labels are real buttons in the page. Each is kept beside its business, on the side data.py gives it. */
+  function placeTags(){
+    var sl=stage.offsetLeft,st=stage.offsetTop;
+    nodes.forEach(function(n){
+      var s=onScreen(n.x,0,n.z,shift),k=n.pr*(n.sx&&n.sy?0.72:1)+5,put;
+      n.px=s.x;n.py=s.y;
+      if(!n.tag){return;}
+      put='translate('+(s.x+n.sx*k-sl).toFixed(1)+'px,'+(s.y+n.sy*k-st).toFixed(1)+'px) translate('+((n.sx-1)*50)+'%,'+((n.sy-1)*50)+'%)';
+      if(put!==n.put){n.put=put;n.tag.style.transform=put;}
+    });
+  }
+
+  /* ---------- Dots: the field, and the dotted links ---------- */
+  var dotGeo=new T.CircleGeometry(1,24);
+  function dotMesh(max,order){
+    var mesh=new T.InstancedMesh(dotGeo,new T.MeshBasicMaterial({color:0xffffff}),max);
+    mesh.frustumCulled=false;
+    mesh.renderOrder=order;
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    mesh.setColorAt(0,new T.Color(0,0,0));
+    mesh.instanceColor.setUsage(T.DynamicDrawUsage);
+    mesh.count=0;
+    scene.add(mesh);
+    return mesh;
+  }
+  var field=dotMesh(MAX_DOTS,0),wires=dotMesh(MAX_WIRE,1);
+  var fx=new Float32Array(MAX_DOTS),fz=new Float32Array(MAX_DOTS),fb=new Float32Array(MAX_DOTS),fm=new Float32Array(MAX_DOTS),nDots=0,gap=0.5;
+  var wx=new Float32Array(MAX_WIRE),wz=new Float32Array(MAX_WIRE),wr=new Float32Array(MAX_WIRE),wt=new Float32Array(MAX_WIRE),wl=new Uint8Array(MAX_WIRE),nWire=0;
+
+  function wordsBox(){
+    if(!copy){return null;}
+    var c=copy.getBoundingClientRect(),h=holder.getBoundingClientRect();
+    if(c.bottom<=h.top||c.top>=h.bottom||c.right<=h.left||c.left>=h.right){return null;}
+    /* Nothing is drawn above the words or to their left either: a strip of dots there would only be a fringe. */
+    return {l:-1e6,t:-1e6,r:c.right-h.left,b:c.bottom-h.top};
+  }
+  function boxGap(x,y,b){
+    var dx=x<b.l?b.l-x:x>b.r?x-b.r:0,dy=y<b.t?b.t-y:y>b.b?y-b.b:0;
+    return Math.sqrt(dx*dx+dy*dy);
+  }
+  function lineGap(x,y,ax,ay,bx,by){
+    var vx=bx-ax,vy=by-ay,t=clamp(((x-ax)*vx+(y-ay)*vy)/(vx*vx+vy*vy||1),0,1),dx=x-ax-t*vx,dy=y-ay-t*vy;
+    return Math.sqrt(dx*dx+dy*dy);
+  }
+
+  /* The sister site's rows of dots, running away from the camera. Each dot gets a share from 0 to 1:
+     none under the words, around a business or along a link, growing back with distance from them. */
+  function buildField(clear){
+    var gN=G_NEAR*rig,gFade=G_FADE*rig,gF=G_FAR*rig,sp=0.5,g,j,k,K,total,n=0,x,z,s,rpx,fade,m,q,i,d,r0;
+    for(;;){
+      total=0;
+      for(g=gN;g<=gF;g+=sp*0.866){total+=2*Math.ceil(((g*COS+camY*SIN)*TAN*aspect+sp)/sp)+2;}
+      if(total<=MAX_DOTS){break;}
+      sp*=1.15;
+    }
+    gap=sp;r0=sp*0.27;
+    for(g=gN,j=0;g<=gF;g+=sp*0.866,j++){
+      fade=g<gFade?1:Math.max(0,1-(g-gFade)/(gF-gFade));
+      if(fade<0.02){continue;}
+      z=camZ-g;
+      K=Math.ceil(((g*COS+camY*SIN)*TAN*aspect+sp)/sp);
+      for(k=-K;k<=K;k++){
+        x=(k+(j%2?0.5:0))*sp;
+        s=onScreen(x,0,z,0);
+        rpx=r0*H/(2*TAN*s.d);
+        m=clear?smooth((boxGap(s.x,s.y,clear)-PAD)/RAMP):1;
+        for(i=0;i<nodes.length&&m>0;i++){
+          q=nodes[i];
+          d=Math.sqrt((s.x-q.px0)*(s.x-q.px0)+(s.y-q.py0)*(s.y-q.py0));
+          m=Math.min(m,smooth((d-rpx-q.pr*1.3)/(q.pr*0.9)));
+        }
+        for(i=0;i<links.length&&m>0;i++){
+          q=links[i];
+          m=Math.min(m,smooth((lineGap(s.x,s.y,q.a.px0,q.a.py0,q.b.px0,q.b.py0)-rpx-3)/9));
+        }
+        if(m*fade<0.02){continue;}
+        fx[n]=x;fz[n]=z;fb[n]=r0*fade*m;fm[n]=m;n++;
+      }
+    }
+    nDots=n;field.count=n;
+  }
+
+  /* A link is a row of small white dots on the ground between two businesses. They are stepped out along
+     the line as it looks on screen, so a link running away from the camera is dotted as evenly as one
+     running across. */
+  function buildWires(){
+    var n=0;
+    links.forEach(function(l,li){
+      var a=l.a,b=l.b,vx=b.px0-a.px0,vy=b.py0-a.py0,len=Math.sqrt(vx*vx+vy*vy)||1;
+      var run=Math.sqrt((b.x-a.x)*(b.x-a.x)+(b.z-a.z)*(b.z-a.z))||1;
+      var s0=a.pr*1.5,s1=len-b.pr*1.5,stops=[],s,i,f,g;
+      for(s=s0;s<=s1&&stops.length<200;){
+        stops.push(s);
+        g=ground(a.px0+vx*s/len,a.py0+vy*s/len,0);
+        s+=Math.max(4,0.56*sizeAt(g.x,g.z)*ppu(g.x,g.z));
+      }
+      f=stops.length>1?(s1-s0)/(stops[stops.length-1]-s0):1;
+      for(i=0;i<stops.length&&n<MAX_WIRE;i++){
+        s=s0+(stops[i]-s0)*f;
+        g=ground(a.px0+vx*s/len,a.py0+vy*s/len,0);
+        wx[n]=g.x;wz[n]=g.z;wr[n]=0.15*sizeAt(g.x,g.z);
+        wt[n]=Math.sqrt((g.x-a.x)*(g.x-a.x)+(g.z-a.z)*(g.z-a.z))/run;
+        wl[n]=li;n++;
+      }
+    });
+    nWire=n;wires.count=n;
+  }
+
+  /* ---------- Ripples: the sister site's wave, one per landing ---------- */
+  var imp=[];   /* {x,z,t,amp,soft}: soft ones come from the pointer and never crowd out a landing */
+  function impact(x,z,amp,soft){
+    var i,softs=0;
+    if(soft){
+      for(i=0;i<imp.length;i++){if(imp[i].soft){softs++;}}
+      for(i=0;i<imp.length&&softs>=MAX_SOFT;i++){if(imp[i].soft){imp.splice(i,1);softs--;i--;}}
+    }
+    if(imp.length>=MAX_IMPACTS){imp.shift();}
+    imp.push({x:x,z:z,t:clock,amp:amp,soft:!!soft,e:0,a:0});
+  }
+
+  function drawField(){
+    var arr=field.instanceMatrix.array,col=field.instanceColor.array,ni=imp.length,i,k,o=0,c=0,x,z,h,p,dx,dz,q,u,s,m,cap=gap*0.5;
+    for(k=0;k<ni;k++){p=imp[k];p.a=clock-p.t;p.e=p.amp*Math.exp(-p.a/1.5);}
+    for(i=0;i<nDots;i++,o+=16,c+=3){
+      x=fx[i];z=fz[i];
+      h=0.05*Math.sin(x*0.55+clock*0.9)*Math.sin(z*0.45-clock*0.7);
+      for(k=0;k<ni;k++){
+        p=imp[k];dx=x-p.x;dz=z-p.z;
+        q=Math.sqrt(dx*dx+dz*dz)-WAVE*p.a;u=q/(0.9+0.2*p.a);
+        if(u>3||u<-3){continue;}
+        h+=p.e*Math.exp(-u*u)*Math.cos(q*2.1);
+      }
+      m=fm[i];
+      s=fb[i]*Math.max(0.12,1+1.25*h);
+      if(s>cap*m){s=cap*m;}
+      arr[o]=s;arr[o+5]=s*COS;arr[o+6]=-s*SIN;arr[o+9]=s*SIN;arr[o+10]=s*COS;
+      arr[o+12]=x;arr[o+13]=h*0.55*m*m;arr[o+14]=z;arr[o+15]=1;
+      q=h>0.04?Math.min(1,(h-0.04)*3.4):0;   /* the idle swell stays black; a real wave lights up */
+      col[c]=q;col[c+1]=q*YG;col[c+2]=q*YB;
+    }
+    field.instanceMatrix.needsUpdate=true;
+    field.instanceColor.needsUpdate=true;
+  }
+
+  /* Link dots warm to yellow while a job is on the link, and swell under the ball as it passes. */
+  function drawWires(){
+    var arr=wires.instanceMatrix.array,col=wires.instanceColor.array,i,o=0,c=0,l,s,d;
+    for(i=0;i<nWire;i++,o+=16,c+=3){
+      l=links[wl[i]];s=wr[i];
+      if(l.at>=0){d=(wt[i]-l.at)/0.11;s*=1+1.2*Math.exp(-d*d);}
+      arr[o]=s;arr[o+5]=s*COS;arr[o+6]=-s*SIN;arr[o+9]=s*SIN;arr[o+10]=s*COS;
+      arr[o+12]=wx[i];arr[o+13]=0;arr[o+14]=wz[i];arr[o+15]=1;
+      col[c]=1;col[c+1]=1-(1-YG)*l.heat;col[c+2]=1-(1-YB)*l.heat;
+    }
+    wires.instanceMatrix.needsUpdate=true;
+    wires.instanceColor.needsUpdate=true;
+  }
+
+  /* ---------- The ball: the sister site's, in yellow. Here it is a job. ---------- */
+  var ballGeo=new T.SphereGeometry(1,40,28),ballMat=new T.MeshPhongMaterial({color:0xFFDB1F,specular:0xffffff,shininess:70});
+  var shadeGeo=new T.CircleGeometry(1,28),shadeMat=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.3,depthWrite:false});
+  var balls=[];
+  function newBall(x,z,y){
+    var b={mesh:new T.Mesh(ballGeo,ballMat),shade:new T.Mesh(shadeGeo,shadeMat),x:x,z:z,y:y,mode:'rest',t:0,dur:1,
+           at:null,to:null,ax:0,az:0,ay:0,arc:0,drop:0,link:null,dir:1,base:y,hop:0,bounce:9,sq:0,grow:1,fade:1,wait:0,next:null};
+    b.mesh.renderOrder=4;
+    b.shade.renderOrder=3;
+    b.shade.rotation.x=-Math.PI/2;
+    scene.add(b.shade);
+    scene.add(b.mesh);
+    balls.push(b);
+    return b;
+  }
+  function removeBall(b){
+    var i=balls.indexOf(b);
+    if(i>=0){balls.splice(i,1);}
+    if(b.link){b.link.at=-1;}
+    scene.remove(b.mesh);
+    scene.remove(b.shade);
+  }
+  function ballSize(b){return 0.66*sizeAt(b.x,b.z);}
+  function land(b,base,hop){b.base=base;b.y=base;b.hop=hop;b.bounce=0;b.sq=1;b.mode='rest';}
+
+  /* Lob the ball from where it is to a business. `then` runs as it lands. */
+  function fly(b,to,then){
+    var from=b.at,p=onScreen(b.x,0,b.z,0),dist=Math.sqrt((p.x-to.px0)*(p.x-to.px0)+(p.y-to.py0)*(p.y-to.py0));
+    b.ax=b.x;b.az=b.z;b.ay=b.y;b.to=to;b.at=null;b.t=0;b.mode='fly';b.next=then;b.wait=0;
+    b.dur=clamp(0.5+dist/520,0.65,1.15);
+    b.arc=clamp(dist*0.3,28,110)/ppu((b.x+to.x)/2,(b.z+to.z)/2);
+    b.link=from?linkOf(from,to):null;
+    b.dir=b.link&&b.link.a===from?1:-1;
+    if(b.link){b.link.heat=1;}
+  }
+
+  function moveBall(b,dt){
+    var s,then;
+    b.t+=dt;
+    if(b.grow<1){b.grow=Math.min(1,b.grow+dt/0.16);}
+    if(b.sq>0){b.sq=Math.max(0,b.sq-dt/0.22);}
+    if(b.mode==='fly'){
+      s=Math.min(1,b.t/b.dur);
+      b.x=b.ax+(b.to.x-b.ax)*s;b.z=b.az+(b.to.z-b.az)*s;b.y=b.ay*(1-s)+b.arc*4*s*(1-s);
+      if(b.link){b.link.heat=1;b.link.at=b.dir>0?s:1-s;}
+      if(s>=1){
+        if(b.link){b.link.at=-1;b.link=null;}
+        b.at=b.to;b.x=b.to.x;b.z=b.to.z;
+        land(b,0,0.55*b.to.r);
+        then=b.next;b.next=null;
+        if(then){then(b);}
+      }
+    }else if(b.mode==='fall'){
+      s=Math.min(1,b.t/0.5);
+      b.y=b.base+b.drop*(1-s*s);
+      if(s>=1){
+        impact(b.x,b.z,1);
+        land(b,b.base,0.9*b.base);
+        then=b.next;b.next=null;
+        if(then){then(b);}
+      }
+    }else if(b.mode==='out'){
+      b.fade=Math.max(0,1-b.t/0.28);
+      if(b.fade<=0){then=b.next;b.next=null;removeBall(b);if(then){then(b);}}
+    }else{
+      if(b.bounce<0.4){b.bounce+=dt;s=Math.min(1,b.bounce/0.4);b.y=b.base+b.hop*Math.sin(Math.PI*s)*(1-s);}
+      if(b.wait>0){
+        b.wait-=dt;
+        if(b.wait<=0){b.wait=0;then=b.next;b.next=null;if(then){then(b);}}
+      }
+    }
+  }
+
+  function placeBall(b){
+    var r=ballSize(b)*b.grow*b.fade,q=b.sq,lift=clamp(b.y/(b.arc||b.drop||1),0,1),sr=r*(0.95-0.3*lift);
+    b.mesh.visible=r>0.004;
+    b.mesh.position.set(b.x,b.y,b.z);
+    b.mesh.scale.set(r*(1+0.12*q),r*(1-0.22*q),r*(1+0.12*q));
+    b.shade.visible=b.mesh.visible&&b.y>0.01;
+    b.shade.position.set(b.x,0.02,b.z);
+    b.shade.scale.set(sr,sr,1);
+  }
+
+  /* ---------- What the scene says and counts ---------- */
+  var hold=0;
+  function fill(line,from,to){return line.replace('{from}',from?from.name:'').replace('{to}',to?to.name:'');}
+  /* own: part of a job the visitor set off, so it is always written and keeps the line for a moment.
+     aloud: also told to screen readers. Jobs nobody asked for are written but never announced. */
+  function write(text,own,aloud){
+    if(!own&&clock<hold){return;}
+    if(logEl){logEl.textContent=text;}
+    if(own){hold=clock+2.6;}
+    if(aloud&&statusEl){statusEl.textContent=text;}
+  }
+  function showCount(n){
+    if(!n.badge){return;}
+    n.badge.textContent=String(n.got);
+    n.badge.hidden=false;
+    if(n.got<1){n.badge.setAttribute('data-none','');}else{n.badge.removeAttribute('data-none');}
+  }
+  function flash(n){
+    if(!n.tag){return;}
+    n.tag.classList.add('is-hit');
+    clearTimeout(n.timer);
+    n.timer=setTimeout(function(){n.tag.classList.remove('is-hit');},420);
+  }
+  function arrive(n,amp){
+    n.got++;n.pop=1;
+    showCount(n);
+    flash(n);
+    impact(n.x,n.z,amp);
+  }
+  function nearest(px,py){
+    var best=null,far=1e12;
+    nodes.forEach(function(n){
+      var d=(n.px0-px)*(n.px0-px)+(n.py0-py)*(n.py0-py);
+      if(d<far){far=d;best=n;}
+    });
+    return best;
+  }
+
+  /* ---------- Jobs ---------- */
+  var jobs=[],amb=null,stillOn=null;
+
+  /* One job is always going round on its own, so the scene is never at rest. */
+  function wander(b){
+    var here=b.at,open,to;
+    if(amb.first){to=byId[data.story[1]];amb.first=false;}
+    else{
+      open=here.next.filter(function(n){return n!==amb.prev;});
+      if(!open.length){open=here.next;}
+      to=open[Math.floor(Math.random()*open.length)];
+    }
+    amb.prev=here;
+    fly(b,to,function(){
+      arrive(to,0.7);
+      write(fill(data.say.sent,here,to),false,false);
+      b.wait=1.5+Math.random()*0.9;b.next=wander;
+    });
+  }
+  function leave(b,job,after){
+    b.wait=after;
+    b.next=function(){
+      b.mode='out';b.t=0;
+      b.next=function(){var i=jobs.indexOf(job);if(i>=0){jobs.splice(i,1);}};
+    };
+  }
+
+  /* A still picture of a job that has just landed on a business: used under reduced motion. */
+  function showStill(n){
+    stillOn=n;
+    imp.length=0;
+    impact(n.x,n.z,0.9);
+    imp[0].t=clock-0.75;
+    var b=amb.ball;
+    b.at=n;b.x=n.x;b.z=n.z;b.y=0;b.base=0;b.mode='rest';b.bounce=9;b.sq=0;b.wait=0;b.next=null;
+  }
+
+  /* The visitor presses a business: it sends a job to a neighbor, the job goes round, and one comes back. */
+  function press(n){
+    var path=n.loop.concat([n]),k=0,b,job,i;
+    if(!live){return;}
+    if(calm){
+      path.forEach(function(q){q.got++;showCount(q);});
+      links.forEach(function(l){l.heat=0;});
+      for(i=0;i<path.length;i++){linkOf(i?path[i-1]:n,path[i]).heat=1;}
+      showStill(n);
+      flash(n);
+      write(fill(data.say.back,n,null),true,true);
+      draw();
+      return;
+    }
+    if(jobs.length>=MAX_JOBS){return;}
+    b=newBall(n.x,n.z,0);
+    b.at=n;b.grow=0;
+    job={ball:b};
+    jobs.push(job);
+    n.pop=Math.max(n.pop,0.6);
+    flash(n);
+    (function pass(){
+      var from=b.at,to=path[k];
+      fly(b,to,function(){
+        arrive(to,0.9);
+        if(k===path.length-1){
+          write(fill(data.say.back,n,null),true,true);
+          leave(b,job,0.5);
+        }else{
+          write(fill(data.say.sent,from,to),true,k===0);
+          k++;b.wait=0.4;b.next=pass;
+        }
+      });
+    })();
+  }
+
+  /* The visitor taps the bare dots: a new customer drops in and goes to the nearest business. */
+  function customer(px,py){
+    var g=ground(px,py,shift),p=onScreen(g.x,0,g.z,0),to=nearest(p.x,p.y),b,job;
+    if(!live||!to){return;}
+    if(calm){
+      to.got++;showCount(to);
+      links.forEach(function(l){l.heat=0;});
+      showStill(to);
+      flash(to);
+      write(fill(data.say.found,null,to),true,true);
+      draw();
+      return;
+    }
+    if(jobs.length>=MAX_JOBS){return;}
+    b=newBall(g.x,g.z,0);
+    b.base=ballSize(b);b.drop=7*rig;b.y=b.base+b.drop;b.grow=0;b.mode='fall';b.t=0;
+    job={ball:b};
+    jobs.push(job);
+    b.next=function(){
+      b.wait=0.45;
+      b.next=function(){
+        fly(b,to,function(){
+          arrive(to,0.9);
+          write(fill(data.say.found,null,to),true,true);
+          leave(b,job,0.5);
+        });
+      };
+    };
+  }
+
+  /* ---------- One frame ---------- */
+  function step(dt){
+    var want=aim*0.14*rig;
+    clock+=dt;
+    while(imp.length&&clock-imp[0].t>6){imp.shift();}
+    if(Math.abs(want-shift)>0.0004){
+      shift+=(want-shift)*Math.min(1,dt*5);
+      camera.position.x=shift;
+      placeTags();
+    }
+    links.forEach(function(l){if(l.at<0&&l.heat>0){l.heat=Math.max(0,l.heat-dt/1.6);}});
+    nodes.forEach(function(n){if(n.pop>0){n.pop=Math.max(0,n.pop-dt/0.7);}});
+    balls.slice().forEach(function(b){moveBall(b,dt);});
+  }
+  function draw(){
+    drawField();
+    drawWires();
+    nodes.forEach(function(n){
+      var e=n.pop,s=n.r*(1+0.3*e*e);
+      n.ring.position.set(n.x,0,n.z);
+      n.core.position.set(n.x,0,n.z);
+      n.ring.scale.set(s,s,1);
+      n.core.scale.set(n.r,n.r,1);
+      n.mat.color.setRGB(1,1-(1-YG)*e,1-(1-YB)*e);
+    });
+    balls.forEach(placeBall);
+    renderer.render(scene,camera);
+  }
+  function tick(ts){
+    raf=requestAnimationFrame(tick);
+    var dt=last?Math.min(0.05,(ts-last)/1000):0.016;
+    last=ts;
+    step(dt);
+    draw();
+  }
+  function run(){
+    var should=live&&!calm&&!lost&&seen&&!document.hidden;
+    if(should&&!raf){last=0;raf=requestAnimationFrame(tick);}
+    else if(!should&&raf){cancelAnimationFrame(raf);raf=0;}
+  }
+
+  /* ---------- Fitting the scene to its box ---------- */
+  function layout(){
+    var w=holder.clientWidth,h=holder.clientHeight,clear,now;
+    if(!w||!h){return false;}
+    clear=wordsBox();
+    now=[w,h,stage.offsetLeft,stage.offsetTop,stage.offsetWidth,stage.offsetHeight,
+         clear?Math.round(clear.r)+' '+Math.round(clear.b):''].join(' ');
+    if(now===sig){return true;}
+    sig=now;
+    W=w;H=h;aspect=W/H;rig=clamp(H/BASE_H,1,2.4);camY=CAM_Y*rig;camZ=CAM_Z*rig;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setSize(W,H,false);
+    camera.aspect=aspect;
+    camera.position.set(shift,camY,camZ);
+    camera.updateProjectionMatrix();
+    placeNodes();
+    buildWires();
+    buildField(clear);
+    placeTags();
+    balls.forEach(function(b){if(b.at){b.x=b.at.x;b.z=b.at.z;}});
+    if(calm&&stillOn){showStill(stillOn);}
+    return true;
+  }
+  function begin(){
+    var a=byId[data.story[0]],b=byId[data.story[1]],ball=newBall(a.x,a.z,0);
+    ball.at=a;
+    amb={ball:ball,prev:null,first:true};
+    if(calm){
+      /* One still frame: the first job, already delivered. */
+      amb.first=false;amb.prev=a;
+      b.got=1;showCount(b);
+      linkOf(a,b).heat=1;
+      clock=10;
+      showStill(b);
+    }else{
+      ball.wait=0.9;ball.next=wander;
+    }
+    holder.insertBefore(canvas,holder.firstChild);
+    live=true;
+    fig.classList.add('is-live');
+    nodes.forEach(function(n){
+      if(n.tag){n.tag.disabled=false;}
+      showCount(n);
+    });
+  }
+  function fit(){
+    if(!layout()){return;}
+    if(!live){begin();}
+    if(!raf){draw();}
+    run();
+  }
+  function fitSoon(){
+    if(!pending){pending=requestAnimationFrame(function(){pending=0;fit();});}
+  }
+
+  /* ---------- Listening ---------- */
+  nodes.forEach(function(n){
+    if(n.tag){n.tag.addEventListener('click',function(){press(n);});}
+  });
+  canvas.addEventListener('click',function(e){
+    var r=canvas.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,hit=null,best=1e9;
+    nodes.forEach(function(n){
+      var d=Math.sqrt((n.px-px)*(n.px-px)+(n.py-py)*(n.py-py));
+      if(d<=Math.max(n.pr*1.4,20)&&d<best){best=d;hit=n;}
+    });
+    if(hit){press(hit);}else{customer(px,py);}
+  });
+  /* A mouse moving over the scene shifts the view a little, so near things slide past far ones, and
+     leaves a small ripple where it crosses the dots. The whole box listens, labels included, so the view
+     does not jump when the pointer slides from the dots onto a label. */
+  var rippled=0;
+  holder.addEventListener('pointermove',function(e){
+    var r,px,py,g,now;
+    if(calm||!live||e.pointerType!=='mouse'){return;}
+    r=holder.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+    aim=clamp(px/W*2-1,-1,1);
+    now=Date.now();
+    if(e.target===canvas&&now-rippled>240){rippled=now;g=ground(px,py,shift);impact(g.x,g.z,0.2,true);}
+  });
+  holder.addEventListener('pointerleave',function(){aim=0;});
+  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();lost=true;run();});
+  canvas.addEventListener('webglcontextrestored',function(){lost=false;run();if(!raf&&live){draw();}});
+
+  if(window.ResizeObserver){
+    var watch=new ResizeObserver(fitSoon);
+    watch.observe(holder);
+    if(copy){watch.observe(copy);}
+  }else{
+    window.addEventListener('resize',fitSoon);
+  }
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(seenNow){seen=seenNow[seenNow.length-1].isIntersecting;run();}).observe(holder);
+  }
+  document.addEventListener('visibilitychange',run);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitSoon);}
+
+  /* If the visitor turns reduced motion on or off while the page is open, follow them. */
+  function calmChanged(){
+    calm=mq.matches;
+    if(!live){return;}
+    jobs.slice().forEach(function(job){removeBall(job.ball);});
+    jobs.length=0;
+    links.forEach(function(l){l.at=-1;});
+    var b=amb.ball,n=b.at||b.to||byId[data.story[1]];
+    if(calm){showStill(n);}
+    else{stillOn=null;b.at=n;b.x=n.x;b.z=n.z;b.y=0;b.base=0;b.mode='rest';b.bounce=9;b.wait=1;b.next=wander;}
+    run();
+    if(!raf){draw();}
+  }
+  if(mq){
+    if(mq.addEventListener){mq.addEventListener('change',calmChanged);}
+    else if(mq.addListener){mq.addListener(calmChanged);}
+  }
+
+  /* For the page checks: what the scene reports about itself, and a way to draw one frame on request. */
+  window.__ibnNet={
+    state:function(){
+      var got={},at={};
+      nodes.forEach(function(n){got[n.id]=n.got;at[n.id]={x:n.px,y:n.py,r:n.pr};});
+      return {live:live,running:raf!==0,calm:calm,clock:clock,dots:nDots,balls:balls.length,jobs:jobs.length,got:got,at:at};
+    },
+    frame:function(){draw();return canvas;}
+  };
+
+  fit();
+})();
+</script>
+
+<script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});</script>
+</body>
+</html>
