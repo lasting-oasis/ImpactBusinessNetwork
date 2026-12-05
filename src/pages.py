@@ -373,11 +373,59 @@ else{(sess()?api('/api/profile').then(function(r){ME=r.b&&r.b.member;},function(
   .catch(function(x){$('d-msg').textContent=TL(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
 """
 
+PRIVACY_BODY = """<section class="prose">
+  <h1 class="d">Privacy</h1>
+  <p class="lede">What Impact Business Network collects through this website, why, where it is kept and who sees it. Last updated December 5, 2026.</p>
+
+  <h2 class="d">What we collect, and only when you send it</h2>
+  <ul class="list">
+    <li><b>Joining the network:</b> your name, business, trade, town or zip code, phone and/or email, and the boxes you tick.</li>
+    <li><b>Requests for Growing or Run:</b> your name, business, email, phone if you give it, and what you write. You tick a box to agree we keep these details to answer you.</li>
+    <li><b>Questions and call requests:</b> your name if you give it, your email and/or phone, your question and good times to call.</li>
+    <li><b>Signing in:</b> your email address. With email sign-in we send a six-digit code to it. With Google sign-in, Google tells us your email address and name, and nothing else.</li>
+    <li><b>Member profiles:</b> what you type on your account page. It is shown in the public directory only if you tick both the listing box and the agreement box, and only after a partner checks it.</li>
+    <li><b>Referrals and team-ups:</b> the name, contact details and job a sender types, after they tick a box agreeing that we pass them to that one business.</li>
+  </ul>
+  <p>The site has no advertising, no analytics and no tracking cookies.</p>
+
+  <h2 class="d">Why we use it</h2>
+  <p>Only to answer what you sent: to confirm your membership, to quote and follow your request, to answer your question, to let you sign in, to show the directory listing you asked for, and to pass a referral to the business it was sent to. We do not sell your details or use them for advertising.</p>
+
+  <h2 class="d">Who sees it</h2>
+  <ul class="list">
+    <li><b>The Network's partners and associates,</b> who answer requests. They see joins, requests, questions and new profiles in the Network's private workspace on Discord. A referral's contact details go to the business it was sent to, not to Discord.</li>
+    <li><b>Anyone,</b> for a directory listing you chose to make public, and only the contact details you chose to show.</li>
+    <li><b>The companies that run the services the site uses:</b> Cloudflare (the website connection and where records are kept), Google (the email that sends sign-in codes, and Google sign-in if you use it), GitHub (which hosts the pages) and Discord (the private workspace). The homepage also loads a drawing library from Cloudflare's code library, which sees your browser's request like any website.</li>
+  </ul>
+
+  <h2 class="d">How long it is kept</h2>
+  <ul class="list">
+    <li>A sign-in code works once, for 10 minutes, and is stored only in scrambled form.</li>
+    <li>Signing in keeps you signed in on that browser for up to 30 days, or until you sign out.</li>
+    <li>To stop the forms being misused, the site counts requests from each connection for one hour, then the count is deleted.</li>
+    <li>Requests, questions, profiles and referrals are kept while the Network needs them to serve you, or until you ask us to delete them.</li>
+  </ul>
+
+  <h2 class="d">Your choices</h2>
+  <ul class="list">
+    <li>Take your directory listing down at any time on your account page: it disappears straight away.</li>
+    <li>Ask us what we hold about you, to correct it, or to delete it, by emailing the address below.</li>
+    <li>Ask us to stop contacting you, in any words, and we will.</li>
+  </ul>
+
+  <h2 class="d">Contact</h2>
+  <p>Email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+  <p class="hint">This page describes how the site works today. It is not legal advice, and it will be updated if anything changes.</p>
+</section>"""
+
+PRIVACY_SCRIPT = ""
+
 
 def render(fonts, page):
     shell = (pathlib_read("pages.html"))
     body, script, title = {"track": (TRACK_BODY, TRACK_SCRIPT, "Your request"), "account": (ACCOUNT_BODY, ACCOUNT_SCRIPT, "Your account"),
-                           "directory": (DIRECTORY_BODY, DIRECTORY_SCRIPT, "Member directory")}[page]
+                           "directory": (DIRECTORY_BODY, DIRECTORY_SCRIPT, "Member directory"),
+                           "privacy": (PRIVACY_BODY.replace("{{CONTACT_EMAIL}}", html.escape(D.CONTACT["email"])), PRIVACY_SCRIPT, "Privacy")}[page]
     out = shell
     for key, value in (("{{TITLE}}", title), ("{{FONTS}}", fonts), ("{{RELAY_URL}}", html.escape(D.RELAY_URL, quote=True)),
                        ("{{GOOGLE_CLIENT_ID}}", html.escape(getattr(D, "GOOGLE_CLIENT_ID", ""), quote=True)), ("{{PAGE}}", page),

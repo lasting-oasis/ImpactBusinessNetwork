@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Privacidad · Impact Business Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#FFF;--mist:#DCE3F8;--pop:#FFDB1F;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:52rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-size:1.375rem;text-decoration:none}
+.head a.back{font-weight:600;font-size:.9375rem}
+.head .tools{display:flex;gap:1.25rem;align-items:center}
+.head a.lang{font-weight:700;font-size:.9375rem}
+main{padding-block:2rem 4rem}
+h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
+.lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
+.card{margin-top:1.75rem;padding:1.5rem 1.25rem;background:var(--sheet);color:var(--ink);border:3px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink)}
+.card h2{font-size:1.75rem;line-height:1;margin-bottom:.75rem}
+.now b{display:block;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95;color:var(--paper)}
+.now span{font-weight:600;color:var(--ink-soft)}
+.stops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.3rem;margin-top:1.25rem}
+.stops li{font-size:.8125rem;font-weight:700;line-height:1.15;padding-top:.6rem;border-top:.45rem solid var(--mist);color:var(--ink-soft)}
+.stops li.done{border-top-color:var(--ink);color:var(--ink)}
+.stops li.cur{border-top-color:var(--paper);color:var(--paper)}
+@media(max-width:34rem){.stops{grid-template-columns:1fr}.stops li{padding:.35rem 0 .35rem .7rem;border-top:0;border-left:.45rem solid var(--mist)}
+  .stops li.done{border-left-color:var(--ink)}.stops li.cur{border-left-color:var(--paper)}}
+.list li{padding:.55rem 0;border-top:1px solid var(--mist)}
+.list li:first-child{border-top:0}
+.when{display:block;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.step.ok::before{content:"\2713  ";font-weight:800}
+.step::before{content:"\25CB  "}
+.proof{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--mist)}
+.proof:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:3px solid var(--ink);background:var(--pop);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.quiet{background:var(--sheet)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.inp{width:100%;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
+label{font-size:.875rem;font-weight:700}
+.field{display:grid;gap:.35rem}
+.err{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
+.hint{font-size:.9375rem;color:var(--ink-soft)}
+.foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+.net-h{margin-top:3rem;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95}
+.grid2{display:grid;gap:.8rem}@media(min-width:40rem){.grid2{grid-template-columns:1fr 1fr}}
+.checks{display:grid;gap:.45rem;margin-top:1rem}.checks label,.tick{font-weight:600;font-size:.9375rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:1rem 0}
+.tally li{display:grid;border-top:.45rem solid var(--ink);padding-top:.4rem;font-weight:700;font-size:.875rem}
+.tally b{font-size:2.5rem;line-height:1;color:var(--paper)}
+.month{width:auto}
+.search{margin-top:1.5rem;max-width:30rem}
+.dir{display:grid;gap:0}
+.dir .meta{font-weight:700;color:var(--paper);margin-bottom:.5rem}
+.dir .contact{margin:.6rem 0;font-weight:600}
+.refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.prose h2{margin-top:2rem;font-size:1.5rem}.prose p,.prose li{max-width:46rem}.prose .list li{padding:.35rem 0}
+.share .inp{flex:1 1 16rem}
+.code{font-size:1.5rem;letter-spacing:.04em;color:var(--paper)}
+.codefind{margin-top:1rem;align-items:end}.codefind .field{flex:0 1 14rem}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><span class="tools"><a class="lang" data-lang-switch href="../privacy.html" hreflang="en" lang="en">English</a><a class="back" href="./">Volver al sitio</a></span></div></header>
+<main class="wrap" id="app" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" data-google="" data-page="privacy">
+<section class="prose">
+  <h1 class="d">Privacidad</h1>
+  <p class="lede">Lo que Impact Business Network recopila a través de este sitio web, por qué, dónde se guarda y quién lo ve. Última actualización: 5 de diciembre de 2026.</p>
+
+  <h2 class="d">Lo que recopilamos, y solo cuando usted lo envía</h2>
+  <ul class="list">
+    <li><b>Unirse a la red:</b> su nombre, negocio, oficio, ciudad o código postal, teléfono y/o correo electrónico, y las casillas que marque.</li>
+    <li><b>Solicitudes de Growing o Run:</b> su nombre, negocio, correo electrónico, teléfono si lo da, y lo que escriba. Usted marca una casilla para aceptar que guardemos estos datos para responderle.</li>
+    <li><b>Preguntas y solicitudes de llamada:</b> su nombre si lo da, su correo electrónico y/o teléfono, su pregunta y buenos horarios para llamarle.</li>
+    <li><b>Entrar a su cuenta:</b> su correo electrónico. Al entrar por correo le enviamos un código de seis dígitos. Al entrar con Google, Google nos da su correo electrónico y su nombre, y nada más.</li>
+    <li><b>Perfiles de miembros:</b> lo que escribe en la página de su cuenta. Se muestra en el directorio público solo si marca la casilla del anuncio y la de aceptación, y solo después de que un socio lo revise.</li>
+    <li><b>Referidos y trabajos en equipo:</b> el nombre, los datos de contacto y el trabajo que escribe quien lo envía, después de marcar una casilla aceptando que los pasemos a ese único negocio.</li>
+  </ul>
+  <p>El sitio no tiene publicidad, ni analítica, ni cookies de rastreo.</p>
+
+  <h2 class="d">Para qué lo usamos</h2>
+  <p>Solo para responder a lo que usted envió: confirmar su membresía, cotizar y dar seguimiento a su solicitud, responder a su pregunta, dejarlo entrar a su cuenta, mostrar el anuncio del directorio que pidió y pasar un referido al negocio al que se envió. No vendemos sus datos ni los usamos para publicidad.</p>
+
+  <h2 class="d">Quién lo ve</h2>
+  <ul class="list">
+    <li><b>Los socios y asociados de la Red,</b> que responden las solicitudes. Ven las inscripciones, solicitudes, preguntas y perfiles nuevos en el espacio de trabajo privado de la Red en Discord. Los datos de contacto de un referido van al negocio al que se envió, no a Discord.</li>
+    <li><b>Cualquier persona,</b> en el caso de un anuncio del directorio que usted eligió hacer público, y solo con los datos de contacto que eligió mostrar.</li>
+    <li><b>Las empresas que operan los servicios que usa el sitio:</b> Cloudflare (la conexión del sitio y donde se guardan los registros), Google (el correo que envía los códigos para entrar, y la entrada con Google si la usa), GitHub (que aloja las páginas) y Discord (el espacio de trabajo privado). La página principal también carga una biblioteca de dibujo desde la biblioteca de código de Cloudflare, que ve la solicitud de su navegador como cualquier sitio web.</li>
+  </ul>
+
+  <h2 class="d">Cuánto tiempo se guarda</h2>
+  <ul class="list">
+    <li>Un código para entrar sirve una sola vez, durante 10 minutos, y se guarda solo en forma cifrada.</li>
+    <li>Al entrar, su sesión sigue abierta en ese navegador hasta 30 días, o hasta que salga.</li>
+    <li>Para evitar el mal uso de los formularios, el sitio cuenta las solicitudes de cada conexión durante una hora, y después borra la cuenta.</li>
+    <li>Las solicitudes, preguntas, perfiles y referidos se guardan mientras la Red los necesite para atenderle, o hasta que nos pida borrarlos.</li>
+  </ul>
+
+  <h2 class="d">Sus opciones</h2>
+  <ul class="list">
+    <li>Quite su anuncio del directorio cuando quiera en la página de su cuenta: desaparece de inmediato.</li>
+    <li>Pídanos ver lo que tenemos sobre usted, corregirlo o borrarlo, escribiendo a la dirección de abajo.</li>
+    <li>Pídanos dejar de contactarlo, con las palabras que sea, y lo haremos.</li>
+  </ul>
+
+  <h2 class="d">Contacto</h2>
+  <p>Correo electrónico <a href="mailto:impactbusinessnetwork07@gmail.com">impactbusinessnetwork07@gmail.com</a>.</p>
+  <p class="hint">Esta página describe cómo funciona el sitio hoy. No es asesoría legal, y se actualizará si algo cambia.</p>
+</section>
+</main>
+<script>
+
+document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});
+</script>
+</body>
+</html>

@@ -327,11 +327,11 @@ def build(out_dir, local_font=None, local_three=None):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
     import pages
-    for name in ("track", "account", "directory"):   # the pages that go with the relay
+    for name in ("track", "account", "directory", "privacy"):   # the pages that go with the relay, and the privacy page
         (out / f"{name}.html").write_text(pages.render(fonts(local_font), name), encoding="utf-8")
     import spanish                                    # the same pages in Spanish, under es/
     (out / "es").mkdir(exist_ok=True)
-    for name in ("index", "track", "account", "directory"):
+    for name in ("index", "track", "account", "directory", "privacy"):
         english = (out / f"{name}.html").read_text(encoding="utf-8")
         left = spanish.missing(english)
         if left:
