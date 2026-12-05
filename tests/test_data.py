@@ -48,7 +48,7 @@ class Marks(unittest.TestCase):
     def test_only_what_exists_is_marked_as_available(self):
         # What the owner opened on 4 December 2026. The member features are still planned.
         available = {row[0] for name in ("NETWORK", "SHELVES", "LEVELS", "STAYS_FREE") for row in getattr(D, name) if row[-1] == "now"}
-        self.assertEqual(available, {"Guides", "Prompts", "Templates and checklists", "Automation guides", "found", "growing", "run",
+        self.assertEqual(available, {"Guides", "Prompts", "Templates and checklists", "Automation guides", "Software setup", "Blueprints", "found", "growing", "run",
                                      "A page in the member directory", "Referrals between members", "A statement each month",
                                      "Other owners to work with"})
 
@@ -77,9 +77,9 @@ class Network(unittest.TestCase):
         self.assertTrue(3 <= len(D.NETWORK) <= 4)
         self.assertEqual({row[2] for row in D.NETWORK}, {"now"})
 
-    def test_the_resource_center_has_six_shelves_and_four_are_open(self):
+    def test_the_resource_center_has_six_shelves_and_all_are_open(self):
         self.assertEqual(len(D.SHELVES), 6)
-        self.assertEqual([row[2] for row in D.SHELVES], ["now", "now", "now", "now", "soon", "soon"])
+        self.assertEqual({row[2] for row in D.SHELVES}, {"now"})
         titles = [row[0] for row in D.SHELVES]
         self.assertEqual(len(titles), len(set(titles)))
 

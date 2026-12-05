@@ -69,12 +69,13 @@ TEXT = {
     "are open to people anywhere.": "están abiertas a personas de cualquier lugar (en inglés).",
     # learn
     "Free guides and tools, for anyone": "Guías y herramientas gratuitas, para cualquiera",
-    "The Academy holds what we learn, written so you can do it yourself. It is free, and open to people anywhere. The first 41 guides are published as":
-        "La Academia reúne lo que aprendemos, escrito para que usted lo pueda hacer por su cuenta. Es gratis y está abierta a personas de cualquier lugar. Las primeras 41 guías están publicadas como",
+    "The Academy holds what we learn, written so you can do it yourself. It is free, and open to people anywhere. The first 46 guides are published as":
+        "La Academia reúne lo que aprendemos, escrito para que usted lo pueda hacer por su cuenta. Es gratis y está abierta a personas de cualquier lugar. Las primeras 46 guías están publicadas como",
     "drafts": "borradores",
     ": none has been checked by a professional or tested by a business owner yet, so they are not legal, tax or financial advice. Each guide says what has been checked.":
         ": ningún profesional las ha revisado ni ningún dueño de negocio las ha probado todavía, así que no son asesoría legal, fiscal ni financiera. Cada guía dice qué se ha revisado. Por ahora las guías están solo en inglés.",
     "Open the Academy": "Abrir la Academia (en inglés)",
+    "See the draft Blueprints": "Ver los Planos en borrador (en inglés)",
     "Step-by-step guides to everyday business tasks.": "Guías paso a paso para las tareas diarias de un negocio.",
     "Prompts": "Instrucciones para IA",
     "Prompts for writing, replying and planning with AI tools.": "Instrucciones para escribir, responder y planear con herramientas de IA.",
@@ -86,8 +87,8 @@ TEXT = {
     "Which tools suit a small business, and how to set them up.": "Qué herramientas le convienen a un negocio pequeño y cómo configurarlas.",
     "Coming soon": "Próximamente",
     "Blueprints": "Planos",
-    "Whole systems that Impact built and tested on itself, written up so you can build your own.":
-        "Sistemas completos que Impact construyó y probó en sí mismo, escritos para que usted construya los suyos.",
+    "Whole systems written up so you can build your own. The first three are drafts, not yet tested on Impact.":
+        "Sistemas completos escritos para que usted construya los suyos. Los tres primeros son borradores que todavía no se han probado en Impact.",
     "The guides are free. Some of the software and equipment they describe is sold by other companies and has its own cost. Each guide will say so.":
         "Las guías son gratis. Parte del software y del equipo que describen lo venden otras empresas y tiene su propio costo. Cada guía lo dirá.",
     # levels

@@ -1,0 +1,106 @@
+/* Draft blueprints private preview. Same four inks as the public site and the product tour (copied from
+   products/assets/tour.css, with the blueprint additions at the end). No web fonts, nothing loaded from elsewhere. */
+:root{
+  --paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#fff;--mist:#DCE3F8;
+  --pop:#FFDB1F;--bad:#A30D0D;--ok:#0B6B2E;
+  --text:"Helvetica Neue",Arial,system-ui,sans-serif;--gutter:1rem;--tagc:var(--paper);
+  color-scheme:light;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--sheet);color:var(--ink);font:500 1rem/1.5 var(--text)}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* The private-preview strip sits above everything on every page. */
+.strip{background:var(--pop);color:var(--ink);border-bottom:3px dashed var(--ink);font-size:.9375rem;font-weight:600}
+.strip .wrap{padding-block:.55rem}
+
+.head{background:var(--ink);color:var(--pop)}
+.head .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-block:.75rem}
+.brand{font-size:1.25rem;font-weight:800;text-decoration:none;margin-right:auto}
+.brand small{display:block;font-size:.75rem;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:.25rem}
+.nav a{display:inline-block;padding:.45rem .7rem;border-radius:.5rem;font-size:.9375rem;font-weight:600;text-decoration:none;min-height:2.5rem;line-height:1.6}
+.nav a:hover{background:rgba(255,219,31,.2)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.nav :focus-visible{outline-color:var(--pop)}
+
+.band{padding-block:2.25rem}
+.band.paper{background:var(--paper);color:var(--sheet);--tagc:var(--pop)}
+.band.paper :focus-visible{outline-color:var(--pop)}
+.band.mist{background:var(--mist)}
+h1{font-size:clamp(2rem,7vw,3.25rem);line-height:1;margin:0 0 .75rem;letter-spacing:-.015em}
+.band.paper h1,.band.paper h2{color:var(--pop)}
+h2{font-size:clamp(1.5rem,5vw,2.125rem);line-height:1.05;margin:2rem 0 .6rem}
+h3{font-size:1.125rem;margin:1.5rem 0 .4rem}
+p,ul,ol,dl{margin:0 0 .8rem}
+.lede{font-size:1.125rem;max-width:44rem}
+.small{font-size:.875rem}
+
+/* Marks: dashed for anything planned or simulated, solid for what runs in the private prototype. */
+.mark{display:inline-block;padding:.08rem .55rem .12rem;border:2px dashed var(--tagc);border-radius:99rem;color:var(--tagc);font-size:.75rem;font-weight:700;line-height:1.3;white-space:nowrap;vertical-align:middle}
+.mark.solid{border-style:solid;background:var(--tagc);color:var(--sheet)}
+.band.paper .mark.solid{color:var(--ink)}
+.mark.mock{border-color:var(--bad);color:var(--bad)}
+
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));padding:0;list-style:none}
+.card{border:3px solid var(--ink);border-radius:.6rem;padding:1rem;background:var(--sheet);color:var(--ink);box-shadow:.3rem .3rem 0 var(--paper)}
+.card h3{margin-top:0}
+.card .mark{--tagc:var(--paper)}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+caption{text-align:left;font-weight:700;padding:.3rem 0}
+th,td{text-align:left;vertical-align:top;padding:.45rem .5rem;border-bottom:2px dotted var(--ink)}
+thead th{border-bottom:3px solid var(--ink)}
+tbody th{font-weight:700}
+
+.mock{border:3px dashed var(--bad);border-radius:.6rem;padding:1rem;margin:1rem 0;background:#fff}
+.mock > .mock-label{display:block;margin:-.2rem 0 .6rem;font-weight:800;color:var(--bad);font-size:.875rem;text-transform:uppercase;letter-spacing:.04em}
+.note{border-left:6px solid var(--pop);padding:.4rem .8rem;background:#fffbe0}
+.warn{border:3px dashed var(--bad);border-radius:.6rem;padding:.6rem .8rem;font-weight:600}
+.status{min-height:1.5rem;font-weight:700;color:var(--paper)}
+.status.bad{color:var(--bad)}
+
+button{font:inherit;font-weight:700;font-size:.9375rem;min-height:2.75rem;padding:.45rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);color:var(--ink);cursor:pointer;margin:.15rem .3rem .15rem 0}
+button:hover{background:var(--pop)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--pop)}
+button:disabled{opacity:.55;cursor:not-allowed}
+label{display:block;font-weight:700;font-size:.875rem;margin:.4rem 0 .2rem}
+input[type=text],select,textarea{font:inherit;width:100%;max-width:32rem;padding:.45rem .55rem;border:3px solid var(--ink);border-radius:.4rem;min-height:2.75rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+ol.story li{margin-bottom:.4rem}
+ol.story li[data-hidden]{display:none}
+.log{font:500 .875rem/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:var(--mist);padding:.6rem;border-radius:.4rem;margin:.4rem 0;max-height:16rem;overflow:auto}
+
+.foot{background:var(--ink);color:var(--pop);font-size:.875rem;margin-top:2rem}
+.foot .wrap{padding-block:1.25rem}
+
+/* Blueprint additions. */
+.statusbox{border:3px dashed var(--bad);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0;background:#fff;color:var(--ink)}
+.statusbox strong:first-child{color:var(--bad)}
+.flow{margin:1rem 0;max-width:26rem}
+.flow svg{display:block;width:100%;height:auto}
+.flow figcaption{font-size:.875rem;margin-top:.4rem}
+.flow .box{fill:var(--sheet);stroke:var(--ink);stroke-width:3}
+.flow .box.manual{stroke-dasharray:6 4}
+.flow .t{font:700 13px/1.2 "Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.flow .s{font:500 11px/1.2 "Helvetica Neue",Arial,sans-serif;fill:var(--ink-soft)}
+.flow .arrow{stroke:var(--paper);stroke-width:3;fill:none}
+.flow .tip{fill:var(--paper)}
+.pass{color:var(--ok);font-weight:800}
+.fail{color:var(--bad);font-weight:800}
+td code,li code{overflow-wrap:anywhere}
+.steps>li{margin-bottom:.6rem}
+.lessons li{margin-bottom:.3rem}
+
+/* At phone width the five navigation links wrap to fewer lines, so the draft status stays on the first screen. */
+@media(max-width:30rem){.head .wrap{padding-block:.5rem}.nav a{padding:.3rem .5rem;font-size:.875rem;min-height:2.25rem;line-height:1.5}}
+.scroll:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
