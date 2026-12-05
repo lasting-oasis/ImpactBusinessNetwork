@@ -72,6 +72,15 @@ class Built(unittest.TestCase):
     def test_a_members_website_link_must_be_https(self):
         self.assertIn("if(/^https:\\/\\//.test(m.site||''))", self.directory)
 
+    def test_a_member_has_a_link_to_share_and_a_code_to_log(self):
+        self.assertIn('id="my-link"', self.account)
+        self.assertIn('id="my-code"', self.account)
+        self.assertIn("api('/api/code',{method:'POST'", self.account)
+
+    def test_the_directory_marks_what_came_through_a_members_link(self):
+        self.assertIn("if(/^M-[A-Z0-9]{6}$/.test(PAR.get('m')||'')){ONLY=PAR.get('m');SRC='link';}", self.directory)
+        self.assertIn("source:SRC", self.directory)
+
 
 if __name__ == "__main__":
     unittest.main()
