@@ -29,11 +29,12 @@ class Built(unittest.TestCase):
         for page in (self.track, self.account, self.directory):
             self.assertIn('<meta name="robots" content="noindex">', page)
 
-    def test_the_pages_use_the_networks_relay_and_no_invented_sign_in_id(self):
-        self.assertEqual(D.GOOGLE_CLIENT_ID, "")
+    def test_the_pages_use_the_networks_relay_and_its_own_google_sign_in_id(self):
+        # The client ID the owner created in the IBN Gmail's Google Cloud project on 5 December 2026. Not a secret.
+        self.assertEqual(D.GOOGLE_CLIENT_ID, "1068256415000-26n56p8rqt9hqe93b0e7cvk0nrmolhro.apps.googleusercontent.com")
         for page in (self.track, self.account, self.directory):
             self.assertIn('data-relay="https://ibn-relay.blueoceanlegacies.workers.dev"', page)
-            self.assertIn('data-google=""', page)
+            self.assertIn(f'data-google="{D.GOOGLE_CLIENT_ID}"', page)
 
     def test_while_closed_the_pages_would_say_so_and_ask_for_nothing(self):
         self.assertIn("Tracking is not open yet", self.track)

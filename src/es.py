@@ -340,6 +340,58 @@ TEXT = {
     "Setting up": "Configurando",
     "What has happened": "Lo que ha pasado",
     "This page is private to you: keep the link to yourself.": "Esta página es privada para usted: no comparta el enlace.",
+
+    # privacy page
+    "Privacy": "Privacidad",
+    "Privacy · Impact Business Network": "Privacidad · Impact Business Network",
+    "What Impact Business Network collects through this website, why, where it is kept and who sees it. Last updated December 5, 2026.":
+        "Lo que Impact Business Network recopila a través de este sitio web, por qué, dónde se guarda y quién lo ve. Última actualización: 5 de diciembre de 2026.",
+    "What we collect, and only when you send it": "Lo que recopilamos, y solo cuando usted lo envía",
+    "Joining the network:": "Unirse a la red:",
+    "your name, business, trade, town or zip code, phone and/or email, and the boxes you tick.":
+        "su nombre, negocio, oficio, ciudad o código postal, teléfono y/o correo electrónico, y las casillas que marque.",
+    "Requests for Growing or Run:": "Solicitudes de Growing o Run:",
+    "your name, business, email, phone if you give it, and what you write. You tick a box to agree we keep these details to answer you.":
+        "su nombre, negocio, correo electrónico, teléfono si lo da, y lo que escriba. Usted marca una casilla para aceptar que guardemos estos datos para responderle.",
+    "Questions and call requests:": "Preguntas y solicitudes de llamada:",
+    "your name if you give it, your email and/or phone, your question and good times to call.":
+        "su nombre si lo da, su correo electrónico y/o teléfono, su pregunta y buenos horarios para llamarle.",
+    "Signing in:": "Entrar a su cuenta:",
+    "your email address. With email sign-in we send a six-digit code to it. With Google sign-in, Google tells us your email address and name, and nothing else.":
+        "su correo electrónico. Al entrar por correo le enviamos un código de seis dígitos. Al entrar con Google, Google nos da su correo electrónico y su nombre, y nada más.",
+    "Member profiles:": "Perfiles de miembros:",
+    "what you type on your account page. It is shown in the public directory only if you tick both the listing box and the agreement box, and only after a partner checks it.":
+        "lo que escribe en la página de su cuenta. Se muestra en el directorio público solo si marca la casilla del anuncio y la de aceptación, y solo después de que un socio lo revise.",
+    "Referrals and team-ups:": "Referidos y trabajos en equipo:",
+    "the name, contact details and job a sender types, after they tick a box agreeing that we pass them to that one business.":
+        "el nombre, los datos de contacto y el trabajo que escribe quien lo envía, después de marcar una casilla aceptando que los pasemos a ese único negocio.",
+    "The site has no advertising, no analytics and no tracking cookies.": "El sitio no tiene publicidad, ni analítica, ni cookies de rastreo.",
+    "Why we use it": "Para qué lo usamos",
+    "Only to answer what you sent: to confirm your membership, to quote and follow your request, to answer your question, to let you sign in, to show the directory listing you asked for, and to pass a referral to the business it was sent to. We do not sell your details or use them for advertising.":
+        "Solo para responder a lo que usted envió: confirmar su membresía, cotizar y dar seguimiento a su solicitud, responder a su pregunta, dejarlo entrar a su cuenta, mostrar el anuncio del directorio que pidió y pasar un referido al negocio al que se envió. No vendemos sus datos ni los usamos para publicidad.",
+    "Who sees it": "Quién lo ve",
+    "The Network's partners and associates,": "Los socios y asociados de la Red,",
+    "who answer requests. They see joins, requests, questions and new profiles in the Network's private workspace on Discord. A referral's contact details go to the business it was sent to, not to Discord.":
+        "que responden las solicitudes. Ven las inscripciones, solicitudes, preguntas y perfiles nuevos en el espacio de trabajo privado de la Red en Discord. Los datos de contacto de un referido van al negocio al que se envió, no a Discord.",
+    "Anyone,": "Cualquier persona,",
+    "for a directory listing you chose to make public, and only the contact details you chose to show.":
+        "en el caso de un anuncio del directorio que usted eligió hacer público, y solo con los datos de contacto que eligió mostrar.",
+    "The companies that run the services the site uses:": "Las empresas que operan los servicios que usa el sitio:",
+    "Cloudflare (the website connection and where records are kept), Google (the email that sends sign-in codes, and Google sign-in if you use it), GitHub (which hosts the pages) and Discord (the private workspace). The homepage also loads a drawing library from Cloudflare's code library, which sees your browser's request like any website.":
+        "Cloudflare (la conexión del sitio y donde se guardan los registros), Google (el correo que envía los códigos para entrar, y la entrada con Google si la usa), GitHub (que aloja las páginas) y Discord (el espacio de trabajo privado). La página principal también carga una biblioteca de dibujo desde la biblioteca de código de Cloudflare, que ve la solicitud de su navegador como cualquier sitio web.",
+    "How long it is kept": "Cuánto tiempo se guarda",
+    "A sign-in code works once, for 10 minutes, and is stored only in scrambled form.": "Un código para entrar sirve una sola vez, durante 10 minutos, y se guarda solo en forma cifrada.",
+    "Signing in keeps you signed in on that browser for up to 30 days, or until you sign out.": "Al entrar, su sesión sigue abierta en ese navegador hasta 30 días, o hasta que salga.",
+    "To stop the forms being misused, the site counts requests from each connection for one hour, then the count is deleted.":
+        "Para evitar el mal uso de los formularios, el sitio cuenta las solicitudes de cada conexión durante una hora, y después borra la cuenta.",
+    "Requests, questions, profiles and referrals are kept while the Network needs them to serve you, or until you ask us to delete them.":
+        "Las solicitudes, preguntas, perfiles y referidos se guardan mientras la Red los necesite para atenderle, o hasta que nos pida borrarlos.",
+    "Your choices": "Sus opciones",
+    "Take your directory listing down at any time on your account page: it disappears straight away.": "Quite su anuncio del directorio cuando quiera en la página de su cuenta: desaparece de inmediato.",
+    "Ask us what we hold about you, to correct it, or to delete it, by emailing the address below.": "Pídanos ver lo que tenemos sobre usted, corregirlo o borrarlo, escribiendo a la dirección de abajo.",
+    "Ask us to stop contacting you, in any words, and we will.": "Pídanos dejar de contactarlo, con las palabras que sea, y lo haremos.",
+    "This page describes how the site works today. It is not legal advice, and it will be updated if anything changes.":
+        "Esta página describe cómo funciona el sitio hoy. No es asesoría legal, y se actualizará si algo cambia.",
 }
 
 # Names and words that are the same in Spanish: brand names, level names, and the made-up businesses in the drawings.
