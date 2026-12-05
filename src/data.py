@@ -68,7 +68,7 @@ SHELVES = [
     ("Templates and checklists", "Checklists, calculators and written procedures to copy.", "now"),
     ("Automation guides", "How to set up your own automations and your own AI assistant.", "now"),
     ("Software setup", "Which tools suit a small business, and how to set them up.", "now"),
-    ("Blueprints", "Whole systems that Impact built and tested on itself, written up so you can build your own.", "now"),
+    ("Blueprints", "Whole systems written up so you can build your own. The first three are drafts, not yet tested on Impact.", "now"),
 ]
 
 # The three levels. (key, name, promise, what it is, price line, mark)

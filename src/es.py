@@ -87,8 +87,8 @@ TEXT = {
     "Which tools suit a small business, and how to set them up.": "Qué herramientas le convienen a un negocio pequeño y cómo configurarlas.",
     "Coming soon": "Próximamente",
     "Blueprints": "Planos",
-    "Whole systems that Impact built and tested on itself, written up so you can build your own.":
-        "Sistemas completos que Impact construyó y probó en sí mismo, escritos para que usted construya los suyos.",
+    "Whole systems written up so you can build your own. The first three are drafts, not yet tested on Impact.":
+        "Sistemas completos escritos para que usted construya los suyos. Los tres primeros son borradores que todavía no se han probado en Impact.",
     "The guides are free. Some of the software and equipment they describe is sold by other companies and has its own cost. Each guide will say so.":
         "Las guías son gratis. Parte del software y del equipo que describen lo venden otras empresas y tiene su propio costo. Cada guía lo dirá.",
     # levels
