@@ -59,6 +59,55 @@ ACCOUNT_BODY = """<section id="closed" hidden>
   <p class="lede"><span id="who"></span> <button class="btn quiet" id="out" type="button">Sign out</button></p>
   <ul id="list"></ul>
   <p class="lede" id="none" hidden>Nothing has been sent under this email yet.</p>
+  <div id="net" hidden>
+    <h2 class="d net-h">Your place in the network</h2>
+    <form class="card" id="prof" novalidate>
+      <h2 class="d">Your directory profile</h2>
+      <p class="hint" id="prof-state"></p>
+      <div class="grid2">
+        <div class="field"><label for="p-name">Your name</label><input class="inp" id="p-name" maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="p-biz">Business name</label><input class="inp" id="p-biz" maxlength="120" autocomplete="organization"></div>
+        <div class="field"><label for="p-trade">Trade</label><input class="inp" id="p-trade" maxlength="60"></div>
+        <div class="field"><label for="p-area">Town or area you serve</label><input class="inp" id="p-area" maxlength="80"></div>
+        <div class="field"><label for="p-phone">Phone <span class="hint">(optional)</span></label><input class="inp" id="p-phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="field"><label for="p-site">Website <span class="hint">(optional, https://)</span></label><input class="inp" id="p-site" type="url" maxlength="200"></div>
+      </div>
+      <div class="field" style="margin-top:.8rem"><label for="p-about">What you do, in a sentence or two</label><textarea class="inp" id="p-about" rows="3" maxlength="500"></textarea></div>
+      <div class="checks">
+        <label><input type="checkbox" id="p-se"> Show my email in the directory</label>
+        <label><input type="checkbox" id="p-sp"> Show my phone number in the directory</label>
+        <label><input type="checkbox" id="p-listed"> List my business in the public directory</label>
+        <label><input type="checkbox" id="p-ok"> I agree that these details are shown publicly in the directory. I can take them down here at any time.</label>
+      </div>
+      <p class="err" id="prof-err" role="alert" hidden></p>
+      <div class="row" style="margin-top:1rem"><button class="btn" id="prof-go" type="submit">Save my profile</button><a class="btn quiet" href="directory.html">See the directory</a></div>
+    </form>
+    <div class="card" id="got-box">
+      <h2 class="d">Sent to you</h2>
+      <p class="hint" id="got-none">Nothing yet. Customers and members reach you from your directory listing.</p>
+      <ul class="list" id="got"></ul>
+      <p class="err" id="got-err" role="alert" hidden></p>
+    </div>
+    <div class="card" id="sent-box" hidden>
+      <h2 class="d">Sent by you</h2>
+      <ul class="list" id="sent"></ul>
+    </div>
+    <div class="card" id="stmt-box">
+      <h2 class="d">Your statement</h2>
+      <div class="row"><label for="month">Month</label><input class="inp month" id="month" type="month"></div>
+      <ul class="tally" id="tally"></ul>
+      <p class="hint">A confirmed lead is a customer the network sent you who you confirmed got in touch. Nothing is counted in money. Every line below is one record, by its number.</p>
+      <ul class="list" id="lines"></ul>
+    </div>
+  </div>
+</section>"""
+
+DIRECTORY_BODY = """<section>
+  <h1 class="d">Member directory</h1>
+  <p class="lede">Businesses in the Impact Business Network. Every listing was asked for by its owner and checked by a partner. <a href="account.html">List your business</a>.</p>
+  <div class="field search"><label for="q">Search by trade, town or name</label><input class="inp" id="q" type="search" autocomplete="off"></div>
+  <p class="lede" id="d-msg" role="status"></p>
+  <ul class="dir" id="dir"></ul>
 </section>"""
 
 COMMON = r"""
@@ -69,6 +118,15 @@ function show(id){['loading','oops','closed','req','signin','mine'].forEach(func
 function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
 var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+
 var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
   stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
   quote:{text:'As we agreed on the call.'},
@@ -127,12 +185,6 @@ else{fetch(RELAY+'/api/track/'+encodeURIComponent(ID)+'?t='+encodeURIComponent(T
 """
 
 ACCOUNT_SCRIPT = COMMON + r"""
-var KEY='ibn-session';
-function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
-function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
-function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
-  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
-    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
 function list(email,name,cases,sample){
   show('mine');$('sample').hidden=!sample;$('hi').textContent=name?'Hello, '+name.split(' ')[0]:'Your requests';
   $('who').textContent='Signed in as '+email+'.';
@@ -143,7 +195,7 @@ function list(email,name,cases,sample){
     if(c.review){li.appendChild(el('p',null,'Something is waiting for your review.'));}
     var a=el('a','btn','Open the tracker');a.href=sample?'track.html?preview':c.track;li.appendChild(a);ul.appendChild(li);});
 }
-function load(){api('/api/me').then(function(r){if(r.status===200&&r.b.ok){list(r.b.email,r.b.name,r.b.cases,false);}else{setSess(null);show('signin');}})
+function load(){api('/api/me').then(function(r){if(r.status===200&&r.b.ok){list(r.b.email,r.b.name,r.b.cases,false);loadNet();}else{setSess(null);show('signin');}})
   .catch(function(){show('signin');$('ask-err').textContent='We could not reach the Network just now. Try again in a minute.';$('ask-err').hidden=false;});}
 function busy(b,on,label){b.disabled=on;b.textContent=on?'Sending…':label;}
 $('ask').addEventListener('submit',function(e){e.preventDefault();var addr=$('email').value.trim(),err=$('ask-err'),b=$('ask-go');err.hidden=true;
@@ -156,6 +208,54 @@ $('code-form').addEventListener('submit',function(e){e.preventDefault();var code
   if(code.length!==6){err.textContent='Enter the six digits from the email.';err.hidden=false;return;}
   busy(b,true);api('/auth/email/verify',{method:'POST',body:{email:$('to').textContent,code:code}}).then(function(r){busy(b,false,'Sign in');
     if(r.b.ok){setSess({token:r.b.token});load();}else{err.textContent=r.b.error||'That code did not work.';err.hidden=false;}});});
+
+function fillProfile(m){
+  var f={'p-name':'name','p-biz':'business','p-trade':'trade','p-area':'area','p-phone':'phone','p-site':'site','p-about':'about'};
+  Object.keys(f).forEach(function(k){$(k).value=(m&&m[f[k]])||'';});
+  $('p-se').checked=!!(m&&m.showEmail);$('p-sp').checked=!!(m&&m.showPhone);$('p-listed').checked=!!(m&&m.listed);$('p-ok').checked=!!(m&&m.listed);
+  $('prof-state').textContent=!m?'You have no profile yet. Fill this in to join the directory.':
+    (m.status==='hidden'?'A partner has taken your listing down. Ask us if you think that is a mistake.':
+    (m.status==='pending'?(m.live?'Your changes are waiting for a partner to check them. Your earlier listing still shows.':'Waiting for a partner to check it.'):
+    (m.listed?'Listed in the directory.':'Saved. Not listed in the directory.')))+(m?' Member number '+m.id+'.':'');
+}
+function drawNet(b){
+  $('net').hidden=false;fillProfile(b.member);
+  var got=$('got');got.textContent='';$('got-none').hidden=!!b.received.length;
+  b.received.forEach(function(r){var li=el('li');
+    li.appendChild(el('b',null,(r.kind==='teamup'?'Team-up from ':'Customer: ')+r.from));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+STATUS[r.status]));
+    li.appendChild(el('p',null,r.job||''));li.appendChild(el('p',null,'Reach them: '+r.contact));
+    if(r.status==='waiting'){var row=el('div','row'),y=el('button','btn',r.kind==='teamup'?'We talked':'They got in touch'),n=el('button','btn quiet','Not a lead');
+      y.type=n.type='button';y.onclick=function(){answer(r.id,'confirmed');};n.onclick=function(){answer(r.id,'declined');};row.appendChild(y);row.appendChild(n);li.appendChild(row);}
+    got.appendChild(li);});
+  var sent=$('sent');sent.textContent='';$('sent-box').hidden=!b.sent.length;
+  b.sent.forEach(function(r){var li=el('li');li.appendChild(el('b',null,(r.kind==='teamup'?'Team-up with ':'Referral to ')+r.to));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+STATUS[r.status]));sent.appendChild(li);});
+  var st=b.statement;$('stmt-box').hidden=!st;if(!st){return;}
+  $('month').value=st.month;var t=$('tally');t.textContent='';
+  [['leads','Confirmed leads'],['waiting','Waiting for your answer'],['declined','Not leads'],['teamups','Team-up offers'],['sent','Sent by you']].forEach(function(x){
+    var li=el('li');li.appendChild(el('b','d',String(st.counts[x[0]])));li.appendChild(el('span',null,x[1]));t.appendChild(li);});
+  var ul=$('lines');ul.textContent='';
+  if(!st.lines.length){ul.appendChild(el('li','hint','Nothing was sent to you this month.'));}
+  st.lines.forEach(function(x){var li=el('li');li.appendChild(el('b',null,x.id+' · '+(x.kind==='teamup'?'Team-up':'Customer')+' from '+x.from));
+    li.appendChild(el('span','when','Sent '+day(x.at)+(x.answered?' · answered '+day(x.answered):'')+' · '+STATUS[x.status]));ul.appendChild(li);});
+}
+function loadNet(month){api('/api/network'+(month?'?month='+encodeURIComponent(month):'')).then(function(r){if(r.b.ok){drawNet(r.b);}}).catch(function(){});}
+function answer(id,a){if(PREVIEW){$('got-err').textContent='This is a made-up example: nothing was sent.';$('got-err').hidden=false;return;}
+  api('/api/referral/'+encodeURIComponent(id),{method:'POST',body:{answer:a}}).then(function(r){if(r.b.ok){loadNet($('month').value);}
+    else{$('got-err').textContent=r.b.error||'That did not go through.';$('got-err').hidden=false;}});}
+$('month').addEventListener('change',function(){if(!PREVIEW){loadNet(this.value);}});
+$('p-listed').addEventListener('change',function(){if(!this.checked){$('p-ok').checked=false;}});
+$('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('prof-err'),b=$('prof-go');err.hidden=true;
+  var body={name:$('p-name').value.trim(),business:$('p-biz').value.trim(),trade:$('p-trade').value.trim(),area:$('p-area').value.trim(),
+    phone:$('p-phone').value.trim(),site:$('p-site').value.trim(),about:$('p-about').value.trim(),showEmail:$('p-se').checked,
+    showPhone:$('p-sp').checked,listed:$('p-listed').checked,consent:$('p-ok').checked};
+  if(!body.name||!body.business){err.textContent='Add your name and your business name.';err.hidden=false;return;}
+  if(body.listed&&!body.consent){err.textContent='Tick the box to agree to your details being shown in the directory.';err.hidden=false;return;}
+  if(PREVIEW){err.textContent='This is a made-up example: nothing was saved.';err.hidden=false;return;}
+  busy(b,true);api('/api/profile',{method:'POST',body:body}).then(function(r){busy(b,false,'Save my profile');
+    if(r.b.ok){fillProfile(r.b.member);}else{err.textContent=r.b.error||'That did not save. Try again.';err.hidden=false;}})
+  .catch(function(){busy(b,false,'Save my profile');err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('again').addEventListener('click',function(){$('code-form').hidden=true;$('ask').hidden=false;$('email').focus();});
 $('out').addEventListener('click',function(){if(PREVIEW){location.href='account.html';return;}api('/auth/logout',{method:'POST'}).then(function(){},function(){});setSess(null);show('signin');});
 function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
@@ -166,16 +266,79 @@ function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.s
 if(PREVIEW){list('rosa@example.com','Rosa Bell',[{kind:'growing',business:"Rosa's Cleaning",stage:4,status:'open',stages:SAMPLE.stages,
   last:'Version 1 of Booking page is ready for your review',lastAt:'2026-12-04T09:00:00Z',review:true,track:''},
   {kind:'join',business:"Rosa's Cleaning",stage:2,status:'accepted',stages:['Request received','Being reviewed','Welcome to the Network'],
-  last:'Welcome to the Network. A partner will be in touch about next steps.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);}
+  last:'Welcome to the Network. A partner will be in touch about next steps.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);
+  drawNet({member:{id:'M-SAMPLE',name:'Rosa Bell',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',
+    phone:'555-555-0101',site:'',showEmail:true,showPhone:false,listed:true,status:'approved',live:true},
+    received:[{id:'R-SAMPLE',kind:'customer',at:'2026-12-03T15:00:00Z',from:'Pat Example',contact:'pat@example.com',job:'Move-out clean',status:'waiting',answered:''}],
+    sent:[],statement:{month:'2026-12',counts:{leads:1,waiting:1,declined:0,teamups:0,sent:0},
+    lines:[{id:'R-SAMPLE',at:'2026-12-03T15:00:00Z',kind:'customer',from:'Pat Example',status:'waiting',answered:''},
+           {id:'R-SAMPL2',at:'2026-12-01T10:00:00Z',kind:'customer',from:'Sam Example',status:'confirmed',answered:'2026-12-02T09:00:00Z'}]}});}
 else if(!RELAY){show('closed');}
 else if(sess()){load();google();}
 else{show('signin');google();}
 """
 
+DIRECTORY_SCRIPT = COMMON + r"""
+var ALL=[],ME=null;
+function referForm(m,kind){
+  var f=el('form','refer');f.noValidate=true;
+  var teamup=kind==='teamup';
+  f.appendChild(el('p','hint',teamup?'Suggest a job or idea to work on together. They see your business name and email.':
+    'Tell '+m.business+' about a job. We pass your name and contact to them only, so they can get in touch.'));
+  var fields=teamup?[['job','What you have in mind','textarea']]:[['name','Your name','input'],['contact','Your email or phone','input'],['job','What you need done','textarea']];
+  var got={};fields.forEach(function(x){var d=el('div','field'),l=el('label',null,x[1]),i=el(x[2],'inp');i.id='r-'+x[0]+'-'+m.id;l.htmlFor=i.id;i.maxLength=x[0]==='job'?1000:254;
+    if(x[2]==='textarea'){i.rows=3;}d.appendChild(l);d.appendChild(i);f.appendChild(d);got[x[0]]=i;});
+  var ok=el('input');ok.type='checkbox';ok.id='r-ok-'+m.id;var lab=el('label','tick');lab.htmlFor=ok.id;lab.appendChild(ok);
+  lab.appendChild(document.createTextNode(teamup?' I agree that the Network passes my business name and email to them.':' I agree that the Network passes my name and contact to this business.'));f.appendChild(lab);
+  var hp=el('input');hp.type='text';hp.tabIndex=-1;hp.autocomplete='off';hp.className='hp';hp.setAttribute('aria-hidden','true');f.appendChild(hp);
+  var err=el('p','err');err.setAttribute('role','alert');err.hidden=true;f.appendChild(err);
+  var go=el('button','btn',teamup?'Send':'Send to '+m.business);go.type='submit';f.appendChild(go);
+  f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
+    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim()};
+    if(!teamup){body.name=got.name.value.trim();body.contact=got.contact.value.trim();
+      if(!body.name||!body.contact){err.textContent='Add your name and an email or phone number.';err.hidden=false;return;}}
+    if(!body.consent){err.textContent='Tick the box so we can pass your details on.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Sending…';
+    api('/refer',{method:'POST',body:body}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}
+      f.textContent='';f.appendChild(el('p',null,'Sent ('+r.b.id+'). '+m.business+' has your details and will get in touch.'));})
+    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});});
+  return f;
+}
+function cardFor(m){
+  var li=el('li','card');li.appendChild(el('h2','d',m.business));
+  li.appendChild(el('p','meta',[m.trade,m.area].filter(Boolean).join(', ')));
+  if(m.about){li.appendChild(el('p',null,m.about));}
+  var c=el('p','contact');
+  if(m.email){var a=el('a',null,m.email);a.href='mailto:'+m.email;c.appendChild(a);}
+  if(m.phone){if(c.childNodes.length){c.appendChild(document.createTextNode('  ·  '));}var t=el('a',null,m.phone);t.href='tel:'+m.phone.replace(/[^\d+]/g,'');c.appendChild(t);}
+  if(/^https:\/\//.test(m.site||'')){if(c.childNodes.length){c.appendChild(document.createTextNode('  ·  '));}var w=el('a',null,'Website');w.href=m.site;w.rel='noopener nofollow';c.appendChild(w);}
+  if(c.childNodes.length){li.appendChild(c);}
+  var row=el('div','row'),slot=el('div');
+  var b1=el('button','btn','Send them a job');b1.type='button';b1.onclick=function(){slot.textContent='';slot.appendChild(referForm(m,'customer'));};row.appendChild(b1);
+  if(ME&&ME.live&&ME.id!==m.id){var b2=el('button','btn quiet','Suggest working together');b2.type='button';
+    b2.onclick=function(){slot.textContent='';slot.appendChild(referForm(m,'teamup'));};row.appendChild(b2);}
+  li.appendChild(row);li.appendChild(slot);return li;
+}
+function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textContent='';
+  var hits=ALL.filter(function(m){return !q||[m.business,m.trade,m.area,m.about].join(' ').toLowerCase().indexOf(q)>=0;});
+  $('d-msg').textContent=!ALL.length?'No businesses are listed yet. Be the first: sign in on your account page and fill in your profile.':
+    (hits.length?hits.length+' of '+ALL.length+' businesses':'Nothing matches that. Try another word.');
+  hits.forEach(function(m){ul.appendChild(cardFor(m));});}
+$('q').addEventListener('input',draw);
+if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',email:'rosa@example.com'},
+  {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Heating and air',area:'Example Town',about:'Repairs and tune-ups.',phone:'555-555-0102'}];
+  $('d-msg').textContent='';draw();$('d-msg').textContent='Made-up example. These businesses are not real.';}
+else if(!RELAY){$('d-msg').textContent='The directory opens with the Network.';}
+else{(sess()?api('/api/profile').then(function(r){ME=r.b&&r.b.member;},function(){}):Promise.resolve()).then(function(){
+  return api('/api/directory');}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}ALL=r.b.members;draw();})
+  .catch(function(x){$('d-msg').textContent=(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
+"""
+
 
 def render(fonts, page):
     shell = (pathlib_read("pages.html"))
-    body, script, title = {"track": (TRACK_BODY, TRACK_SCRIPT, "Your request"), "account": (ACCOUNT_BODY, ACCOUNT_SCRIPT, "Your account")}[page]
+    body, script, title = {"track": (TRACK_BODY, TRACK_SCRIPT, "Your request"), "account": (ACCOUNT_BODY, ACCOUNT_SCRIPT, "Your account"),
+                           "directory": (DIRECTORY_BODY, DIRECTORY_SCRIPT, "Member directory")}[page]
     out = shell
     for key, value in (("{{TITLE}}", title), ("{{FONTS}}", fonts), ("{{RELAY_URL}}", html.escape(D.RELAY_URL, quote=True)),
                        ("{{GOOGLE_CLIENT_ID}}", html.escape(getattr(D, "GOOGLE_CLIENT_ID", ""), quote=True)), ("{{PAGE}}", page),

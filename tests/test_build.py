@@ -193,11 +193,11 @@ class Status(unittest.TestCase):
         self.assertTrue(marks(self.doc.by_id("fund-head"), "off"))
         self.assertTrue(marks(self.doc.by_id("sponsor"), "off"))
 
-    def test_the_only_thing_marked_available_is_the_sister_site(self):
+    def test_what_is_marked_available_is_the_sister_site_the_shelves_the_levels_and_the_member_features(self):
         available = marks(self.doc, "now")
-        self.assertEqual(len(available), 1)
+        self.assertEqual(len(available), 12)
         box = self.doc.by_id("solutions-box")
-        self.assertIn(available[0], box.find_all(lambda n: True))
+        self.assertTrue(any(m in box.find_all(lambda n: True) for m in available))
         self.assertIn(D.SOLUTIONS_URL, [a.attrs.get("href") for a in box.tagged("a")])
 
     def test_a_solid_mark_is_kept_for_what_exists(self):
@@ -281,8 +281,12 @@ class TheNetwork(unittest.TestCase):
         self.assertIn("swap links", text)
         self.assertIn("trade reviews", text)
 
-    def test_it_does_not_name_a_place_that_has_not_been_chosen(self):
-        self.assertIn("has not been chosen", self.net.text())
+    def test_it_names_no_place_and_links_the_directory_and_listing(self):
+        text = self.net.text()
+        self.assertIn("members anywhere", text)
+        hrefs = [a.attrs.get("href") for a in self.net.tagged("a")]
+        self.assertIn("directory.html", hrefs)
+        self.assertIn("account.html", hrefs)
 
 
 class Learn(unittest.TestCase):
@@ -296,8 +300,11 @@ class Learn(unittest.TestCase):
         for shelf, (title, detail, mark) in zip(shelves, D.SHELVES):
             self.assertIn(typo(detail), shelf.text())
 
-    def test_it_says_nothing_is_published_yet(self):
-        self.assertIn("Nothing is published yet", self.learn.text())
+    def test_it_says_the_guides_are_drafts_and_not_professional_advice(self):
+        text = self.learn.text()
+        self.assertIn("drafts", text)
+        self.assertIn("not legal, tax or financial advice", text)
+        self.assertIn("academy/", [a.attrs.get("href") for a in self.learn.tagged("a")])
 
     def test_it_is_free_and_not_tied_to_one_place(self):
         text = self.learn.text()
@@ -324,19 +331,22 @@ class Levels(unittest.TestCase):
             for words in (promise, detail, price):
                 self.assertIn(typo(words), card.text(), name)
 
-    def test_no_level_can_be_bought_or_chosen_from_its_card(self):
-        self.assertEqual(self.levels.tagged("button"), [])
-        self.assertEqual(self.levels.classed("btn"), [])
+    def test_nothing_can_be_bought_only_requested_with_consent(self):
+        form = self.doc.by_id("request-form")
+        self.assertEqual([b.text() for b in self.levels.tagged("button")], ["Send the request"])
+        self.assertEqual(form.attrs["data-relay"], D.RELAY_URL)
+        self.assertIsNotNone(self.doc.by_id("rq-ok"), "an explicit consent box")
+        self.assertNotRegex(self.levels.text(), r"\$\s?\d")
 
     def test_it_says_everyone_is_a_member_first_and_can_stay_free(self):
         text = self.levels.text()
         self.assertIn("a network member first", text)
         self.assertIn("You never need a paid level", text)
 
-    def test_it_says_the_paid_levels_are_tested_inside_impact_and_promise_nothing(self):
+    def test_it_says_the_paid_levels_are_quoted_and_promise_nothing_beyond_the_quote(self):
         text = self.levels.text()
-        self.assertIn("tested inside Impact", text)
-        self.assertIn("not a promise", text)
+        self.assertIn("quote for your business", text)
+        self.assertIn("No promises beyond the quote", text)
 
 
 class Counting(unittest.TestCase):

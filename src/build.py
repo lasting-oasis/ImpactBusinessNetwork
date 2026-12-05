@@ -82,7 +82,9 @@ def notice(is_open):
     solutions = f'<a href="{attr(D.SOLUTIONS_URL)}">Impact Business Solutions</a>'
     if is_open:
         words = (f"<b>Enrollment is open.</b> Anything marked {planned()} is planned and not available. "
-                 f"{D.MARKS['now']}: joining the network, and {solutions}.")
+                 f"{D.MARKS['now']}: joining the network, the <a href=\"directory.html\">member directory</a> and referrals, "
+                 f"the <a href=\"academy/\">Academy's draft guides</a>, "
+                 f"requests for Growing and Run, and {solutions}.")
     else:
         words = (f"<b>The network has not opened yet.</b> Anything marked {planned()} is planned, "
                  f"and the joining form is a preview. {D.MARKS['now']}: {solutions}.")
@@ -325,7 +327,7 @@ def build(out_dir, local_font=None, local_three=None):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
     import pages
-    for name in ("track", "account"):          # the tracker and the account page that go with the relay
+    for name in ("track", "account", "directory"):   # the pages that go with the relay
         (out / f"{name}.html").write_text(pages.render(fonts(local_font), name), encoding="utf-8")
     form = f"enrollment open, posting to {D.RELAY_URL}" if D.RELAY_URL else "no enrollment: the joining form is a preview"
     print(f"{out / 'index.html'}: {len(page):,} bytes; {form}; {page.count('data-mark=')} planned-or-available marks")

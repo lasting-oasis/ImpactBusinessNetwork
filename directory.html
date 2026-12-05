@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Member directory · Impact Business Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#1838B4;--paper-deep:#102A8F;--ink:#000;--ink-soft:#2E3654;--sheet:#FFF;--mist:#DCE3F8;--pop:#FFDB1F;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:52rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-size:1.375rem;text-decoration:none}
+.head a.back{font-weight:600;font-size:.9375rem}
+main{padding-block:2rem 4rem}
+h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
+.lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
+.card{margin-top:1.75rem;padding:1.5rem 1.25rem;background:var(--sheet);color:var(--ink);border:3px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink)}
+.card h2{font-size:1.75rem;line-height:1;margin-bottom:.75rem}
+.now b{display:block;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95;color:var(--paper)}
+.now span{font-weight:600;color:var(--ink-soft)}
+.stops{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.3rem;margin-top:1.25rem}
+.stops li{font-size:.8125rem;font-weight:700;line-height:1.15;padding-top:.6rem;border-top:.45rem solid var(--mist);color:var(--ink-soft)}
+.stops li.done{border-top-color:var(--ink);color:var(--ink)}
+.stops li.cur{border-top-color:var(--paper);color:var(--paper)}
+@media(max-width:34rem){.stops{grid-template-columns:1fr}.stops li{padding:.35rem 0 .35rem .7rem;border-top:0;border-left:.45rem solid var(--mist)}
+  .stops li.done{border-left-color:var(--ink)}.stops li.cur{border-left-color:var(--paper)}}
+.list li{padding:.55rem 0;border-top:1px solid var(--mist)}
+.list li:first-child{border-top:0}
+.when{display:block;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.step.ok::before{content:"\2713  ";font-weight:800}
+.step::before{content:"\25CB  "}
+.proof{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--mist)}
+.proof:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:3px solid var(--ink);background:var(--pop);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.quiet{background:var(--sheet)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.inp{width:100%;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
+label{font-size:.875rem;font-weight:700}
+.field{display:grid;gap:.35rem}
+.err{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
+.hint{font-size:.9375rem;color:var(--ink-soft)}
+.foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+.net-h{margin-top:3rem;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95}
+.grid2{display:grid;gap:.8rem}@media(min-width:40rem){.grid2{grid-template-columns:1fr 1fr}}
+.checks{display:grid;gap:.45rem;margin-top:1rem}.checks label,.tick{font-weight:600;font-size:.9375rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:1rem 0}
+.tally li{display:grid;border-top:.45rem solid var(--ink);padding-top:.4rem;font-weight:700;font-size:.875rem}
+.tally b{font-size:2.5rem;line-height:1;color:var(--paper)}
+.month{width:auto}
+.search{margin-top:1.5rem;max-width:30rem}
+.dir{display:grid;gap:0}
+.dir .meta{font-weight:700;color:var(--paper);margin-bottom:.5rem}
+.dir .contact{margin:.6rem 0;font-weight:600}
+.refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><a class="back" href="./">Back to the site</a></div></header>
+<main class="wrap" id="app" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" data-google="" data-page="directory">
+<section>
+  <h1 class="d">Member directory</h1>
+  <p class="lede">Businesses in the Impact Business Network. Every listing was asked for by its owner and checked by a partner. <a href="account.html">List your business</a>.</p>
+  <div class="field search"><label for="q">Search by trade, town or name</label><input class="inp" id="q" type="search" autocomplete="off"></div>
+  <p class="lede" id="d-msg" role="status"></p>
+  <ul class="dir" id="dir"></ul>
+</section>
+</main>
+<script>
+
+var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||'').replace(/\/$/,''),
+    GOOGLE=app.getAttribute('data-google')||'',PREVIEW=/[?&]preview\b/.test(location.search);
+function $(i){return document.getElementById(i);}
+function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
+var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+
+var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
+  stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
+  quote:{text:'As we agreed on the call.'},
+  steps:[{label:'Missed-call text set up',done:true},{label:'Booking page',done:false}],
+  proofs:[{step:'s2',v:1,label:'Booking page',status:'waiting',latest:true,file:''}],delivery:[],
+  events:[{at:'2026-12-01T15:00:00Z',text:'Request received'},{at:'2026-12-02T10:00:00Z',text:'Quote sent'},
+          {at:'2026-12-02T16:00:00Z',text:'First month billed'},{at:'2026-12-03T11:00:00Z',text:'Done: Missed-call text set up'},
+          {at:'2026-12-04T09:00:00Z',text:'Version 1 of Booking page is ready for your review'}]};
+
+var ALL=[],ME=null;
+function referForm(m,kind){
+  var f=el('form','refer');f.noValidate=true;
+  var teamup=kind==='teamup';
+  f.appendChild(el('p','hint',teamup?'Suggest a job or idea to work on together. They see your business name and email.':
+    'Tell '+m.business+' about a job. We pass your name and contact to them only, so they can get in touch.'));
+  var fields=teamup?[['job','What you have in mind','textarea']]:[['name','Your name','input'],['contact','Your email or phone','input'],['job','What you need done','textarea']];
+  var got={};fields.forEach(function(x){var d=el('div','field'),l=el('label',null,x[1]),i=el(x[2],'inp');i.id='r-'+x[0]+'-'+m.id;l.htmlFor=i.id;i.maxLength=x[0]==='job'?1000:254;
+    if(x[2]==='textarea'){i.rows=3;}d.appendChild(l);d.appendChild(i);f.appendChild(d);got[x[0]]=i;});
+  var ok=el('input');ok.type='checkbox';ok.id='r-ok-'+m.id;var lab=el('label','tick');lab.htmlFor=ok.id;lab.appendChild(ok);
+  lab.appendChild(document.createTextNode(teamup?' I agree that the Network passes my business name and email to them.':' I agree that the Network passes my name and contact to this business.'));f.appendChild(lab);
+  var hp=el('input');hp.type='text';hp.tabIndex=-1;hp.autocomplete='off';hp.className='hp';hp.setAttribute('aria-hidden','true');f.appendChild(hp);
+  var err=el('p','err');err.setAttribute('role','alert');err.hidden=true;f.appendChild(err);
+  var go=el('button','btn',teamup?'Send':'Send to '+m.business);go.type='submit';f.appendChild(go);
+  f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
+    var body={to:m.id,kind:kind,consent:ok.checked,website:hp.value,job:got.job.value.trim()};
+    if(!teamup){body.name=got.name.value.trim();body.contact=got.contact.value.trim();
+      if(!body.name||!body.contact){err.textContent='Add your name and an email or phone number.';err.hidden=false;return;}}
+    if(!body.consent){err.textContent='Tick the box so we can pass your details on.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Sending…';
+    api('/refer',{method:'POST',body:body}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}
+      f.textContent='';f.appendChild(el('p',null,'Sent ('+r.b.id+'). '+m.business+' has your details and will get in touch.'));})
+    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});});
+  return f;
+}
+function cardFor(m){
+  var li=el('li','card');li.appendChild(el('h2','d',m.business));
+  li.appendChild(el('p','meta',[m.trade,m.area].filter(Boolean).join(', ')));
+  if(m.about){li.appendChild(el('p',null,m.about));}
+  var c=el('p','contact');
+  if(m.email){var a=el('a',null,m.email);a.href='mailto:'+m.email;c.appendChild(a);}
+  if(m.phone){if(c.childNodes.length){c.appendChild(document.createTextNode('  ·  '));}var t=el('a',null,m.phone);t.href='tel:'+m.phone.replace(/[^\d+]/g,'');c.appendChild(t);}
+  if(/^https:\/\//.test(m.site||'')){if(c.childNodes.length){c.appendChild(document.createTextNode('  ·  '));}var w=el('a',null,'Website');w.href=m.site;w.rel='noopener nofollow';c.appendChild(w);}
+  if(c.childNodes.length){li.appendChild(c);}
+  var row=el('div','row'),slot=el('div');
+  var b1=el('button','btn','Send them a job');b1.type='button';b1.onclick=function(){slot.textContent='';slot.appendChild(referForm(m,'customer'));};row.appendChild(b1);
+  if(ME&&ME.live&&ME.id!==m.id){var b2=el('button','btn quiet','Suggest working together');b2.type='button';
+    b2.onclick=function(){slot.textContent='';slot.appendChild(referForm(m,'teamup'));};row.appendChild(b2);}
+  li.appendChild(row);li.appendChild(slot);return li;
+}
+function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textContent='';
+  var hits=ALL.filter(function(m){return !q||[m.business,m.trade,m.area,m.about].join(' ').toLowerCase().indexOf(q)>=0;});
+  $('d-msg').textContent=!ALL.length?'No businesses are listed yet. Be the first: sign in on your account page and fill in your profile.':
+    (hits.length?hits.length+' of '+ALL.length+' businesses':'Nothing matches that. Try another word.');
+  hits.forEach(function(m){ul.appendChild(cardFor(m));});}
+$('q').addEventListener('input',draw);
+if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',email:'rosa@example.com'},
+  {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Heating and air',area:'Example Town',about:'Repairs and tune-ups.',phone:'555-555-0102'}];
+  $('d-msg').textContent='';draw();$('d-msg').textContent='Made-up example. These businesses are not real.';}
+else if(!RELAY){$('d-msg').textContent='The directory opens with the Network.';}
+else{(sess()?api('/api/profile').then(function(r){ME=r.b&&r.b.member;},function(){}):Promise.resolve()).then(function(){
+  return api('/api/directory');}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}ALL=r.b.members;draw();})
+  .catch(function(x){$('d-msg').textContent=(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
+
+</script>
+</body>
+</html>

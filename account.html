@@ -57,6 +57,19 @@ label{font-size:.875rem;font-weight:700}
 .tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
 .hint{font-size:.9375rem;color:var(--ink-soft)}
 .foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+.net-h{margin-top:3rem;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95}
+.grid2{display:grid;gap:.8rem}@media(min-width:40rem){.grid2{grid-template-columns:1fr 1fr}}
+.checks{display:grid;gap:.45rem;margin-top:1rem}.checks label,.tick{font-weight:600;font-size:.9375rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:1rem 0}
+.tally li{display:grid;border-top:.45rem solid var(--ink);padding-top:.4rem;font-weight:700;font-size:.875rem}
+.tally b{font-size:2.5rem;line-height:1;color:var(--paper)}
+.month{width:auto}
+.search{margin-top:1.5rem;max-width:30rem}
+.dir{display:grid;gap:0}
+.dir .meta{font-weight:700;color:var(--paper);margin-bottom:.5rem}
+.dir .contact{margin:.6rem 0;font-weight:600}
+.refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
 </style>
 </head>
 <body>
@@ -89,6 +102,47 @@ label{font-size:.875rem;font-weight:700}
   <p class="lede"><span id="who"></span> <button class="btn quiet" id="out" type="button">Sign out</button></p>
   <ul id="list"></ul>
   <p class="lede" id="none" hidden>Nothing has been sent under this email yet.</p>
+  <div id="net" hidden>
+    <h2 class="d net-h">Your place in the network</h2>
+    <form class="card" id="prof" novalidate>
+      <h2 class="d">Your directory profile</h2>
+      <p class="hint" id="prof-state"></p>
+      <div class="grid2">
+        <div class="field"><label for="p-name">Your name</label><input class="inp" id="p-name" maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="p-biz">Business name</label><input class="inp" id="p-biz" maxlength="120" autocomplete="organization"></div>
+        <div class="field"><label for="p-trade">Trade</label><input class="inp" id="p-trade" maxlength="60"></div>
+        <div class="field"><label for="p-area">Town or area you serve</label><input class="inp" id="p-area" maxlength="80"></div>
+        <div class="field"><label for="p-phone">Phone <span class="hint">(optional)</span></label><input class="inp" id="p-phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="field"><label for="p-site">Website <span class="hint">(optional, https://)</span></label><input class="inp" id="p-site" type="url" maxlength="200"></div>
+      </div>
+      <div class="field" style="margin-top:.8rem"><label for="p-about">What you do, in a sentence or two</label><textarea class="inp" id="p-about" rows="3" maxlength="500"></textarea></div>
+      <div class="checks">
+        <label><input type="checkbox" id="p-se"> Show my email in the directory</label>
+        <label><input type="checkbox" id="p-sp"> Show my phone number in the directory</label>
+        <label><input type="checkbox" id="p-listed"> List my business in the public directory</label>
+        <label><input type="checkbox" id="p-ok"> I agree that these details are shown publicly in the directory. I can take them down here at any time.</label>
+      </div>
+      <p class="err" id="prof-err" role="alert" hidden></p>
+      <div class="row" style="margin-top:1rem"><button class="btn" id="prof-go" type="submit">Save my profile</button><a class="btn quiet" href="directory.html">See the directory</a></div>
+    </form>
+    <div class="card" id="got-box">
+      <h2 class="d">Sent to you</h2>
+      <p class="hint" id="got-none">Nothing yet. Customers and members reach you from your directory listing.</p>
+      <ul class="list" id="got"></ul>
+      <p class="err" id="got-err" role="alert" hidden></p>
+    </div>
+    <div class="card" id="sent-box" hidden>
+      <h2 class="d">Sent by you</h2>
+      <ul class="list" id="sent"></ul>
+    </div>
+    <div class="card" id="stmt-box">
+      <h2 class="d">Your statement</h2>
+      <div class="row"><label for="month">Month</label><input class="inp month" id="month" type="month"></div>
+      <ul class="tally" id="tally"></ul>
+      <p class="hint">A confirmed lead is a customer the network sent you who you confirmed got in touch. Nothing is counted in money. Every line below is one record, by its number.</p>
+      <ul class="list" id="lines"></ul>
+    </div>
+  </div>
 </section>
 </main>
 <script>
@@ -100,6 +154,15 @@ function show(id){['loading','oops','closed','req','signin','mine'].forEach(func
 function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
 var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+
 var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
   stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
   quote:{text:'As we agreed on the call.'},
@@ -109,12 +172,6 @@ var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:
           {at:'2026-12-02T16:00:00Z',text:'First month billed'},{at:'2026-12-03T11:00:00Z',text:'Done: Missed-call text set up'},
           {at:'2026-12-04T09:00:00Z',text:'Version 1 of Booking page is ready for your review'}]};
 
-var KEY='ibn-session';
-function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
-function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
-function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
-  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
-    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
 function list(email,name,cases,sample){
   show('mine');$('sample').hidden=!sample;$('hi').textContent=name?'Hello, '+name.split(' ')[0]:'Your requests';
   $('who').textContent='Signed in as '+email+'.';
@@ -125,7 +182,7 @@ function list(email,name,cases,sample){
     if(c.review){li.appendChild(el('p',null,'Something is waiting for your review.'));}
     var a=el('a','btn','Open the tracker');a.href=sample?'track.html?preview':c.track;li.appendChild(a);ul.appendChild(li);});
 }
-function load(){api('/api/me').then(function(r){if(r.status===200&&r.b.ok){list(r.b.email,r.b.name,r.b.cases,false);}else{setSess(null);show('signin');}})
+function load(){api('/api/me').then(function(r){if(r.status===200&&r.b.ok){list(r.b.email,r.b.name,r.b.cases,false);loadNet();}else{setSess(null);show('signin');}})
   .catch(function(){show('signin');$('ask-err').textContent='We could not reach the Network just now. Try again in a minute.';$('ask-err').hidden=false;});}
 function busy(b,on,label){b.disabled=on;b.textContent=on?'Sending…':label;}
 $('ask').addEventListener('submit',function(e){e.preventDefault();var addr=$('email').value.trim(),err=$('ask-err'),b=$('ask-go');err.hidden=true;
@@ -138,6 +195,54 @@ $('code-form').addEventListener('submit',function(e){e.preventDefault();var code
   if(code.length!==6){err.textContent='Enter the six digits from the email.';err.hidden=false;return;}
   busy(b,true);api('/auth/email/verify',{method:'POST',body:{email:$('to').textContent,code:code}}).then(function(r){busy(b,false,'Sign in');
     if(r.b.ok){setSess({token:r.b.token});load();}else{err.textContent=r.b.error||'That code did not work.';err.hidden=false;}});});
+
+function fillProfile(m){
+  var f={'p-name':'name','p-biz':'business','p-trade':'trade','p-area':'area','p-phone':'phone','p-site':'site','p-about':'about'};
+  Object.keys(f).forEach(function(k){$(k).value=(m&&m[f[k]])||'';});
+  $('p-se').checked=!!(m&&m.showEmail);$('p-sp').checked=!!(m&&m.showPhone);$('p-listed').checked=!!(m&&m.listed);$('p-ok').checked=!!(m&&m.listed);
+  $('prof-state').textContent=!m?'You have no profile yet. Fill this in to join the directory.':
+    (m.status==='hidden'?'A partner has taken your listing down. Ask us if you think that is a mistake.':
+    (m.status==='pending'?(m.live?'Your changes are waiting for a partner to check them. Your earlier listing still shows.':'Waiting for a partner to check it.'):
+    (m.listed?'Listed in the directory.':'Saved. Not listed in the directory.')))+(m?' Member number '+m.id+'.':'');
+}
+function drawNet(b){
+  $('net').hidden=false;fillProfile(b.member);
+  var got=$('got');got.textContent='';$('got-none').hidden=!!b.received.length;
+  b.received.forEach(function(r){var li=el('li');
+    li.appendChild(el('b',null,(r.kind==='teamup'?'Team-up from ':'Customer: ')+r.from));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+STATUS[r.status]));
+    li.appendChild(el('p',null,r.job||''));li.appendChild(el('p',null,'Reach them: '+r.contact));
+    if(r.status==='waiting'){var row=el('div','row'),y=el('button','btn',r.kind==='teamup'?'We talked':'They got in touch'),n=el('button','btn quiet','Not a lead');
+      y.type=n.type='button';y.onclick=function(){answer(r.id,'confirmed');};n.onclick=function(){answer(r.id,'declined');};row.appendChild(y);row.appendChild(n);li.appendChild(row);}
+    got.appendChild(li);});
+  var sent=$('sent');sent.textContent='';$('sent-box').hidden=!b.sent.length;
+  b.sent.forEach(function(r){var li=el('li');li.appendChild(el('b',null,(r.kind==='teamup'?'Team-up with ':'Referral to ')+r.to));
+    li.appendChild(el('span','when',day(r.at)+' · '+r.id+' · '+STATUS[r.status]));sent.appendChild(li);});
+  var st=b.statement;$('stmt-box').hidden=!st;if(!st){return;}
+  $('month').value=st.month;var t=$('tally');t.textContent='';
+  [['leads','Confirmed leads'],['waiting','Waiting for your answer'],['declined','Not leads'],['teamups','Team-up offers'],['sent','Sent by you']].forEach(function(x){
+    var li=el('li');li.appendChild(el('b','d',String(st.counts[x[0]])));li.appendChild(el('span',null,x[1]));t.appendChild(li);});
+  var ul=$('lines');ul.textContent='';
+  if(!st.lines.length){ul.appendChild(el('li','hint','Nothing was sent to you this month.'));}
+  st.lines.forEach(function(x){var li=el('li');li.appendChild(el('b',null,x.id+' · '+(x.kind==='teamup'?'Team-up':'Customer')+' from '+x.from));
+    li.appendChild(el('span','when','Sent '+day(x.at)+(x.answered?' · answered '+day(x.answered):'')+' · '+STATUS[x.status]));ul.appendChild(li);});
+}
+function loadNet(month){api('/api/network'+(month?'?month='+encodeURIComponent(month):'')).then(function(r){if(r.b.ok){drawNet(r.b);}}).catch(function(){});}
+function answer(id,a){if(PREVIEW){$('got-err').textContent='This is a made-up example: nothing was sent.';$('got-err').hidden=false;return;}
+  api('/api/referral/'+encodeURIComponent(id),{method:'POST',body:{answer:a}}).then(function(r){if(r.b.ok){loadNet($('month').value);}
+    else{$('got-err').textContent=r.b.error||'That did not go through.';$('got-err').hidden=false;}});}
+$('month').addEventListener('change',function(){if(!PREVIEW){loadNet(this.value);}});
+$('p-listed').addEventListener('change',function(){if(!this.checked){$('p-ok').checked=false;}});
+$('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('prof-err'),b=$('prof-go');err.hidden=true;
+  var body={name:$('p-name').value.trim(),business:$('p-biz').value.trim(),trade:$('p-trade').value.trim(),area:$('p-area').value.trim(),
+    phone:$('p-phone').value.trim(),site:$('p-site').value.trim(),about:$('p-about').value.trim(),showEmail:$('p-se').checked,
+    showPhone:$('p-sp').checked,listed:$('p-listed').checked,consent:$('p-ok').checked};
+  if(!body.name||!body.business){err.textContent='Add your name and your business name.';err.hidden=false;return;}
+  if(body.listed&&!body.consent){err.textContent='Tick the box to agree to your details being shown in the directory.';err.hidden=false;return;}
+  if(PREVIEW){err.textContent='This is a made-up example: nothing was saved.';err.hidden=false;return;}
+  busy(b,true);api('/api/profile',{method:'POST',body:body}).then(function(r){busy(b,false,'Save my profile');
+    if(r.b.ok){fillProfile(r.b.member);}else{err.textContent=r.b.error||'That did not save. Try again.';err.hidden=false;}})
+  .catch(function(){busy(b,false,'Save my profile');err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('again').addEventListener('click',function(){$('code-form').hidden=true;$('ask').hidden=false;$('email').focus();});
 $('out').addEventListener('click',function(){if(PREVIEW){location.href='account.html';return;}api('/auth/logout',{method:'POST'}).then(function(){},function(){});setSess(null);show('signin');});
 function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
@@ -148,7 +253,13 @@ function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.s
 if(PREVIEW){list('rosa@example.com','Rosa Bell',[{kind:'growing',business:"Rosa's Cleaning",stage:4,status:'open',stages:SAMPLE.stages,
   last:'Version 1 of Booking page is ready for your review',lastAt:'2026-12-04T09:00:00Z',review:true,track:''},
   {kind:'join',business:"Rosa's Cleaning",stage:2,status:'accepted',stages:['Request received','Being reviewed','Welcome to the Network'],
-  last:'Welcome to the Network. A partner will be in touch about next steps.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);}
+  last:'Welcome to the Network. A partner will be in touch about next steps.',lastAt:'2026-11-28T14:00:00Z',review:false,track:''}],true);
+  drawNet({member:{id:'M-SAMPLE',name:'Rosa Bell',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',
+    phone:'555-555-0101',site:'',showEmail:true,showPhone:false,listed:true,status:'approved',live:true},
+    received:[{id:'R-SAMPLE',kind:'customer',at:'2026-12-03T15:00:00Z',from:'Pat Example',contact:'pat@example.com',job:'Move-out clean',status:'waiting',answered:''}],
+    sent:[],statement:{month:'2026-12',counts:{leads:1,waiting:1,declined:0,teamups:0,sent:0},
+    lines:[{id:'R-SAMPLE',at:'2026-12-03T15:00:00Z',kind:'customer',from:'Pat Example',status:'waiting',answered:''},
+           {id:'R-SAMPL2',at:'2026-12-01T10:00:00Z',kind:'customer',from:'Sam Example',status:'confirmed',answered:'2026-12-02T09:00:00Z'}]}});}
 else if(!RELAY){show('closed');}
 else if(sess()){load();google();}
 else{show('signin');google();}
