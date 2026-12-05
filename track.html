@@ -57,6 +57,19 @@ label{font-size:.875rem;font-weight:700}
 .tag{display:inline-block;padding:.15rem .5rem;border:2px dashed var(--ink);font-size:.8125rem;font-weight:700}
 .hint{font-size:.9375rem;color:var(--ink-soft)}
 .foot{margin-top:2.5rem;font-size:.875rem;color:var(--mist)}
+.net-h{margin-top:3rem;font-size:clamp(1.75rem,6vw,2.75rem);line-height:.95}
+.grid2{display:grid;gap:.8rem}@media(min-width:40rem){.grid2{grid-template-columns:1fr 1fr}}
+.checks{display:grid;gap:.45rem;margin-top:1rem}.checks label,.tick{font-weight:600;font-size:.9375rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:1rem 0}
+.tally li{display:grid;border-top:.45rem solid var(--ink);padding-top:.4rem;font-weight:700;font-size:.875rem}
+.tally b{font-size:2.5rem;line-height:1;color:var(--paper)}
+.month{width:auto}
+.search{margin-top:1.5rem;max-width:30rem}
+.dir{display:grid;gap:0}
+.dir .meta{font-weight:700;color:var(--paper);margin-bottom:.5rem}
+.dir .contact{margin:.6rem 0;font-weight:600}
+.refer{display:grid;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
 </style>
 </head>
 <body>
@@ -95,6 +108,15 @@ function show(id){['loading','oops','closed','req','signin','mine'].forEach(func
 function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
 var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
+var KEY='ibn-session';
+function sess(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function setSess(s){try{if(s){localStorage.setItem(KEY,JSON.stringify(s));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'},s=sess();if(s){h.Authorization='Bearer '+s.token;}
+  return fetch(RELAY+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'})
+    .then(function(r){return r.json().then(function(b){return {status:r.status,b:b||{}};});});}
+function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+var STATUS={waiting:'Waiting for your answer',confirmed:'Confirmed',declined:'Not a lead'};
+
 var SAMPLE={id:'IBN-SAMPLE',kind:'growing',created:'2026-12-01T15:00:00Z',first:'Rosa',business:"Rosa's Cleaning",status:'open',stage:4,
   stages:['Request received','Quote sent','First month billed','Setting up','Your review','Live'],
   quote:{text:'As we agreed on the call.'},

@@ -193,9 +193,9 @@ class Status(unittest.TestCase):
         self.assertTrue(marks(self.doc.by_id("fund-head"), "off"))
         self.assertTrue(marks(self.doc.by_id("sponsor"), "off"))
 
-    def test_what_is_marked_available_is_the_sister_site_the_four_shelves_and_the_three_levels(self):
+    def test_what_is_marked_available_is_the_sister_site_the_shelves_the_levels_and_the_member_features(self):
         available = marks(self.doc, "now")
-        self.assertEqual(len(available), 8)
+        self.assertEqual(len(available), 12)
         box = self.doc.by_id("solutions-box")
         self.assertTrue(any(m in box.find_all(lambda n: True) for m in available))
         self.assertIn(D.SOLUTIONS_URL, [a.attrs.get("href") for a in box.tagged("a")])
@@ -281,8 +281,12 @@ class TheNetwork(unittest.TestCase):
         self.assertIn("swap links", text)
         self.assertIn("trade reviews", text)
 
-    def test_it_does_not_name_a_place_that_has_not_been_chosen(self):
-        self.assertIn("has not been chosen", self.net.text())
+    def test_it_names_no_place_and_links_the_directory_and_listing(self):
+        text = self.net.text()
+        self.assertIn("members anywhere", text)
+        hrefs = [a.attrs.get("href") for a in self.net.tagged("a")]
+        self.assertIn("directory.html", hrefs)
+        self.assertIn("account.html", hrefs)
 
 
 class Learn(unittest.TestCase):

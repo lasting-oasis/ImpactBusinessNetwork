@@ -52,11 +52,12 @@ MARKS = {
 }
 
 # What the free network gives its members. (title, detail, mark)
+# Opened by the owner on 4 December 2026, for members anywhere until a starting area is chosen.
 NETWORK = [
-    ("A page in the member directory", "Where customers and other members can find your business.", "soon"),
-    ("Referrals between members", "Real customers sent to you by members nearby, and yours sent to them.", "soon"),
-    ("A statement each month", "What the network sent you, and what backs up every line.", "soon"),
-    ("Other owners to work with", "People in other trades to share what works with and to team up with on jobs.", "soon"),
+    ("A page in the member directory", "Where customers and other members can find your business.", "now"),
+    ("Referrals between members", "Real customers sent to you by members, and yours sent to them.", "now"),
+    ("A statement each month", "What the network sent you, and what backs up every line.", "now"),
+    ("Other owners to work with", "People in other trades to share what works with and to team up with on jobs.", "now"),
 ]
 
 # The shelves of the free resource center. (title, what will be on it, mark)
