@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import es  # noqa: E402
 import spanish  # noqa: E402
 
-PAGES = ("index", "account", "directory", "track")
+PAGES = ("index", "account", "directory", "track", "privacy")
 
 
 def read(path):
@@ -46,7 +46,7 @@ class SpanishPages(unittest.TestCase):
                 self.assertNotIn(english, pieces, f"{name}: still in English: {english}")
 
     def test_the_switch_goes_back_to_the_same_page_in_english(self):
-        for name, back in (("index", "../"), ("account", "../account.html"), ("directory", "../directory.html"), ("track", "../track.html")):
+        for name, back in (("index", "../"), ("account", "../account.html"), ("directory", "../directory.html"), ("track", "../track.html"), ("privacy", "../privacy.html")):
             links = re.findall(r'<a [^>]*data-lang-switch[^>]*>([^<]*)</a>', self.pages[name])
             self.assertTrue(links, name)
             self.assertEqual(set(links), {"English"}, name)

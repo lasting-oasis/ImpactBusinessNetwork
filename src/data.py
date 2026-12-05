@@ -19,7 +19,7 @@ SITE_URL = "https://lasting-oasis.github.io/ImpactBusinessNetwork/"
 RELAY_URL = "https://ibn-relay.blueoceanlegacies.workers.dev"
 
 # Google sign-in on account.html. Empty: only the emailed code is offered. Leave it empty until the owner approves it.
-GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_ID = "1068256415000-26n56p8rqt9hqe93b0e7cvk0nrmolhro.apps.googleusercontent.com"
 
 # Public contact details. While both are empty the footer shows no contact block at all.
 # Leave them empty until official details exist. Never put a placeholder or a guess here.
