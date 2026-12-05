@@ -13,7 +13,9 @@
 <meta property="og:url" content="{{SITE_URL}}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231838B4'/%3E%3Ccircle cx='12.5' cy='19' r='7.6' fill='none' stroke='%23FFDB1F' stroke-width='2.8'/%3E%3Ccircle cx='12.5' cy='19' r='3.2' fill='%23FFDB1F'/%3E%3Ccircle cx='25.2' cy='7.4' r='3.5' fill='%23FFF'/%3E%3C/svg%3E">
-<script>document.documentElement.className+=' js';</script>
+<script>
+var L10N={};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
+document.documentElement.className+=' js';</script>
 {{FONTS}}
 <style>
 /* Until the real typeface arrives, headlines borrow a bold face the visitor already has, shrunk a little so
@@ -90,6 +92,7 @@ section[id]{scroll-margin-top:var(--stick)}
 .head .btn{min-height:2.25rem;padding:.35rem .8rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
 @media(max-width:24.4rem){.head-in{gap:.5rem}.head .btn{padding-inline:.6rem;font-size:.875rem}}
 @media(max-width:21.9rem){.head .btn{display:none}}
+a.lang{color:var(--pop);font-weight:700;font-size:.9375rem;padding:.5rem .25rem;text-decoration:none}a.lang:hover{text-decoration:underline}
 .menu-btn{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid var(--pop);border-radius:.5rem;background:transparent;color:var(--pop);cursor:pointer}
 .menu-btn .ico{width:1.25rem;height:1.25rem}
 .menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-shut{display:none}
@@ -377,6 +380,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       <a href="#fund">Newcomers</a>
       <a href="{{SOLUTIONS_URL}}">Solutions</a>
     </nav>
+    <a class="lang" data-lang-switch href="es/" hreflang="es" lang="es">Español</a>
     <a class="btn y" id="head-join" href="#join">{{HEAD_JOIN}}</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -394,6 +398,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
     <a href="#partners">Professionals</a>
     <a href="#join">{{HEAD_JOIN}}</a>
     <a href="{{SOLUTIONS_URL}}">Solutions</a>
+    <a data-lang-switch href="es/" hreflang="es" lang="es">Español</a>
   </nav>
 </header>
 {{NOTICE}}
@@ -818,7 +823,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         showDone(body,res.b);
       })
       .catch(function(x){
-        err.textContent=(x&&x.fromRelay&&x.message)||'We couldn’t send your request. Check your connection and try again.';
+        err.textContent=(x&&x.fromRelay&&TL(x.message))||'We couldn’t send your request. Check your connection and try again.';
         err.hidden=false;
       })
       .then(function(){clearTimeout(timer);busy=false;go.disabled=false;go.textContent=goLabel;});
@@ -850,7 +855,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         var a=document.createElement('a');a.href=b.track;a.textContent='Follow your request';done.appendChild(a);
         done.appendChild(document.createTextNode(' (keep this link to yourself), or sign in on your account page with the same email.'));done.hidden=false;
       })
-      .catch(function(x){err.textContent=(x&&x.message)||'We could not send your request. Check your connection and try again.';err.hidden=false;go.disabled=false;go.textContent='Send the request';});
+      .catch(function(x){err.textContent=TL(x&&x.message)||'We could not send your request. Check your connection and try again.';err.hidden=false;go.disabled=false;go.textContent='Send the request';});
   });
 })();
 </script>
@@ -876,7 +881,7 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         f.querySelectorAll('.jn-fields,#aq-go').forEach(function(x){x.hidden=true;});
         done.textContent='Thank you. Your message '+b.id+' is in, and a partner will answer you.';done.hidden=false;
       })
-      .catch(function(x){err.textContent=(x&&x.message)||'We could not send your message. Check your connection and try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});
+      .catch(function(x){err.textContent=TL(x&&x.message)||'We could not send your message. Check your connection and try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});
   });
 })();
 </script>
@@ -885,5 +890,6 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 {{NETWORK}}
 </script>
 
+<script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});</script>
 </body>
 </html>

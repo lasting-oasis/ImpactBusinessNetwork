@@ -329,6 +329,14 @@ def build(out_dir, local_font=None, local_three=None):
     import pages
     for name in ("track", "account", "directory"):   # the pages that go with the relay
         (out / f"{name}.html").write_text(pages.render(fonts(local_font), name), encoding="utf-8")
+    import spanish                                    # the same pages in Spanish, under es/
+    (out / "es").mkdir(exist_ok=True)
+    for name in ("index", "track", "account", "directory"):
+        english = (out / f"{name}.html").read_text(encoding="utf-8")
+        left = spanish.missing(english)
+        if left:
+            sys.exit(f"{name}.html has English with no Spanish in src/es.py: {left[:5]}")
+        (out / "es" / f"{name}.html").write_text(spanish.translate(english, name), encoding="utf-8")
     form = f"enrollment open, posting to {D.RELAY_URL}" if D.RELAY_URL else "no enrollment: the joining form is a preview"
     print(f"{out / 'index.html'}: {len(page):,} bytes; {form}; {page.count('data-mark=')} planned-or-available marks")
 

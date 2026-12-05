@@ -26,6 +26,8 @@ button,input,textarea{font:inherit;color:inherit}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
 .brand{font-size:1.375rem;text-decoration:none}
 .head a.back{font-weight:600;font-size:.9375rem}
+.head .tools{display:flex;gap:1.25rem;align-items:center}
+.head a.lang{font-weight:700;font-size:.9375rem}
 main{padding-block:2rem 4rem}
 h1{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;text-wrap:balance}
 .lede{margin-top:.6rem;font-size:1.0625rem;font-weight:500;max-width:38rem}
@@ -76,7 +78,7 @@ label{font-size:.875rem;font-weight:700}
 </style>
 </head>
 <body>
-<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><a class="back" href="./">Back to the site</a></div></header>
+<header class="head"><div class="wrap"><a class="brand d" href="./">Impact Business Network</a><span class="tools"><a class="lang" data-lang-switch href="es/track.html" hreflang="es" lang="es">Español</a><a class="back" href="./">Back to the site</a></span></div></header>
 <main class="wrap" id="app" data-relay="https://ibn-relay.blueoceanlegacies.workers.dev" data-google="" data-page="track">
 <section id="loading"><p class="lede">Loading your request&hellip;</p></section>
 <section id="oops" hidden>
@@ -109,6 +111,7 @@ var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||''
 function $(i){return document.getElementById(i);}
 function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
 function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+var L10N={};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
 var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
 var KEY='ibn-session';
@@ -136,10 +139,10 @@ function draw(v,sample){
   $('hello').textContent=v.status==='declined'?'Thank you, '+v.first:(v.status==='live'?'You are live, ':'Hello, ')+(v.status==='declined'?'':v.first);
   $('what').textContent=(KIND[v.kind]||'Your request')+(v.business?' for '+v.business:'')+'. Request '+v.id+'.';
   var last=v.events[v.events.length-1]||{};
-  $('now').textContent=v.status==='declined'?'Not accepted':v.stages[v.stage];
+  $('now').textContent=v.status==='declined'?'Not accepted':TL(v.stages[v.stage]);
   $('now-when').textContent=last.at?'Last update '+when(last.at):'';
   var ol=$('stops');ol.textContent='';ol.style.setProperty('--n',v.stages.length);
-  v.stages.forEach(function(s,i){var li=el('li',i<v.stage||(i===v.stage&&v.status!=='open')?'done':(i===v.stage?'cur':''),s);
+  v.stages.forEach(function(s,i){var li=el('li',i<v.stage||(i===v.stage&&v.status!=='open')?'done':(i===v.stage?'cur':''),TL(s));
     if(i===v.stage){li.setAttribute('aria-current','step');}ol.appendChild(li);});
   $('quote-box').hidden=!v.quote;if(v.quote){$('quote').textContent=v.quote.text;}
   $('steps-box').hidden=!v.steps.length;var ul=$('steps');ul.textContent='';
@@ -157,7 +160,7 @@ function draw(v,sample){
     }else{d.appendChild(el('p','hint',p.status==='approved'?'You approved this version.':'You asked for changes. A new version will follow.'));}
     box.appendChild(d);});
   var ev=$('events');ev.textContent='';
-  v.events.slice().reverse().forEach(function(e){var li=el('li');li.appendChild(el('span','when',when(e.at)));li.appendChild(document.createTextNode(e.text));ev.appendChild(li);});
+  v.events.slice().reverse().forEach(function(e){var li=el('li');li.appendChild(el('span','when',when(e.at)));li.appendChild(document.createTextNode(TL(e.text)));ev.appendChild(li);});
 }
 function decide(p,kind,note,buttons){
   var err=$('proof-err');err.hidden=true;
@@ -166,7 +169,7 @@ function decide(p,kind,note,buttons){
   buttons.forEach(function(b){b.disabled=true;});
   fetch(RELAY+'/api/decide/'+encodeURIComponent(ID),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,step:p.step,v:p.v,kind:kind,note:note})})
     .then(function(r){return r.json();}).then(function(b){if(b&&b.ok){draw(b.view,false);}else{throw new Error(b&&b.error);}})
-    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;buttons.forEach(function(b){b.disabled=false;});});
+    .catch(function(x){err.textContent=TL(x&&x.message)||'That did not go through. Try again.';err.hidden=false;buttons.forEach(function(b){b.disabled=false;});});
 }
 if(PREVIEW){draw(SAMPLE,true);}
 else if(!RELAY){show('closed');}
@@ -175,6 +178,7 @@ else{fetch(RELAY+'/api/track/'+encodeURIComponent(ID)+'?t='+encodeURIComponent(T
   .then(function(r){return r.json();}).then(function(b){if(b&&b.ok){draw(b.view,false);}else{show('oops');}})
   .catch(function(){$('oops-why').textContent='We could not reach the Network just now. Try again in a minute.';show('oops');});}
 
+document.querySelectorAll('[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split(/[?#]/)[0]+location.search+location.hash;});});
 </script>
 </body>
 </html>

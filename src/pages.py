@@ -131,6 +131,7 @@ var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||''
 function $(i){return document.getElementById(i);}
 function show(id){['loading','oops','closed','req','signin','mine'].forEach(function(x){var e=$(x);if(e){e.hidden=x!==id;}});}
 function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+var L10N={};function TL(s){if(!s||!L10N.exact){return s;}if(L10N.exact[s]){return L10N.exact[s];}for(var i=0;i<L10N.patterns.length;i++){var p=L10N.patterns[i],m=new RegExp(p[0]).exec(s);if(m){return p[1].replace(/\{(\d)\}/g,function(_,n){return m[+n];});}}return s;}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!=null){e.textContent=text;}return e;}
 var KIND={join:'Joining the Network',growing:'Growing',run:'Run'};
 var KEY='ibn-session';
@@ -160,10 +161,10 @@ function draw(v,sample){
   $('hello').textContent=v.status==='declined'?'Thank you, '+v.first:(v.status==='live'?'You are live, ':'Hello, ')+(v.status==='declined'?'':v.first);
   $('what').textContent=(KIND[v.kind]||'Your request')+(v.business?' for '+v.business:'')+'. Request '+v.id+'.';
   var last=v.events[v.events.length-1]||{};
-  $('now').textContent=v.status==='declined'?'Not accepted':v.stages[v.stage];
+  $('now').textContent=v.status==='declined'?'Not accepted':TL(v.stages[v.stage]);
   $('now-when').textContent=last.at?'Last update '+when(last.at):'';
   var ol=$('stops');ol.textContent='';ol.style.setProperty('--n',v.stages.length);
-  v.stages.forEach(function(s,i){var li=el('li',i<v.stage||(i===v.stage&&v.status!=='open')?'done':(i===v.stage?'cur':''),s);
+  v.stages.forEach(function(s,i){var li=el('li',i<v.stage||(i===v.stage&&v.status!=='open')?'done':(i===v.stage?'cur':''),TL(s));
     if(i===v.stage){li.setAttribute('aria-current','step');}ol.appendChild(li);});
   $('quote-box').hidden=!v.quote;if(v.quote){$('quote').textContent=v.quote.text;}
   $('steps-box').hidden=!v.steps.length;var ul=$('steps');ul.textContent='';
@@ -181,7 +182,7 @@ function draw(v,sample){
     }else{d.appendChild(el('p','hint',p.status==='approved'?'You approved this version.':'You asked for changes. A new version will follow.'));}
     box.appendChild(d);});
   var ev=$('events');ev.textContent='';
-  v.events.slice().reverse().forEach(function(e){var li=el('li');li.appendChild(el('span','when',when(e.at)));li.appendChild(document.createTextNode(e.text));ev.appendChild(li);});
+  v.events.slice().reverse().forEach(function(e){var li=el('li');li.appendChild(el('span','when',when(e.at)));li.appendChild(document.createTextNode(TL(e.text)));ev.appendChild(li);});
 }
 function decide(p,kind,note,buttons){
   var err=$('proof-err');err.hidden=true;
@@ -190,7 +191,7 @@ function decide(p,kind,note,buttons){
   buttons.forEach(function(b){b.disabled=true;});
   fetch(RELAY+'/api/decide/'+encodeURIComponent(ID),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,step:p.step,v:p.v,kind:kind,note:note})})
     .then(function(r){return r.json();}).then(function(b){if(b&&b.ok){draw(b.view,false);}else{throw new Error(b&&b.error);}})
-    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;buttons.forEach(function(b){b.disabled=false;});});
+    .catch(function(x){err.textContent=TL(x&&x.message)||'That did not go through. Try again.';err.hidden=false;buttons.forEach(function(b){b.disabled=false;});});
 }
 if(PREVIEW){draw(SAMPLE,true);}
 else if(!RELAY){show('closed');}
@@ -206,8 +207,8 @@ function list(email,name,cases,sample){
   $('who').textContent='Signed in as '+email+'.';
   var ul=$('list');ul.textContent='';$('none').hidden=!!cases.length;
   cases.forEach(function(c){var li=el('li','card');li.appendChild(el('h2','d',(KIND[c.kind]||'Request')+(c.business?' for '+c.business:'')));
-    li.appendChild(el('p',null,c.status==='declined'?'Not accepted':c.stages[c.stage]));
-    li.appendChild(el('p','hint',c.last+' ('+when(c.lastAt)+')'));
+    li.appendChild(el('p',null,c.status==='declined'?'Not accepted':TL(c.stages[c.stage])));
+    li.appendChild(el('p','hint',TL(c.last)+' ('+when(c.lastAt)+')'));
     if(c.review){li.appendChild(el('p',null,'Something is waiting for your review.'));}
     var a=el('a','btn','Open the tracker');a.href=sample?'track.html?preview':c.track;li.appendChild(a);ul.appendChild(li);});
 }
@@ -218,12 +219,12 @@ $('ask').addEventListener('submit',function(e){e.preventDefault();var addr=$('em
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){err.textContent='Enter an email address, such as name@example.com.';err.hidden=false;return;}
   busy(b,true);api('/auth/email/start',{method:'POST',body:{email:addr}}).then(function(r){busy(b,false,'Email me a code');
     if(r.b.ok){$('to').textContent=addr.toLowerCase();$('ask').hidden=true;$('code-form').hidden=false;$('code').focus();}
-    else{err.textContent=r.b.error||'That did not go through. Try again.';err.hidden=false;}})
+    else{err.textContent=TL(r.b.error)||'That did not go through. Try again.';err.hidden=false;}})
   .catch(function(){busy(b,false,'Email me a code');err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('code-form').addEventListener('submit',function(e){e.preventDefault();var code=$('code').value.replace(/\D/g,''),err=$('code-err'),b=$('code-go');err.hidden=true;
   if(code.length!==6){err.textContent='Enter the six digits from the email.';err.hidden=false;return;}
   busy(b,true);api('/auth/email/verify',{method:'POST',body:{email:$('to').textContent,code:code}}).then(function(r){busy(b,false,'Sign in');
-    if(r.b.ok){setSess({token:r.b.token});load();}else{err.textContent=r.b.error||'That code did not work.';err.hidden=false;}});});
+    if(r.b.ok){setSess({token:r.b.token});load();}else{err.textContent=TL(r.b.error)||'That code did not work.';err.hidden=false;}});});
 
 function fillProfile(m){
   var f={'p-name':'name','p-biz':'business','p-trade':'trade','p-area':'area','p-phone':'phone','p-site':'site','p-about':'about'};
@@ -263,7 +264,7 @@ function drawNet(b){
 function loadNet(month){api('/api/network'+(month?'?month='+encodeURIComponent(month):'')).then(function(r){if(r.b.ok){drawNet(r.b);}}).catch(function(){});}
 function answer(id,a){if(PREVIEW){$('got-err').textContent='This is a made-up example: nothing was sent.';$('got-err').hidden=false;return;}
   api('/api/referral/'+encodeURIComponent(id),{method:'POST',body:{answer:a}}).then(function(r){if(r.b.ok){loadNet($('month').value);}
-    else{$('got-err').textContent=r.b.error||'That did not go through.';$('got-err').hidden=false;}});}
+    else{$('got-err').textContent=TL(r.b.error)||'That did not go through.';$('got-err').hidden=false;}});}
 $('copy-link').addEventListener('click',function(){var i=$('my-link');i.select();
   (navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){$('copy-link').textContent='Copied';},function(){document.execCommand('copy');$('copy-link').textContent='Copied';});});
 $('code-log').addEventListener('submit',function(e){e.preventDefault();var err=$('c-err'),b=$('c-go');err.hidden=true;$('c-done').textContent='';
@@ -272,7 +273,7 @@ $('code-log').addEventListener('submit',function(e){e.preventDefault();var err=$
   if(PREVIEW){err.textContent='This is a made-up example: nothing was saved.';err.hidden=false;return;}
   b.disabled=true;api('/api/code',{method:'POST',body:body}).then(function(r){b.disabled=false;
     if(r.b.ok){['c-name','c-contact','c-job'].forEach(function(k){$(k).value='';});$('c-done').textContent='Logged as '+r.b.id+'.';loadNet($('month').value);}
-    else{err.textContent=r.b.error||'That did not save.';err.hidden=false;}}).catch(function(){b.disabled=false;err.textContent='We could not reach the Network just now.';err.hidden=false;});});
+    else{err.textContent=TL(r.b.error)||'That did not save.';err.hidden=false;}}).catch(function(){b.disabled=false;err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('month').addEventListener('change',function(){if(!PREVIEW){loadNet(this.value);}});
 $('p-listed').addEventListener('change',function(){if(!this.checked){$('p-ok').checked=false;}});
 $('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('prof-err'),b=$('prof-go');err.hidden=true;
@@ -283,14 +284,14 @@ $('prof').addEventListener('submit',function(e){e.preventDefault();var err=$('pr
   if(body.listed&&!body.consent){err.textContent='Tick the box to agree to your details being shown in the directory.';err.hidden=false;return;}
   if(PREVIEW){err.textContent='This is a made-up example: nothing was saved.';err.hidden=false;return;}
   busy(b,true);api('/api/profile',{method:'POST',body:body}).then(function(r){busy(b,false,'Save my profile');
-    if(r.b.ok){fillProfile(r.b.member);loadNet($('month').value);}else{err.textContent=r.b.error||'That did not save. Try again.';err.hidden=false;}})
+    if(r.b.ok){fillProfile(r.b.member);loadNet($('month').value);}else{err.textContent=TL(r.b.error)||'That did not save. Try again.';err.hidden=false;}})
   .catch(function(){busy(b,false,'Save my profile');err.textContent='We could not reach the Network just now.';err.hidden=false;});});
 $('again').addEventListener('click',function(){$('code-form').hidden=true;$('ask').hidden=false;$('email').focus();});
 $('out').addEventListener('click',function(){if(PREVIEW){location.href='account.html';return;}api('/auth/logout',{method:'POST'}).then(function(){},function(){});setSess(null);show('signin');});
 function google(){if(!GOOGLE){return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
   s.onload=function(){try{window.google.accounts.id.initialize({client_id:GOOGLE,callback:function(resp){
     api('/auth/google',{method:'POST',body:{credential:resp.credential}}).then(function(r){if(r.b.ok){setSess({token:r.b.token});load();}
-      else{$('ask-err').textContent=r.b.error||'Google sign-in did not go through.';$('ask-err').hidden=false;}});}});
+      else{$('ask-err').textContent=TL(r.b.error)||'Google sign-in did not go through.';$('ask-err').hidden=false;}});}});
     window.google.accounts.id.renderButton($('google'),{theme:'outline',size:'large',text:'signin_with'});}catch(x){}};document.head.appendChild(s);}
 if(PREVIEW){list('rosa@example.com','Rosa Bell',[{kind:'growing',business:"Rosa's Cleaning",stage:4,status:'open',stages:SAMPLE.stages,
   last:'Version 1 of Booking page is ready for your review',lastAt:'2026-12-04T09:00:00Z',review:true,track:''},
@@ -331,7 +332,7 @@ function referForm(m,kind){
     go.disabled=true;go.textContent='Sending…';
     api('/refer',{method:'POST',body:body}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}
       f.textContent='';f.appendChild(el('p',null,'Sent ('+r.b.id+'). '+m.business+' has your details and will get in touch.'));})
-    .catch(function(x){err.textContent=(x&&x.message)||'That did not go through. Try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});});
+    .catch(function(x){err.textContent=TL(x&&x.message)||'That did not go through. Try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});});
   return f;
 }
 function cardFor(m){
@@ -361,7 +362,7 @@ function draw(){var q=$('q').value.trim().toLowerCase(),ul=$('dir');ul.textConte
 $('q').addEventListener('input',function(){ONLY='';SRC='directory';draw();});
 $('codefind').addEventListener('submit',function(e){e.preventDefault();var c=$('code').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
   if(!c){return;}if(PREVIEW){$('d-msg').textContent='This is a made-up example.';return;}
-  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=r.b.error||'No member has that code.';return;}
+  api('/api/code/'+encodeURIComponent(c)).then(function(r){if(!r.b.ok){$('d-msg').textContent=TL(r.b.error)||'No member has that code.';return;}
     ONLY=r.b.member.id;SRC='directory';draw();$('d-msg').insertBefore(document.createTextNode('Code '+c+' belongs to '+r.b.member.business+'. '),$('d-msg').firstChild);});});
 if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area:'Example Town',about:'Homes and small offices.',email:'rosa@example.com'},
   {id:'M-SAMPL2',business:"Dre's Heat and Air",trade:'Heating and air',area:'Example Town',about:'Repairs and tune-ups.',phone:'555-555-0102'}];
@@ -369,7 +370,7 @@ if(PREVIEW){ALL=[{id:'M-SAMPLE',business:"Rosa's Cleaning",trade:'Cleaning',area
 else if(!RELAY){$('d-msg').textContent='The directory opens with the Network.';}
 else{(sess()?api('/api/profile').then(function(r){ME=r.b&&r.b.member;},function(){}):Promise.resolve()).then(function(){
   return api('/api/directory');}).then(function(r){if(!r.b.ok){throw new Error(r.b.error);}ALL=r.b.members;draw();})
-  .catch(function(x){$('d-msg').textContent=(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
+  .catch(function(x){$('d-msg').textContent=TL(x&&x.message)||'We could not reach the Network just now. Try again in a minute.';});}
 """
 
 
