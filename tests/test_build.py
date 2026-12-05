@@ -195,7 +195,7 @@ class Status(unittest.TestCase):
 
     def test_what_is_marked_available_is_the_sister_site_the_shelves_the_levels_and_the_member_features(self):
         available = marks(self.doc, "now")
-        self.assertEqual(len(available), 12)
+        self.assertEqual(len(available), 13)
         box = self.doc.by_id("solutions-box")
         self.assertTrue(any(m in box.find_all(lambda n: True) for m in available))
         self.assertIn(D.SOLUTIONS_URL, [a.attrs.get("href") for a in box.tagged("a")])

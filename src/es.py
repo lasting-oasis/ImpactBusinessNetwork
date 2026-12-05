@@ -69,8 +69,8 @@ TEXT = {
     "are open to people anywhere.": "están abiertas a personas de cualquier lugar (en inglés).",
     # learn
     "Free guides and tools, for anyone": "Guías y herramientas gratuitas, para cualquiera",
-    "The Academy holds what we learn, written so you can do it yourself. It is free, and open to people anywhere. The first 41 guides are published as":
-        "La Academia reúne lo que aprendemos, escrito para que usted lo pueda hacer por su cuenta. Es gratis y está abierta a personas de cualquier lugar. Las primeras 41 guías están publicadas como",
+    "The Academy holds what we learn, written so you can do it yourself. It is free, and open to people anywhere. The first 46 guides are published as":
+        "La Academia reúne lo que aprendemos, escrito para que usted lo pueda hacer por su cuenta. Es gratis y está abierta a personas de cualquier lugar. Las primeras 46 guías están publicadas como",
     "drafts": "borradores",
     ": none has been checked by a professional or tested by a business owner yet, so they are not legal, tax or financial advice. Each guide says what has been checked.":
         ": ningún profesional las ha revisado ni ningún dueño de negocio las ha probado todavía, así que no son asesoría legal, fiscal ni financiera. Cada guía dice qué se ha revisado. Por ahora las guías están solo en inglés.",

@@ -61,13 +61,13 @@ NETWORK = [
 ]
 
 # The shelves of the free resource center. (title, what will be on it, mark)
-# A shelf changes to "now" when its first resource is published. The first 41 went up as drafts on 4 December 2026.
+# A shelf changes to "now" when its first resource is published. The first 41 went up as drafts on 4 December 2026, and five Software setup guides on 5 December.
 SHELVES = [
     ("Guides", "Step-by-step guides to everyday business tasks.", "now"),
     ("Prompts", "Prompts for writing, replying and planning with AI tools.", "now"),
     ("Templates and checklists", "Checklists, calculators and written procedures to copy.", "now"),
     ("Automation guides", "How to set up your own automations and your own AI assistant.", "now"),
-    ("Software setup", "Which tools suit a small business, and how to set them up.", "soon"),
+    ("Software setup", "Which tools suit a small business, and how to set them up.", "now"),
     ("Blueprints", "Whole systems that Impact built and tested on itself, written up so you can build your own.", "soon"),
 ]
 
