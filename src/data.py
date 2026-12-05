@@ -60,12 +60,12 @@ NETWORK = [
 ]
 
 # The shelves of the free resource center. (title, what will be on it, mark)
-# A shelf changes to "now" only when its first resource is published.
+# A shelf changes to "now" when its first resource is published. The first 41 went up as drafts on 4 December 2026.
 SHELVES = [
-    ("Guides", "Step-by-step guides to everyday business tasks.", "soon"),
-    ("Prompts", "Prompts for writing, replying and planning with AI tools.", "soon"),
-    ("Templates and checklists", "Checklists, calculators and written procedures to copy.", "soon"),
-    ("Automation guides", "How to set up your own automations and your own AI assistant.", "soon"),
+    ("Guides", "Step-by-step guides to everyday business tasks.", "now"),
+    ("Prompts", "Prompts for writing, replying and planning with AI tools.", "now"),
+    ("Templates and checklists", "Checklists, calculators and written procedures to copy.", "now"),
+    ("Automation guides", "How to set up your own automations and your own AI assistant.", "now"),
     ("Software setup", "Which tools suit a small business, and how to set them up.", "soon"),
     ("Blueprints", "Whole systems that Impact built and tested on itself, written up so you can build your own.", "soon"),
 ]
@@ -75,14 +75,14 @@ LEVELS = [
     ("found", "Found", "Learn independently.",
      "Free membership, networking, education, prompts, templates, guides and resources to build and operate "
      "your own systems.",
-     "Free", "soon"),
+     "Free", "now"),
     ("growing", "Growing", "Get the systems.",
      "A configured and maintained automated business suite that you operate.",
-     "No price yet", "dev"),
+     "Price on request", "now"),
     ("run", "Run", "Focus on your craft.",
      "Managed automation workflows that let you spend more time delivering your products or services and less "
      "time managing your business. Local and hybrid AI options may be included in future.",
-     "No price yet", "dev"),
+     "Price on request", "now"),
 ]
 
 # What gets counted. Four different things, each with its own proof. They are listed apart on the
@@ -163,8 +163,6 @@ CONSENTS = [
     ("referrals", "Include me in referrals, so members can send me customers and I can send them mine"),
 ]
 WAITLISTS = [
-    ("growing", "Tell me when Growing opens"),
-    ("run", "Tell me when Run opens"),
     ("fund", "Tell me when the newcomer fund opens"),
 ]
 

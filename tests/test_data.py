@@ -41,14 +41,16 @@ class Marks(unittest.TestCase):
     def test_every_listed_item_carries_a_known_mark(self):
         for name in ("NETWORK", "SHELVES", "LEVELS"):
             for row in getattr(D, name):
-                self.assertIn(row[-1], PLANNED, f"{name}: {row[0]}")
+                self.assertIn(row[-1], PLANNED + ("now",), f"{name}: {row[0]}")
         for title, detail, mark in D.STAYS_FREE:
             self.assertIn(mark, PLANNED + ("",), title)
 
-    def test_nothing_the_network_plans_is_marked_as_available(self):
-        for name in ("NETWORK", "SHELVES", "LEVELS", "STAYS_FREE"):
-            for row in getattr(D, name):
-                self.assertNotEqual(row[-1], "now", f"{name}: {row[0]}")
+    def test_only_what_exists_is_marked_as_available(self):
+        # What the owner opened on 4 December 2026. The member features are still planned.
+        available = {row[0] for name in ("NETWORK", "SHELVES", "LEVELS", "STAYS_FREE") for row in getattr(D, name) if row[-1] == "now"}
+        self.assertEqual(available, {"Guides", "Prompts", "Templates and checklists", "Automation guides", "found", "growing", "run"})
+        for row in D.NETWORK:
+            self.assertNotEqual(row[-1], "now", row[0])
 
 
 class Levels(unittest.TestCase):
@@ -58,11 +60,11 @@ class Levels(unittest.TestCase):
 
     def test_found_is_free_and_opens_first(self):
         key, name, promise, detail, price, mark = D.LEVELS[0]
-        self.assertEqual((price, mark), ("Free", "soon"))
+        self.assertEqual((price, mark), ("Free", "now"))
 
-    def test_growing_and_run_are_in_development_with_no_price(self):
+    def test_growing_and_run_can_be_requested_and_have_no_fixed_price(self):
         for key, name, promise, detail, price, mark in D.LEVELS[1:]:
-            self.assertEqual((price, mark), ("No price yet", "dev"), name)
+            self.assertEqual((price, mark), ("Price on request", "now"), name)
 
     def test_each_level_has_a_promise_and_says_what_it_is(self):
         for key, name, promise, detail, price, mark in D.LEVELS:
@@ -75,9 +77,9 @@ class Network(unittest.TestCase):
         self.assertTrue(3 <= len(D.NETWORK) <= 4)
         self.assertEqual({row[2] for row in D.NETWORK}, {"soon"})
 
-    def test_the_resource_center_has_six_shelves_and_none_is_open(self):
+    def test_the_resource_center_has_six_shelves_and_four_are_open(self):
         self.assertEqual(len(D.SHELVES), 6)
-        self.assertEqual({row[2] for row in D.SHELVES}, {"soon"})
+        self.assertEqual([row[2] for row in D.SHELVES], ["now", "now", "now", "now", "soon", "soon"])
         titles = [row[0] for row in D.SHELVES]
         self.assertEqual(len(titles), len(set(titles)))
 
@@ -183,9 +185,9 @@ class Joining(unittest.TestCase):
     def test_two_separate_consents_for_the_directory_and_for_referrals(self):
         self.assertEqual([key for key, label in D.CONSENTS], ["directory", "referrals"])
 
-    def test_a_waiting_list_for_each_level_in_development_and_for_the_fund(self):
-        developing = [level[0] for level in D.LEVELS if level[5] == "dev"]
-        self.assertEqual([key for key, label in D.WAITLISTS], developing + ["fund"])
+    def test_a_waiting_list_only_for_what_cannot_be_requested_yet(self):
+        # Growing and Run can be requested since 4 December 2026, so only the fund keeps a waiting list.
+        self.assertEqual([key for key, label in D.WAITLISTS], ["fund"])
 
     def test_every_choice_has_its_own_wording(self):
         labels = [label for key, label in D.CONSENTS + D.WAITLISTS]

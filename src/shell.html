@@ -437,7 +437,8 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
   <div class="wrap">
     <div class="band-head">
       <h2 class="d">Free guides and tools, for anyone</h2>
-      <p>The resource center will hold what we learn, written so you can do it yourself. It will be free, and open to people anywhere. Nothing is published yet: each shelf opens when its first resource has been tested.</p>
+      <p>The Academy holds what we learn, written so you can do it yourself. It is free, and open to people anywhere. The first 41 guides are published as <b>drafts</b>: none has been checked by a professional or tested by a business owner yet, so they are not legal, tax or financial advice. Each guide says what has been checked.</p>
+      <p><a class="btn" href="academy/">Open the Academy</a></p>
     </div>
     <ul class="shelves" id="shelves">
 {{SHELVES}}
@@ -456,10 +457,35 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
 {{LEVELS}}
     </ul>
     <ul class="facts dark" id="level-rules">
-      <li><b>Built and tested first</b><span>Growing and Run are being built and tested inside Impact before anyone is offered them.</span></li>
-      <li><b>No price, no promises</b><span>They have no price yet. What is written here describes the aim, and is not a promise of features or results.</span></li>
+      <li><b>Quoted for your business</b><span>There is no fixed price yet. Send a request and a partner replies with a quote for your business before anything is set up or billed.</span></li>
+      <li><b>No promises beyond the quote</b><span>What is written here describes the aim. What you get is what your quote says.</span></li>
       <li><b>Stay free as long as you like</b><span>You never need a paid level to be a member.</span></li>
     </ul>
+    <form class="panel jn-form" id="request-form" data-relay="{{RELAY_URL}}" novalidate>
+      <div>
+        <h3 class="jn-h" id="request-h">Request Growing or Run</h3>
+        <p class="hint">A partner replies with a quote for your business. Nothing is set up or billed until you agree to it.</p>
+      </div>
+      <div class="jn-fields">
+        <div class="jn-f"><label for="rq-level">Which level</label>
+        <select class="inp" id="rq-level"><option value="growing">Growing: get the systems</option><option value="run">Run: we run them for you</option></select></div>
+        <div class="jn-f"><label for="rq-name">Your name</label>
+        <input class="inp" id="rq-name" type="text" autocomplete="name" maxlength="80"></div>
+        <div class="jn-f"><label for="rq-biz">Business name <span>(optional)</span></label>
+        <input class="inp" id="rq-biz" type="text" autocomplete="organization" maxlength="120"></div>
+        <div class="jn-f"><label for="rq-email">Email</label>
+        <input class="inp" id="rq-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></div>
+        <div class="jn-f"><label for="rq-phone">Phone <span>(optional)</span></label>
+        <input class="inp" id="rq-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="jn-f jn-wide"><label for="rq-note">What would help most <span>(optional)</span></label>
+        <textarea class="inp" id="rq-note" rows="3" maxlength="1500"></textarea></div>
+      </div>
+      <label class="want" for="rq-ok"><input type="checkbox" id="rq-ok"> I agree that the Network keeps these details to answer this request.</label>
+      <div class="hp" aria-hidden="true"><label for="rq-web">Leave this empty</label><input id="rq-web" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="rq-err" role="alert" hidden></p>
+      <button class="btn" id="rq-go" type="submit">Send the request</button>
+      <p class="hint" id="rq-done" role="status" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -609,6 +635,31 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         <button class="btn alt" id="jn-back" type="button">Back to the form</button>
       </div>
     </div>
+    <form class="panel jn-form" id="ask-form" data-relay="{{RELAY_URL}}" novalidate>
+      <div>
+        <h3 class="jn-h" id="ask-h">Ask a question, or ask for a call</h3>
+        <p class="hint">A partner answers by email or phone.</p>
+      </div>
+      <div class="jn-fields">
+        <div class="jn-f"><label for="aq-kind">What you need</label>
+        <select class="inp" id="aq-kind"><option value="question">An answer to a question</option><option value="call">A call back</option></select></div>
+        <div class="jn-f"><label for="aq-name">Your name <span>(optional)</span></label>
+        <input class="inp" id="aq-name" type="text" autocomplete="name" maxlength="80"></div>
+        <div class="jn-f"><label for="aq-email">Email</label>
+        <input class="inp" id="aq-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></div>
+        <div class="jn-f"><label for="aq-phone">Phone</label>
+        <input class="inp" id="aq-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="jn-f jn-wide"><label for="aq-msg">Your question</label>
+        <textarea class="inp" id="aq-msg" rows="3" maxlength="1500"></textarea></div>
+        <div class="jn-f jn-wide"><label for="aq-times">Good times to call <span>(for a call)</span></label>
+        <input class="inp" id="aq-times" type="text" maxlength="300"></div>
+      </div>
+      <p class="hint">Give an email or a phone number, or both. We use them only to answer you.</p>
+      <div class="hp" aria-hidden="true"><label for="aq-web">Leave this empty</label><input id="aq-web" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="aq-err" role="alert" hidden></p>
+      <button class="btn" id="aq-go" type="submit">Send</button>
+      <p class="hint" id="aq-done" role="status" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -625,12 +676,15 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
       <ul>
         <li><a href="#network">The free network</a></li>
         <li><a href="#learn">Free guides and tools</a></li>
+        <li><a href="academy/">The Academy (draft guides)</a></li>
         <li><a href="#levels">The three levels</a></li>
         <li><a href="#count">How referrals are counted</a></li>
         <li><a href="#free">How it stays free</a></li>
         <li><a href="#fund">Newcomer assistance</a></li>
         <li><a href="#partners">Professionals</a></li>
         <li><a href="#join">Joining</a></li>
+        <li><a href="#ask-form">Ask a question</a></li>
+        <li><a href="account.html">Your account and requests</a></li>
       </ul>
     </div>
     <div>
@@ -766,6 +820,61 @@ select.inp{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg 
         err.hidden=false;
       })
       .then(function(){clearTimeout(timer);busy=false;go.disabled=false;go.textContent=goLabel;});
+  });
+})();
+</script>
+<script>
+/* Growing and Run requests. Sends only when the relay is set; the person gets a private tracker link back. */
+(function(){
+  var f=document.getElementById('request-form');if(!f){return;}
+  var relay=(f.getAttribute('data-relay')||'').replace(/\/$/,''),err=document.getElementById('rq-err'),go=document.getElementById('rq-go'),done=document.getElementById('rq-done');
+  function v(id){return document.getElementById(id).value.trim();}
+  if(!relay){go.disabled=true;go.textContent='Requests open soon';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    if(!relay){return;}
+    var body={level:v('rq-level'),name:v('rq-name'),business:v('rq-biz'),email:v('rq-email'),phone:v('rq-phone'),note:v('rq-note'),
+              consent:document.getElementById('rq-ok').checked,website:v('rq-web')};
+    if(!body.name){err.textContent='Enter your name.';err.hidden=false;return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)){err.textContent='Enter an email address, such as name@example.com. It is how you follow your request.';err.hidden=false;return;}
+    if(!body.consent){err.textContent='Tick the box to agree that we keep these details to answer your request.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Sending\u2026';
+    fetch(relay+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json();})
+      .then(function(b){
+        if(!b||!b.ok){throw new Error(b&&b.error);}
+        f.querySelectorAll('.jn-fields,.want,#rq-go').forEach(function(x){x.hidden=true;});
+        done.textContent='';done.appendChild(document.createTextNode('Thank you. Your request '+b.id+' is in. A partner will reply with a quote. '));
+        var a=document.createElement('a');a.href=b.track;a.textContent='Follow your request';done.appendChild(a);
+        done.appendChild(document.createTextNode(' (keep this link to yourself), or sign in on your account page with the same email.'));done.hidden=false;
+      })
+      .catch(function(x){err.textContent=(x&&x.message)||'We could not send your request. Check your connection and try again.';err.hidden=false;go.disabled=false;go.textContent='Send the request';});
+  });
+})();
+</script>
+<script>
+/* Questions and call requests. */
+(function(){
+  var f=document.getElementById('ask-form');if(!f){return;}
+  var relay=(f.getAttribute('data-relay')||'').replace(/\/$/,''),err=document.getElementById('aq-err'),go=document.getElementById('aq-go'),done=document.getElementById('aq-done');
+  function v(id){return document.getElementById(id).value.trim();}
+  if(!relay){go.disabled=true;go.textContent='Questions open soon';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    if(!relay){return;}
+    var body={kind:v('aq-kind'),name:v('aq-name'),email:v('aq-email'),phone:v('aq-phone'),message:v('aq-msg'),times:v('aq-times'),website:v('aq-web')};
+    if(!body.email&&!body.phone){err.textContent='Add an email or a phone number so we can answer you.';err.hidden=false;return;}
+    if(body.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)){err.textContent='Check the email address, such as name@example.com.';err.hidden=false;return;}
+    if(body.kind==='question'&&!body.message){err.textContent='Write your question.';err.hidden=false;return;}
+    go.disabled=true;go.textContent='Sending\u2026';
+    fetch(relay+'/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json();})
+      .then(function(b){
+        if(!b||!b.ok){throw new Error(b&&b.error);}
+        f.querySelectorAll('.jn-fields,#aq-go').forEach(function(x){x.hidden=true;});
+        done.textContent='Thank you. Your message '+b.id+' is in, and a partner will answer you.';done.hidden=false;
+      })
+      .catch(function(x){err.textContent=(x&&x.message)||'We could not send your message. Check your connection and try again.';err.hidden=false;go.disabled=false;go.textContent='Send';});
   });
 })();
 </script>

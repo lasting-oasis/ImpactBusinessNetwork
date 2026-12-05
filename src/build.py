@@ -82,7 +82,8 @@ def notice(is_open):
     solutions = f'<a href="{attr(D.SOLUTIONS_URL)}">Impact Business Solutions</a>'
     if is_open:
         words = (f"<b>Enrollment is open.</b> Anything marked {planned()} is planned and not available. "
-                 f"{D.MARKS['now']}: joining the network, and {solutions}.")
+                 f"{D.MARKS['now']}: joining the network, the <a href=\"academy/\">Academy's draft guides</a>, "
+                 f"requests for Growing and Run, and {solutions}.")
     else:
         words = (f"<b>The network has not opened yet.</b> Anything marked {planned()} is planned, "
                  f"and the joining form is a preview. {D.MARKS['now']}: {solutions}.")
