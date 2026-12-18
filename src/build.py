@@ -337,6 +337,8 @@ def build(out_dir, local_font=None, local_three=None):
         if left:
             sys.exit(f"{name}.html has English with no Spanish in src/es.py: {left[:5]}")
         (out / "es" / f"{name}.html").write_text(spanish.translate(english, name), encoding="utf-8")
+    import reading                                    # the Academy and the Blueprints, with their Spanish copies
+    reading.build(out)
     form = f"enrollment open, posting to {D.RELAY_URL}" if D.RELAY_URL else "no enrollment: the joining form is a preview"
     print(f"{out / 'index.html'}: {len(page):,} bytes; {form}; {page.count('data-mark=')} planned-or-available marks")
 
