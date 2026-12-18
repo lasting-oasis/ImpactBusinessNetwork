@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>BP01 Sistema de gestión de clientes (borrador) | Impact Business Network</title>
+<link rel="stylesheet" href="../../blueprints/assets/blueprints.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="strip" role="region" aria-label="Aviso de borrador"><div class="wrap"><b>Planos en borrador.</b> Cada plano de aquí es un borrador que no se ha probado en Impact ni en ningún negocio real. Todos los negocios, personas y cantidades son inventados. Nada en estas páginas envía un mensaje, conecta una cuenta ni guarda lo que usted escribe.</div></div>
+<header class="head"><div class="wrap">
+<a class="brand" href="index.html">Impact Business Network<small>Planos en borrador</small></a>
+<nav class="nav" aria-label="Planos"><a href="../index.html">Inicio</a><a href="index.html">Planos</a><a href="customer-management.html" aria-current="page">Gestión de clientes</a><a href="appointments-and-communication.html">Citas y mensajes</a><a href="financial.html">Finanzas</a><a data-lang-switch href="../../blueprints/customer-management.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+<section class="band paper"><div class="wrap">
+<h1>BP01 Sistema de gestión de clientes</h1>
+<p class="lede">Cada consulta llega a un solo lugar, cada cliente tiene una fila con lo que aceptó recibir, a cada cotización se le da seguimiento tres veces como máximo, y un &ldquo;alto&rdquo; llega a todas las listas el mismo día.</p>
+<p><span class="mark solid" data-mark="draft">Plano en borrador, aún no probado en Impact</span></p>
+</div></section>
+
+<section class="wrap" aria-labelledby="state">
+<div class="statusbox" data-status="BP01"><strong>Plano en borrador, aún no probado en Impact.</strong> Las lecciones enlazadas están Redactadas y ninguna está validada. Este plano solo ha pasado un recorrido sintético con registros inventados (abajo). Impact no lo ha puesto en marcha, ninguna persona lo ha recorrido en Google Forms y Google Sheets, y ningún abogado lo ha revisado.</div>
+
+<h2 id="state">Qué entra, qué sale y quién es responsable</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Etapas: entrada, salida y responsable"><table data-io>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Entrada</th><th scope="col">Salida</th><th scope="col">Responsable</th><th scope="col">Lección</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Consulta</th><td>Una persona llena el formulario de consulta</td><td>Una fila en la pestaña propia del formulario, que nunca se edita</td><td>Nadie: la escribe el formulario</td><td><a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small></td></tr>
+<tr><th scope="row">2. Pestaña de trabajo</th><td>Esa fila</td><td>Una clave, un conteo de consultas repetidas y un aviso de STOP, leídos como avisos</td><td>El dueño revisa cada fila nueva una vez al día antes de cualquier respuesta</td><td><a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small></td></tr>
+<tr><th scope="row">3. Lista de contactos</th><td>Las consultas que pasaron las cuatro comprobaciones diarias</td><td>Una fila por cliente, con el consentimiento en sus propias columnas</td><td>El dueño, el día en que se responde la consulta</td><td><a href="../academy/#customer-contact-list">Una lista de contactos sencilla de cada cliente</a> <small>GR2</small></td></tr>
+<tr><th scope="row">4. Cotización</th><td>Un cliente que pidió un precio</td><td>Una cotización numerada y una línea en la lista de cotizaciones abiertas</td><td>El dueño, el día en que ve el trabajo</td><td><a href="../academy/#quote-template">Una plantilla de cotización</a> <small>OP2</small></td></tr>
+<tr><th scope="row">5. Seguimiento</th><td>La lista de cotizaciones abiertas</td><td>Tres mensajes como máximo, y después un cierre por escrito</td><td>El dueño, dos veces por semana</td><td><a href="../academy/#follow-up-quotes">Dé seguimiento a las cotizaciones abiertas</a> <small>GR1</small></td></tr>
+<tr><th scope="row">6. Las bajas regresan a las listas</th><td>Cualquier &ldquo;alto&rdquo;, con las palabras que sean</td><td>Una línea en No contactar y Publicidad puesta en no</td><td>El dueño, el mismo día</td><td><a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>, <a href="../academy/#customer-contact-list">Una lista de contactos sencilla de cada cliente</a> <small>GR2</small></td></tr>
+</tbody></table></div>
+<p>La <strong>clave</strong> es lo que une las etapas: el número de teléfono o el correo escrito siempre de la misma forma (la regla está en <a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>). La lista de contactos y la lista de cotizaciones abiertas llevan la clave, así que una baja anotada en cualquier parte se puede encontrar en todas. La clave nunca basta por sí sola. No puede relacionar un número de teléfono con un correo, así que el dueño también busca por nombre en la pestaña No contactar; y dos personas que comparten un número tienen filas separadas, porque la misma clave con otro nombre no es el mismo cliente.</p>
+</section>
+
+<section class="wrap" aria-labelledby="diagram">
+<h2 id="diagram">Diagrama del flujo de trabajo</h2>
+<figure class="flow" data-flow="BP01"><svg viewBox="0 0 320 554" role="img" aria-labelledby="BP01-flow-title BP01-flow-desc" focusable="false"><title id="BP01-flow-title">Workflow diagram for BP01</title><desc id="BP01-flow-desc">1. Enquiry form (AI5): Answers land in Form Responses 1, untouched; 2. Working tab (AI5): Key, repeat flag, STOP flag; owner reads each; 3. Contact list (GR2): One row per customer; consent in its own columns; 4. Quote (OP2): Numbered, priced, with a hold-until date; 5. Follow-ups (GR1): At most three; stop on any no or stop; 6. Opt-outs flow back (AI5, GR2): Do not contact tab and Marketing column</desc><rect class="box" x="4" y="4" width="312" height="66" rx="8"/><text class="t" x="16" y="26">1. Enquiry form <tspan class="s">(AI5)</tspan></text><text class="s" x="16" y="46">Answers land in Form Responses 1, untouched</text><path class="arrow" d="M160 72V91"/><path class="tip" d="M153 89L167 89L160 98Z"/><rect class="box" x="4" y="100" width="312" height="66" rx="8"/><text class="t" x="16" y="122">2. Working tab <tspan class="s">(AI5)</tspan></text><text class="s" x="16" y="142">Key, repeat flag, STOP flag; owner reads each</text><path class="arrow" d="M160 168V187"/><path class="tip" d="M153 185L167 185L160 194Z"/><rect class="box" x="4" y="196" width="312" height="66" rx="8"/><text class="t" x="16" y="218">3. Contact list <tspan class="s">(GR2)</tspan></text><text class="s" x="16" y="238">One row per customer; consent in its own</text><text class="s" x="16" y="252">columns</text><path class="arrow" d="M160 264V283"/><path class="tip" d="M153 281L167 281L160 290Z"/><rect class="box" x="4" y="292" width="312" height="66" rx="8"/><text class="t" x="16" y="314">4. Quote <tspan class="s">(OP2)</tspan></text><text class="s" x="16" y="334">Numbered, priced, with a hold-until date</text><path class="arrow" d="M160 360V379"/><path class="tip" d="M153 377L167 377L160 386Z"/><rect class="box" x="4" y="388" width="312" height="66" rx="8"/><text class="t" x="16" y="410">5. Follow-ups <tspan class="s">(GR1)</tspan></text><text class="s" x="16" y="430">At most three; stop on any no or stop</text><path class="arrow" d="M160 456V475"/><path class="tip" d="M153 473L167 473L160 482Z"/><rect class="box" x="4" y="484" width="312" height="66" rx="8"/><text class="t" x="16" y="506">6. Opt-outs flow back <tspan class="s">(AI5, GR2)</tspan></text><text class="s" x="16" y="526">Do not contact tab and Marketing column</text></svg><figcaption>El mismo flujo en palabras:</figcaption><ol class="small"><li><strong>Formulario de consulta</strong> (AI5): Las respuestas llegan a Form Responses 1, sin tocar.</li><li><strong>Pestaña de trabajo</strong> (AI5): Clave, aviso de repetición, aviso de STOP; el dueño lee cada uno.</li><li><strong>Lista de contactos</strong> (GR2): Una fila por cliente; el consentimiento en sus propias columnas.</li><li><strong>Cotización</strong> (OP2): Numerada, con precio y con fecha de vigencia.</li><li><strong>Seguimientos</strong> (GR1): Tres como máximo; se detienen ante cualquier no o alto.</li><li><strong>Las bajas regresan a las listas</strong> (AI5, GR2): Pestaña No contactar y columna Publicidad.</li></ol></figure>
+</section>
+
+<section class="wrap" aria-labelledby="tools">
+<h2 id="tools">Herramientas, primero las gratuitas, y la alternativa manual</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Herramientas y alternativas manuales"><table data-tools>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Herramienta gratuita</th><th scope="col">Condiciones</th><th scope="col">Alternativa manual</th></tr></thead>
+<tbody>
+<tr><th scope="row">Consulta y pestaña de trabajo</th><td>Google Forms enlazado con Google Sheets</td><td>Gratis con una cuenta de Google. Las fórmulas de la pestaña de trabajo se comprobaron en LibreOffice, todavía no en Google Sheets</td><td>Un cuaderno de consultas en papel con las mismas cinco preguntas y dos casillas de consentimiento, marcadas por la persona</td></tr>
+<tr><th scope="row">Lista de contactos y No contactar</th><td>Una hoja de cálculo: Google Sheets o LibreOffice Calc</td><td>En una cuenta que pertenece al negocio, con la verificación en dos pasos activada</td><td>Una libreta rayada con las mismas columnas, guardada en un solo lugar y nunca copiada</td></tr>
+<tr><th scope="row">Cotización</th><td>Un procesador de textos o una nota del teléfono, guardada como PDF</td><td>Ninguna</td><td>Un talonario de cotizaciones con copia y las líneas de la plantilla</td></tr>
+<tr><th scope="row">Seguimientos</th><td>El calendario de su teléfono para dos recordatorios a la semana; mensajes enviados a mano</td><td>Ningún envío automático en este plano</td><td>Un calendario de pared y la página de cotizaciones abiertas de la libreta</td></tr>
+</tbody></table></div>
+<p class="small">No hace falta ningún plan de pago, conector ni sistema de clientes. Si más adelante quiere que el formulario alimente un sistema de clientes o una herramienta de correo, se estarán conectando dos aplicaciones; lea primero la parte &ldquo;Lo que esto no hace&rdquo; de <a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>.</p>
+</section>
+
+<section class="wrap" aria-labelledby="setup">
+<h2 id="setup">Preparación, etapa por etapa</h2>
+<p>Unas tres horas una sola vez, y después unos quince minutos al día. Cada paso remite a la lección que lo enseña; la lección tiene el detalle.</p>
+<ol class="steps">
+<li><strong>Decida dónde viven las listas y quién puede abrirlas.</strong> Una cuenta que pertenece al negocio, con la verificación en dos pasos activada, solo para el dueño. Vea &ldquo;Antes de empezar&rdquo; en <a href="../academy/#customer-contact-list">Una lista de contactos sencilla de cada cliente</a> <small>GR2</small>.</li>
+<li><strong>Construya primero el formulario en una copia de prueba,</strong> solo con respuestas inventadas: cinco preguntas, las dos casillas de consentimiento, enlazado a una hoja nueva. Siga los pasos 1 a 7 de <a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>. Agregue las pestañas <em>Do not contact</em> y <em>Working</em> de las plantillas de abajo.</li>
+<li><strong>Haga la prueba del paso 9 de AI5,</strong> después elimine el formulario de prueba y su hoja, y construya los reales de la misma forma.</li>
+<li><strong>Agregue una pestaña de Lista de contactos</strong> con las columnas de la plantilla, que son las columnas de <a href="../academy/#customer-contact-list">Una lista de contactos sencilla de cada cliente</a> <small>GR2</small> con la clave agregada al frente. Copie la clave de la pestaña de trabajo cuando agregue un cliente; nunca la escriba de nuevo.</li>
+<li><strong>Agregue una pestaña de Cotizaciones abiertas</strong> con las columnas de la plantilla: la lista de cotizaciones abiertas de <a href="../academy/#quote-template">Una plantilla de cotización</a> <small>OP2</small> y las columnas de seguimiento de <a href="../academy/#follow-up-quotes">Dé seguimiento a las cotizaciones abiertas</a> <small>GR1</small> unidas en una sola, con la clave al frente.</li>
+<li><strong>Escriba sus tres mensajes de seguimiento</strong> a partir de <a href="../academy/#follow-up-quotes">Dé seguimiento a las cotizaciones abiertas</a> <small>GR1</small>, y ponga en su calendario dos horas fijas de seguimiento a la semana.</li>
+<li><strong>Escriba la regla de bajas de una línea</strong> en la parte de arriba de la pestaña No contactar: &ldquo;Cualquier alto, con las palabras que sean, se anota aquí, con la clave y el nombre, y con una línea por cada otro teléfono o correo que sepamos que usa la persona; Publicidad se pone en no y cada cotización abierta de esa persona se cierra, el mismo día. Una línea nunca se quita porque la persona vuelva a escribir.&rdquo;</li>
+<li><strong>Haga el procedimiento de prueba de abajo con registros inventados</strong> antes de la primera consulta real.</li>
+</ol>
+<h3 id="daily">La rutina diaria y la de dos veces por semana</h3>
+<ul>
+<li><strong>Cada día, quince minutos:</strong> abra la pestaña de trabajo y, para cada fila nueva, haga las cuatro comprobaciones de AI5 antes de cualquier respuesta: (1) las cuatro fórmulas están en la fila; (2) la fila tiene una clave que es un número de teléfono o un correo; (3) la casilla de consentimiento se marcó; (4) no hay STOP, ni coincidencia cuando busca la clave <em>y</em> el nombre en la pestaña No contactar. Si alguna comprobación falla, o tiene dudas, retenga la fila y resuélvala a mano; una celda de STOP vacía nunca prueba que pueda responder. Solo entonces responda usted mismo, por el canal que le dieron, y agréguelos a la Lista de contactos con la clave, como fila nueva salvo que ya estén allí la misma clave <em>y</em> el mismo nombre.</li>
+<li><strong>Dos veces por semana, diez minutos:</strong> atienda primero las respuestas y después, en la pestaña de Cotizaciones abiertas, envíe los seguimientos que tocan ese día, nunca después de que el precio deje de estar vigente. Vuelva a buscar la clave y el nombre en la pestaña No contactar justo antes de cada uno. Escriba el cierre de toda cotización que haya terminado.</li>
+<li><strong>El mismo día, siempre:</strong> cualquier alto va a la pestaña No contactar con la clave y el nombre, pone Publicidad en no y cierra <em>todas</em> las cotizaciones abiertas de esa persona, no solo aquella a la que respondió.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="templates">
+<h2 id="templates">Plantillas</h2>
+<p>Solo encabezados, como archivos CSV que se abren en cualquier hoja de cálculo y se pegan como pestañas. Las filas inventadas usadas en el recorrido están en <code>fixtures/</code> si quiere verlas llenas.</p>
+<ul>
+<li><a href="../../blueprints/templates/bp01-working-tab.csv" download>Pestaña de trabajo</a> (las fórmulas están en <a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>; péguelas en la fila 2)</li>
+<li><a href="../../blueprints/templates/bp01-do-not-contact.csv" download>No contactar</a>, las columnas de AI5 incluida <em>Name</em>, con <em>Key</em> en la columna A</li>
+<li><a href="../../blueprints/templates/bp01-contact-list.csv" download>Lista de contactos</a>, las columnas de GR2 con la clave al frente</li>
+<li><a href="../../blueprints/templates/bp01-open-quotes.csv" download>Cotizaciones abiertas con seguimientos</a>, las listas de OP2 y GR1 unidas</li>
+</ul>
+<p>Las preguntas del formulario, los tres mensajes de seguimiento y la cotización misma están en las lecciones y no se repiten aquí.</p>
+</section>
+
+<section class="wrap" aria-labelledby="consent">
+<h2 id="consent">Comprobaciones de permiso y consentimiento</h2>
+<ul>
+<li>El contacto sobre la consulta y las noticias u ofertas son dos casillas separadas, ambas marcadas por la persona; la segunda es opcional y empieza sin marcar.</li>
+<li>La publicidad solo va a las filas de la Lista de contactos marcadas con sí, con la fecha y cómo lo dijeron. Desconocido cuenta como no.</li>
+<li>Una cotización solo va a una consulta que pasó las cuatro comprobaciones diarias y pidió un precio. Los seguimientos van por el canal que la persona usó.</li>
+<li>Un alto, con las palabras que sean, termina los seguimientos y pone Publicidad en no. Si no está seguro de lo que quiso decir la persona, trátelo como un alto a todo contacto.</li>
+<li>Una fila que muestra STOP, o que coincide por nombre con una línea de No contactar, nunca se responde automáticamente. El dueño decide a mano y escribe la decisión en la fila.</li>
+<li>Que no haya STOP no es consentimiento. Una fórmula que falta, una clave que falta o una casilla sin marcar significan retener.</li>
+<li>Antes de cada seguimiento, busque otra vez en la pestaña No contactar: alguien pudo haberse dado de baja en otra cotización desde el anterior.</li>
+<li>Solo las personas que responden consultas son editoras del formulario o están en la lista de uso compartido de la hoja. Revise ambas listas cuando alguien se vaya.</li>
+<li>Las listas nunca se adjuntan a un correo, se pegan en una herramienta de IA, se comparten con un socio ni se venden.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="off">
+<h2 id="off">Interruptor de apagado y respaldo manual</h2>
+<ul>
+<li><strong>Detener las consultas nuevas:</strong> desactive <em>Accepting responses</em> (Aceptar respuestas) en Google Forms. Para conservar el formulario pero dejar de llenar la hoja, desvincule el formulario. Ambas cosas se describen en <a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>; pruebe una a propósito una vez y anote la fecha.</li>
+<li><strong>Si el formulario o la hoja dejan de funcionar:</strong> nada se reintenta solo. Tome las consultas por teléfono en el cuaderno de consultas en papel, haciendo en voz alta las mismas preguntas de consentimiento y anotando las respuestas, hasta que se arregle.</li>
+<li><strong>Nada en este plano envía un mensaje por sí solo,</strong> así que no hay envíos que apagar.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="testing">
+<h2 id="testing">Procedimiento de prueba, antes de la primera consulta real</h2>
+<p>Use solo registros inventados, en el formulario de prueba y en una copia de la hoja. Todas las comprobaciones deben pasar; si una falla, arréglela y hágalas todas de nuevo.</p>
+<ol class="steps">
+<li>Ponga la línea de <code>fixtures/bp01-do-not-contact.csv</code> en su pestaña No contactar, y después ingrese las once consultas inventadas de <code>fixtures/bp01-form-responses.csv</code>, un día a la vez. Borre la fórmula de No contactar (columna D) en la fila 11, como dice <code>fixtures/bp01-working-tab-state.csv</code>.</li>
+<li>Haga las cuatro comprobaciones diarias en cada fila. <strong>Comprobación:</strong> seis filas se pueden responder; la fila 5 se retiene por STOP, la fila 7 por coincidencia de nombre (Ana otra vez, ahora por correo, así que no aparece STOP), la fila 9 porque &ldquo;call me after 5&rdquo; no es una clave, la fila 10 porque la casilla de consentimiento está vacía, y la fila 11 porque le falta su fórmula, aunque Sam se dio de baja dos días antes.</li>
+<li>Agregue clientes a la Lista de contactos. <strong>Comprobación:</strong> cinco filas. La segunda consulta de Dana (fila 4) no agrega fila; Chris (fila 8) comparte el número de Dana pero recibe su propia fila, señalada, sin combinar.</li>
+<li>Ingrese las siete cotizaciones de <code>fixtures/bp01-quotes.csv</code> y las respuestas de <code>fixtures/bp01-replies.csv</code>, día por día, primero las respuestas. <strong>Comprobación:</strong> el &ldquo;please stop&rdquo; de Sam del 4 de noviembre cierra la cotización 0014 antes de su primer seguimiento; el &ldquo;please stop&rdquo; de Priya en la cotización 0017 también cierra su otra cotización abierta, la 0015, así que su seguimiento del 12 de noviembre nunca se envía.</li>
+<li><strong>Comprobación:</strong> ocho seguimientos en total, nunca más de tres en una cotización, cada uno por el canal que usó el cliente, y las fechas coinciden con la tabla del recorrido de abajo.</li>
+<li><strong>Comprobación:</strong> la pestaña No contactar tiene tres líneas, cada una con un nombre; Publicidad es no para Sam y Priya; la lista del correo mensual es solo Dana.</li>
+<li>Desactive <em>Accepting responses</em>, intente enviar, vuelva a activarlo. Anote la fecha.</li>
+<li>Elimine el formulario de prueba y su hoja. <strong>Comprobación:</strong> no hay ninguna fila inventada en la hoja real.</li>
+</ol>
+</section>
+
+<section class="wrap" aria-labelledby="walk">
+<h2 id="walk">Recorrido sintético: esperado y real</h2>
+<p>Rosa's Cleaning es inventado. Llegan once consultas en cinco días. Incluyen una repetida del mismo cliente, un hogar que comparte un número, una persona que ya está en la lista No contactar y vuelve a escribir por correo, una respuesta que no es un número de teléfono ni un correo, una casilla de consentimiento sin marcar y una fila a la que le falta una fórmula. Salen siete cotizaciones, y dos clientes responden &ldquo;please stop&rdquo;, una de ellas mientras tiene dos cotizaciones abiertas. El recorrido toma las decisiones del dueño día por día, primero las respuestas, en el orden en que ocurren.</p>
+<p data-walk-result="BP01"><strong>16 de 16 comprobaciones dan el valor esperado.</strong> Los valores esperados se escribieron a mano a partir de las lecciones antes de hacer el recorrido; los valores reales los calcula <code>walkthrough.py</code> a partir de los registros inventados de <code>fixtures/</code> cuando se construye esta página.</p><div class="scroll" role="region" tabindex="0" aria-label="Recorrido sintético, esperado y real"><table data-walk="BP01"><caption>Recorrido sintético, BP01</caption><thead><tr><th scope="col">Comprobación</th><th scope="col">Esperado</th><th scope="col">Real</th><th scope="col">Resultado</th></tr></thead><tbody><tr data-check="keys"><th scope="row">claves</th><td>5555550101; lee@example.com; 5555550108; 5555550101; 5555550112; priya@example.com; ana@example.com; 5555550101; llmeafter5; 5555550120; 5555550108</td><td>5555550101; lee@example.com; 5555550108; 5555550101; 5555550112; priya@example.com; ana@example.com; 5555550101; llmeafter5; 5555550120; 5555550108</td><td><span class="pass">Igual</span></td></tr><tr data-check="earlier_enquiries"><th scope="row">consultas anteriores</th><td>0; 0; 0; 1; 0; 0; 0; 2; 0; 0; 1</td><td>0; 0; 0; 1; 0; 0; 0; 2; 0; 0; 1</td><td><span class="pass">Igual</span></td></tr><tr data-check="decisions"><th scope="row">decisiones</th><td>1 Dana K: responder; 2 Lee M: responder; 3 Sam R: responder; 4 Dana K: responder; 5 Ana T: retener: STOP; 6 Priya S: responder; 7 Ana T: retener: nombre en No contactar; 8 Chris K: responder; 9 Jo P: retener: sin clave válida; 10 Kim L: retener: consentimiento sin marcar; 11 Sam R: retener: faltan fórmulas (D)</td><td>1 Dana K: responder; 2 Lee M: responder; 3 Sam R: responder; 4 Dana K: responder; 5 Ana T: retener: STOP; 6 Priya S: responder; 7 Ana T: retener: nombre en No contactar; 8 Chris K: responder; 9 Jo P: retener: sin clave válida; 10 Kim L: retener: consentimiento sin marcar; 11 Sam R: retener: faltan fórmulas (D)</td><td><span class="pass">Igual</span></td></tr><tr data-check="flags"><th scope="row">avisos</th><td>4 Dana K: consulta repetida del mismo nombre: se mantiene como consulta propia; 8 Chris K: comparte clave con Dana K: sin combinar</td><td>4 Dana K: consulta repetida del mismo nombre: se mantiene como consulta propia; 8 Chris K: comparte clave con Dana K: sin combinar</td><td><span class="pass">Igual</span></td></tr><tr data-check="stop_column_at_end"><th scope="row">columna de stop al final</th><td>3 Sam R; 5 Ana T; 6 Priya S</td><td>3 Sam R; 5 Ana T; 6 Priya S</td><td><span class="pass">Igual</span></td></tr><tr data-check="contact_list"><th scope="row">lista de contactos</th><td>Dana K; Lee M; Sam R; Priya S; Chris K</td><td>Dana K; Lee M; Sam R; Priya S; Chris K</td><td><span class="pass">Igual</span></td></tr><tr data-check="every_quote_was_asked_for"><th scope="row">cada cotización fue pedida</th><td>sí</td><td>sí</td><td><span class="pass">Igual</span></td></tr><tr data-check="follow_ups"><th scope="row">seguimientos</th><td>0012: 2026-11-04; 0013: 2026-11-05; 2026-11-10; 2026-11-17; 0014: ninguno; 0015: 2026-11-09; 0016: ninguno; 0017: ninguno; 0018: 2026-11-10; 2026-11-13; 2026-11-20</td><td>0012: 2026-11-04; 0013: 2026-11-05; 2026-11-10; 2026-11-17; 0014: ninguno; 0015: 2026-11-09; 0016: ninguno; 0017: ninguno; 0018: 2026-11-10; 2026-11-13; 2026-11-20</td><td><span class="pass">Igual</span></td></tr><tr data-check="follow_up_channels"><th scope="row">canales de seguimiento</th><td>0012: texto; 0013: correo; 0015: correo; 0018: texto</td><td>0012: texto; 0013: correo; 0015: correo; 0018: texto</td><td><span class="pass">Igual</span></td></tr><tr data-check="endings"><th scope="row">cierres</th><td>0012: aceptada 2026-11-05; 0013: sin respuesta después de tres; 0014: detenida 2026-11-04; 0015: detenida 2026-11-10 (baja en la 0017); 0016: aceptada 2026-11-06; 0017: detenida 2026-11-10; 0018: sin respuesta después de tres</td><td>0014: detenida 2026-11-04; 0012: aceptada 2026-11-05; 0016: aceptada 2026-11-06; 0015: detenida 2026-11-10 (baja en la 0017); 0017: detenida 2026-11-10; 0013: sin respuesta después de tres; 0018: sin respuesta después de tres</td><td><span class="pass">Igual</span></td></tr><tr data-check="follow_ups_sent"><th scope="row">seguimientos enviados</th><td>8</td><td>8</td><td><span class="pass">Igual</span></td></tr><tr data-check="most_follow_ups_on_one_quote"><th scope="row">máximo de seguimientos en una cotización</th><td>3</td><td>3</td><td><span class="pass">Igual</span></td></tr><tr data-check="follow_ups_blocked_at_sending"><th scope="row">seguimientos bloqueados al enviar</th><td>0</td><td>0</td><td><span class="pass">Igual</span></td></tr><tr data-check="do_not_contact"><th scope="row">no contactar</th><td>5555550112 todo 2026-10-20 Ana T; 5555550108 todo 2026-11-04 Sam R; priya@example.com todo 2026-11-10 Priya S</td><td>5555550112 todo 2026-10-20 Ana T; 5555550108 todo 2026-11-04 Sam R; priya@example.com todo 2026-11-10 Priya S</td><td><span class="pass">Igual</span></td></tr><tr data-check="marketing"><th scope="row">publicidad</th><td>Dana K: sí; Lee M: desconocido; Sam R: no; Priya S: no; Chris K: desconocido</td><td>Dana K: sí; Lee M: desconocido; Sam R: no; Priya S: no; Chris K: desconocido</td><td><span class="pass">Igual</span></td></tr><tr data-check="monthly_email_goes_to"><th scope="row">el correo mensual va a</th><td>Dana K</td><td>Dana K</td><td><span class="pass">Igual</span></td></tr></tbody></table></div>
+<p class="small">Lo que esto muestra: las cuatro comprobaciones diarias de AI5, la regla de GR2 de una fila por cliente sin combinar solo por la clave, los tiempos de seguimiento de GR1 y la regla de alto se pasan correctamente de una etapa a otra, incluida una baja que alcanza a una segunda cotización abierta. Lo que no muestra: que Google Forms y Google Sheets se comporten igual, ni que un dueño mantenga la rutina diaria.</p>
+</section>
+
+<section class="wrap" aria-labelledby="limits">
+<h2 id="limits">Limitaciones, y qué debe pasar antes de poder llamarlo probado</h2>
+<ul>
+<li>La clave no puede saber que un número de teléfono y un correo son de la misma persona, ni que un hogar comparte un número. El dueño lee ambas filas.</li>
+<li>La regla de seguimiento cuenta los días hábiles de lunes a viernes y no toma en cuenta los días feriados.</li>
+<li>Si una respuesta significa alto es el criterio de una persona. El recorrido reconoce solo unas pocas palabras y trata todo lo poco claro como alto; el dueño debe leer cada respuesta.</li>
+<li>Una búsqueda por nombre solo encuentra nombres escritos de la misma forma. Un apodo o un error de escritura necesita el ojo del dueño.</li>
+<li>Las reglas sobre el consentimiento y sobre avisar a las personas después de una filtración cambian según el estado. Esto no es asesoría legal.</li>
+</ul>
+<p><strong>Todavía hace falta:</strong> el recorrido de una persona por cada paso en Google Forms y Google Sheets; que Impact lo use con sus propias consultas durante el periodo de prueba que fijen los socios, con el registro semanal al día; la lectura de un abogado de la redacción del consentimiento y de la cotización; y la aprobación de esa revisión por parte del dueño. Hasta entonces sigue siendo Plano en borrador, aún no probado en Impact.</p>
+</section>
+
+<section class="wrap" aria-labelledby="lessons">
+<h2 id="lessons">Recursos de la Academia enlazados</h2>
+<ul class="lessons"><li data-lesson="AI5"><a href="../academy/#form-to-contact-list">Conecte un formulario a su lista de contactos</a> <small>AI5</small>. <span class="small">Redactada.</span></li><li data-lesson="GR2"><a href="../academy/#customer-contact-list">Una lista de contactos sencilla de cada cliente</a> <small>GR2</small>. <span class="small">Redactada el 2026-12-04; revisada después de una revisión de ChatGPT y de revisiones de profesional y de dueño simuladas con IA, que no son validación humana ni profesional.</span></li><li data-lesson="OP2"><a href="../academy/#quote-template">Una plantilla de cotización</a> <small>OP2</small>. <span class="small">Redactada.</span></li><li data-lesson="GR1"><a href="../academy/#follow-up-quotes">Dé seguimiento a las cotizaciones abiertas</a> <small>GR1</small>. <span class="small">Redactada el 2026-12-04; revisada después de una revisión de ChatGPT y de revisiones de profesional y de dueño simuladas con IA, que no son validación humana ni profesional.</span></li><li data-lesson="AI2"><a href="../academy/#what-to-automate-first">Decida qué automatizar primero</a> <small>AI2</small>. <span class="small">Redactada.</span></li><li data-lesson="AI6"><a href="../academy/#monitor-automations">Revise lo que hace una automatización</a> <small>AI6</small>. <span class="small">Redactada.</span></li></ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>No es una oferta ni es asesoría. Los planos se cuentan aparte de las guías de la Academia. Construido con registros inventados el 4 de diciembre de 2026.</p>
+</div></footer>
+<script data-lang-switch>document.querySelectorAll('a[data-lang-switch]').forEach(function(a){a.addEventListener('click',function(){a.href=a.href.split('#')[0]+location.hash;});});</script>
+</body>
+</html>

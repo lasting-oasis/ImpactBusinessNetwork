@@ -33,7 +33,7 @@ TEXT = {
         "Todo lo marcado como Próximamente, En desarrollo o Aún no activo está planeado y no está disponible. Disponible hoy: unirse a la red, el",
     "member directory": "directorio de miembros",
     "and referrals, the": "y los referidos, las",
-    "Academy's draft guides": "guías en borrador de la Academia (en inglés)",
+    "Academy's draft guides": "guías en borrador de la Academia",
     ", requests for Growing and Run, and": ", las solicitudes de Growing y Run, e",
     # hero
     "A free network": "Una red gratuita",
@@ -66,16 +66,16 @@ TEXT = {
     "For now, members anywhere can list their business and send referrals. Every listing is checked by a partner before it shows, and nothing is counted in money. The":
         "Por ahora, miembros de cualquier lugar pueden anunciar su negocio y enviar referidos. Un socio revisa cada anuncio antes de que aparezca, y nada se cuenta en dinero. Las",
     "guides": "guías",
-    "are open to people anywhere.": "están abiertas a personas de cualquier lugar (en inglés).",
+    "are open to people anywhere.": "están abiertas a personas de cualquier lugar.",
     # learn
     "Free guides and tools, for anyone": "Guías y herramientas gratuitas, para cualquiera",
     "The Academy holds what we learn, written so you can do it yourself. It is free, and open to people anywhere. The first 46 guides are published as":
         "La Academia reúne lo que aprendemos, escrito para que usted lo pueda hacer por su cuenta. Es gratis y está abierta a personas de cualquier lugar. Las primeras 46 guías están publicadas como",
     "drafts": "borradores",
     ": none has been checked by a professional or tested by a business owner yet, so they are not legal, tax or financial advice. Each guide says what has been checked.":
-        ": ningún profesional las ha revisado ni ningún dueño de negocio las ha probado todavía, así que no son asesoría legal, fiscal ni financiera. Cada guía dice qué se ha revisado. Por ahora las guías están solo en inglés.",
-    "Open the Academy": "Abrir la Academia (en inglés)",
-    "See the draft Blueprints": "Ver los Planos en borrador (en inglés)",
+        ": ningún profesional las ha revisado ni ningún dueño de negocio las ha probado todavía, así que no son asesoría legal, fiscal ni financiera. Cada guía dice qué se ha revisado.",
+    "Open the Academy": "Abrir la Academia",
+    "See the draft Blueprints": "Ver los Planos en borrador",
     "Step-by-step guides to everyday business tasks.": "Guías paso a paso para las tareas diarias de un negocio.",
     "Prompts": "Instrucciones para IA",
     "Prompts for writing, replying and planning with AI tools.": "Instrucciones para escribir, responder y planear con herramientas de IA.",
@@ -260,7 +260,7 @@ TEXT = {
     "The free network": "La red gratuita",
     "Member directory": "Directorio de miembros",
     "Free guides and tools": "Guías y herramientas gratuitas",
-    "The Academy (draft guides)": "La Academia (guías en borrador, en inglés)",
+    "The Academy (draft guides)": "La Academia (guías en borrador)",
     "How referrals are counted": "Cómo se cuentan los referidos",
     "Joining": "Cómo unirse",
     "Ask a question": "Haga una pregunta",
