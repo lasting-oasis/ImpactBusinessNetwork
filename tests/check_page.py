@@ -750,14 +750,20 @@ def statement_keeps_them_apart(site):
         page.context.close()
 
 
-@check("the footer shows no contact block and no placeholder while there are no official details")
+@check("the footer shows only configured contact details and all three sites")
 def footer_has_no_placeholders(site):
     page = site.open()
     words = page.inner_text("footer")
-    expect("to be added" not in words and "[" not in words and "Contact" not in words, "the footer still shows a contact placeholder")
+    expect("to be added" not in words and "[" not in words, "the footer still shows a contact placeholder")
+    contacts = [value.strip() for value in D.CONTACT.values() if value.strip()]
+    expect(("Contact" in words) == bool(contacts), "contact column does not match configuration")
+    expect(sorted(page.locator("footer #contact dd a").all_inner_texts()) == sorted(contacts),
+           "the footer does not show the configured contact links")
+    for site_name in ("Research", "Solutions", "Network"):
+        expect(site_name in words, f"the footer is missing {site_name}")
     tops = page.evaluate("[...document.querySelectorAll('footer .wrap > div')].map(d => Math.round(d.getBoundingClientRect().top))")
-    expect(len(tops) == 3 and len(set(tops)) == 1, f"the footer's columns sit at {tops}")
-    widths = page.evaluate("(() => { const w = document.querySelector('footer .wrap'), last = w.querySelectorAll(':scope > div')[2].getBoundingClientRect(), box = w.getBoundingClientRect(); return [Math.round(box.right - last.right), Math.round(box.width)]; })()")
+    expect(len(tops) == 3 + bool(contacts) and len(set(tops)) == 1, f"the footer's columns sit at {tops}")
+    widths = page.evaluate("(() => { const w = document.querySelector('footer .wrap'), last = [...w.querySelectorAll(':scope > div')].pop().getBoundingClientRect(), box = w.getBoundingClientRect(); return [Math.round(box.right - last.right), Math.round(box.width)]; })()")
     expect(widths[0] < widths[1] * 0.12, f"an empty column is left where the contact details were ({widths[0]}px of {widths[1]}px)")
     page.context.close()
 
