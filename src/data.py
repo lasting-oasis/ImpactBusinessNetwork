@@ -56,7 +56,7 @@ MARKS = {
 NETWORK = [
     ("A page in the member directory", "Where customers and other members can find your business.", "now"),
     ("Referrals between members", "Real customers sent to you by members, and yours sent to them.", "now"),
-    ("A statement each month", "What the network sent you, and what backs up every line.", "now"),
+    ("A statement each month", "Your monthly statement summarizes referrals. The detailed counting rules below are still planned.", "now"),
     ("Other owners to work with", "People in other trades to share what works with and to team up with on jobs.", "now"),
 ]
 

@@ -281,6 +281,13 @@ class TheNetwork(unittest.TestCase):
         self.assertIn("swap links", text)
         self.assertIn("trade reviews", text)
 
+    def test_referrals_start_with_permission_and_offer_both_sister_sites(self):
+        self.assertIn("Ask your customer before sharing contact details", self.net.text())
+        hrefs = [link.attrs.get("href") for link in self.net.tagged("a")]
+        self.assertIn("https://lasting-oasis.github.io/Impact-Business-Research/library/index.html#referral-note", hrefs)
+        self.assertIn(D.SOLUTIONS_URL + "#s30", hrefs)
+        self.assertIn("detailed counting rules below are still planned", self.net.text())
+
     def test_it_names_no_place_and_links_the_directory_and_listing(self):
         text = self.net.text()
         self.assertIn("members anywhere", text)
@@ -694,7 +701,7 @@ class Contact(unittest.TestCase):
 
     def test_with_nothing_set_the_footer_has_no_contact_block(self):
         foot = self.footer()
-        self.assertEqual([h.text() for h in foot.tagged("h2")], ["Impact Business Network", "On this page", "Sister site"])
+        self.assertEqual([h.text() for h in foot.tagged("h2")], ["Impact Business Network", "On this page", "The Impact family"])
         self.assertEqual(foot.tagged("dl"), [])
         self.assertNotIn("Contact", foot.text())
         self.assertNotIn("has-contact", foot.tagged("div")[0].attrs.get("class", ""))

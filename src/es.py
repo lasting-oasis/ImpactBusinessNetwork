@@ -8,6 +8,27 @@ Machine-made by Claude on 5 December 2026; a native speaker has not checked it y
 """
 
 TEXT = {
+    # Connections between the three sites
+    "Your monthly statement summarizes referrals. The detailed counting rules below are still planned.":
+        "Su resumen mensual recoge los referidos. Las reglas detalladas que se explican más abajo aún están en preparación.",
+    "Members can list a business and send referrals today. The proposed method below would track leads, jobs, payments and reported revenue separately. They are never added together. The sample statement illustrates those future rules.":
+        "Hoy los miembros pueden anunciar su negocio y enviar referidos. El método propuesto registraría por separado los contactos, los trabajos, los pagos y los ingresos declarados. Nunca se suman. El ejemplo de resumen ilustra esas reglas futuras.",
+    "Ask your customer before sharing contact details. If they prefer, give them the other business’s public number instead.":
+        "Pida permiso al cliente antes de compartir sus datos de contacto. Si lo prefiere, dele el número público del otro negocio.",
+    "Use a free referral note":
+        "Use una nota gratuita para referidos",
+    "Compare paid outreach help":
+        "Compare servicios de pago para contactar a otros negocios",
+    "This is the Network Academy edition. It is free, and open to people anywhere. The first 46 guides are published as":
+        "Esta es la edición de la Academia de Network. Es gratuita y está abierta a cualquier persona. Las primeras 46 guías se publican como",
+    "The Impact family":
+        "La familia Impact",
+    "Research · Lessons, tools and open questions":
+        "Research · Lecciones, herramientas y preguntas abiertas",
+    "Solutions · Paid services for small businesses":
+        "Solutions · Servicios de pago para pequeños negocios",
+    "Network · Free listings and local referrals":
+        "Network · Directorio gratuito y referidos locales",
     # head, menus, notice
     "Impact Business Network is being built: a free network of local businesses that send each other work, with free guides for anyone starting a business.":
         "Impact Business Network está en construcción: una red gratuita de negocios locales que se envían trabajo entre sí, con guías gratuitas para cualquiera que esté empezando un negocio.",

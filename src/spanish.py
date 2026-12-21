@@ -115,6 +115,10 @@ def _swap_tag(tag, page):
         return m.group(0)
     if tag.lower().startswith("<html"):
         tag = tag.replace('lang="en"', 'lang="es"')
+    if tag.startswith('<a '):
+        for site in ("Impact-Business-Research", "impact-business-solutions"):
+            base = f'https://lasting-oasis.github.io/{site}/'
+            tag = tag.replace(f'href="{base}', f'href="{base}es/')
     if "data-lang-switch" in tag:
         back = "../" if page == "index" else f"../{page}.html"
         tag = re.sub(r'href="[^"]*"', f'href="{back}"', tag)
